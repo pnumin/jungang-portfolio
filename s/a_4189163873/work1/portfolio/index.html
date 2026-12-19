@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="2025–2026 대학 등록금 분석과 부산중앙고등학교 급식정보 조회를 소개하는 웹 포트폴리오입니다.">
+  <meta name="theme-color" content="#faf7ed">
+  <title>나의 웹 포트폴리오</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#projects">프로젝트 바로가기</a>
+  <header class="header wrap">
+    <a class="wordmark" href="#top"><span aria-hidden="true">✳</span> 나의 웹 포트폴리오</a>
+    <nav aria-label="주 메뉴"><a href="#projects">프로젝트 <span aria-hidden="true">↘</span></a></nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <span class="star star-blue" aria-hidden="true"></span>
+      <span class="star star-yellow" aria-hidden="true"></span>
+      <span class="twinkle" aria-hidden="true">✦</span>
+      <img class="mascot" src="mascot.webp" alt="" width="768" height="768" fetchpriority="high">
+      <div class="hero-copy">
+        <p class="hero-kicker" lang="en">WEB PORTFOLIO</p>
+        <h1 id="hero-title">데이터를<br><span>웹으로.</span></h1>
+        <p class="hero-description">대학 등록금의 변화와 오늘의 학교 급식을 살펴볼 수 있는 웹 프로젝트 두 가지를 만들었습니다.</p>
+        <a class="button" href="#projects">프로젝트 보기 <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">프로젝트</h2>
+      <div class="grid">
+        <article class="project" aria-labelledby="tuition-title">
+          <div class="art tuition-art" aria-hidden="true">
+            <div class="chart-window">
+              <div class="preview-head"><span>등록금 데이터 탐색</span><span>2025 → 2026</span></div>
+              <div class="chart-preview">
+                <div class="chart-row"><span>서울</span><i style="--bar-left: 74%; --bar-right: 76%"></i></div>
+                <div class="chart-row"><span>경기</span><i style="--bar-left: 86%; --bar-right: 87%"></i></div>
+                <div class="chart-row"><span>부산</span><i style="--bar-left: 65%; --bar-right: 66%"></i></div>
+              </div>
+              <span class="chart-caption">지역별 평균 등록금 · 화면 예시</span>
+            </div>
+          </div>
+          <div class="project-copy">
+            <p class="project-type">데이터 시각화</p>
+            <h3 id="tuition-title">대학 등록금 분석</h3>
+            <p class="project-summary">2025년과 2026년 대학·캠퍼스 237곳의 등록금을 지역과 설립유형별로 비교합니다. 전체 분석은 보고서와 모션그래픽으로 볼 수 있습니다.</p>
+            <div class="project-links">
+              <a class="project-link" href="../github-pages/docs/index.html">대시보드 열기 <span aria-hidden="true">↗</span></a>
+              <a class="secondary-link" href="../github-pages/docs/media/tuition-report.pdf">PDF 보고서 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" aria-labelledby="meal-title">
+          <div class="art meal-art" aria-hidden="true">
+            <div class="meal-window">
+              <div class="preview-head"><span>부산중앙고등학교</span><span>급식 안내</span></div>
+              <div class="meal-preview">
+                <div class="date-preview"><span>급식 날짜</span><span>날짜 선택 <b>▾</b></span></div>
+                <div class="meal-details"><strong>급식 식단</strong><span>메뉴</span><span>열량</span><span>영양 정보</span><span>원산지</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-copy">
+            <p class="project-type">공공데이터 조회</p>
+            <h3 id="meal-title">급식정보 조회</h3>
+            <p class="project-summary">날짜를 선택해 부산중앙고등학교의 급식 메뉴, 열량, 영양 정보와 원산지를 나이스 공개 데이터에서 조회합니다.</p>
+            <div class="project-links">
+              <a class="project-link" href="../../work2/index.html">급식 조회 열기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <span>나의 웹 포트폴리오</span>
+    <a href="#top">맨 위로 <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

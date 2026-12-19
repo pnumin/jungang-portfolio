@@ -1,0 +1,68 @@
+:root {
+  color-scheme: light;
+  font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif;
+  color: #202737;
+  background: #f6f5ef;
+  --ink: #1d2948;
+  --muted: #606675;
+  --line: #e0e1db;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+.shell { width: min(100% - 40px, 850px); margin-inline: auto; }
+.site-header { display: flex; align-items: center; gap: 11px; min-height: 76px; font-weight: 750; color: var(--ink); }
+.brand-mark { display: grid; place-items: center; width: 34px; height: 34px; background: #f9cb7f; border-radius: 10px; font-size: .93rem; }
+.hero { position: relative; overflow: hidden; isolation: isolate; padding: 49px 42px 53px; border-radius: 24px; background: #223257; color: #fff; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.1; letter-spacing: -.07em; }
+.hero p { margin-top: 15px; color: #dce5f7; line-height: 1.65; }
+.tray { position: absolute; z-index: -1; top: -15px; right: -12px; width: 330px; height: 232px; transform: rotate(-16deg); display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1.35fr; gap: 11px; padding: 15px; border: 2px solid #7992bb; background: #30446a; border-radius: 38px; }
+.tray i { background: #3d527a; border: 1px solid #6d85ae; border-radius: 17px; }
+.tray i:nth-child(2) { background: #d8a260; border-color: #efbf86; }
+.tray i:nth-child(4) { grid-column: span 2; background: #506e76; border-color: #83a39e; }
+.date-panel { margin-top: 22px; padding: 20px 24px 23px; border: 1px solid var(--line); border-radius: 19px; background: #fff; }
+.date-panel label { display: block; margin-bottom: 9px; color: var(--ink); font-size: .9rem; font-weight: 750; }
+.date-controls { display: flex; align-items: stretch; gap: 8px; }
+input, button { min-height: 46px; border: 1px solid #d5d9e1; border-radius: 10px; font: inherit; color: var(--ink); background: #fff; }
+input { width: 170px; padding: 0 10px; }
+button { cursor: pointer; padding: 0 15px; font-weight: 700; white-space: nowrap; }
+.step { padding: 0; width: 46px; flex: 0 0 46px; font-family: system-ui, sans-serif; font-size: 1.45rem; }
+.primary { margin-left: auto; padding-inline: 25px; border-color: #223257; color: #fff; background: #223257; }
+button:hover { background: #eef1f7; }
+.primary:hover { background: #314978; }
+:focus-visible { outline: 3px solid #9c580c; outline-offset: 3px; }
+.results { margin-top: 33px; }
+h2 { margin-bottom: 14px; color: var(--ink); font-size: clamp(1.2rem, 4.5vw, 1.55rem); letter-spacing: -.045em; }
+.message, .meal-card { border: 1px solid var(--line); border-radius: 17px; background: #fff; }
+.message { padding: 26px 24px; color: var(--muted); line-height: 1.6; }
+.message.error { border-color: #efc9bb; color: #872e18; background: #fff5f0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#meals { display: grid; gap: 12px; }
+.meal-card { padding: 0 24px; overflow: hidden; }
+.meal-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 0 13px; }
+h3 { font-size: 1.22rem; color: var(--ink); }
+.calories { border-radius: 20px; padding: 5px 11px; font-size: .84rem; font-weight: 700; background: #fff1d6; color: #6b461a; }
+.menu { padding: 0 0 14px; margin: 0; list-style: none; }
+.menu li { padding: 9px 0; border-top: 1px solid #edf0f1; font-weight: 650; overflow-wrap: anywhere; }
+.menu small { display: block; margin-top: 4px; color: var(--muted); font-size: .8rem; font-weight: 400; }
+.no-menu { padding-bottom: 18px; color: var(--muted); }
+details { border-top: 1px solid #edf0f1; }
+summary { cursor: pointer; padding: 14px 0; color: var(--ink); font-size: .92rem; font-weight: 700; }
+details ul { margin: 0 0 16px; padding-left: 20px; color: var(--muted); font-size: .9rem; line-height: 1.7; }
+footer { margin-block: 26px 30px; }
+footer a { color: var(--muted); font-size: .82rem; text-underline-offset: 4px; }
+
+@media (max-width: 590px) {
+  .shell { width: calc(100% - 28px); }
+  .site-header { min-height: 62px; }
+  .hero { padding: 35px 22px 37px; }
+  .tray { right: -120px; top: -48px; opacity: .33; }
+  .date-panel { padding: 16px; }
+  .date-controls { display: grid; grid-template-columns: 42px minmax(0, 1fr) 42px; }
+  .step { width: 42px; }
+  input { width: 100%; min-width: 0; }
+  .today { grid-column: span 1; padding-inline: 0; }
+  .primary { grid-column: span 2; margin: 0; }
+  .meal-card { padding-inline: 16px; }
+}

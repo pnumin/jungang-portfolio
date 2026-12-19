@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ef">
+  <title>부산중앙고등학교 급식 안내</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header shell">
+    <span class="brand-mark" aria-hidden="true">밥</span>
+    <span>부산중앙고등학교</span>
+  </header>
+  <main class="shell">
+    <div class="hero">
+      <h1>급식 안내</h1>
+      <p>날짜를 선택해 그날의 식단을 확인하세요.</p>
+      <div class="tray" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <form id="meal-form" class="date-panel">
+      <label for="meal-date">급식 날짜</label>
+      <div class="date-controls">
+        <button type="button" class="step" id="previous" aria-label="이전 날짜">‹</button>
+        <input type="date" id="meal-date" name="date" min="1000-01-01" max="9999-12-31" required>
+        <button type="button" class="step" id="next" aria-label="다음 날짜">›</button>
+        <button type="button" id="today" class="today">오늘</button>
+        <button type="submit" class="primary">식단 조회</button>
+      </div>
+    </form>
+    <section class="results" aria-labelledby="result-title">
+      <h2 id="result-title">조회 결과</h2>
+      <p id="status" class="message" role="status">날짜를 선택해 식단을 조회하세요.</p>
+      <div id="meals"></div>
+      <noscript>급식 식단 조회를 사용하려면 JavaScript를 켜 주세요.</noscript>
+    </section>
+  </main>
+  <footer class="shell">
+    <a href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17320190722180924242823&amp;infSeq=1" target="_blank" rel="noopener noreferrer">출처 · 나이스 교육정보 개방 포털 ↗</a>
+  </footer>
+</body>
+</html>
