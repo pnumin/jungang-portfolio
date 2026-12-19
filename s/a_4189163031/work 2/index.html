@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6ef">
+  <title>부산중앙고등학교 급식 조회</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap masthead">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> 부산중앙고 급식</div>
+      <a class="source" href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?page=1&amp;rows=10&amp;sortColumn=&amp;sortDirection=&amp;infId=OPEN17320190722180924242823&amp;infSeq=1" target="_blank" rel="noopener">나이스 데이터 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero no-photo" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="school">부산중앙고등학교</p>
+        <h1 id="page-title">학교 급식 조회</h1>
+        <p class="hero-description">날짜를 선택하고 급식 메뉴를 확인하세요.</p>
+      </div>
+      <div class="hero-photo"><span>급식 예시 이미지</span></div>
+    </section>
+    <form id="date-form" class="date-panel">
+      <label for="meal-date">조회 날짜</label>
+      <div class="date-controls">
+        <input id="meal-date" name="date" type="date" required min="0001-01-01" max="9999-12-31">
+        <button type="submit" class="primary">급식 조회</button>
+        <button type="button" id="today" class="secondary">오늘</button>
+      </div>
+    </form>
+    <section class="results" aria-labelledby="result-title">
+      <div class="results-header">
+        <div>
+          <p class="section-label">일일 식단</p>
+          <h2 id="result-title">급식 메뉴</h2>
+        </div>
+        <div class="stepper" aria-label="날짜 이동">
+          <button type="button" id="previous" class="secondary" aria-label="이전 날짜" title="이전 날짜"><span aria-hidden="true">‹</span></button>
+          <button type="button" id="next" class="secondary" aria-label="다음 날짜" title="다음 날짜"><span aria-hidden="true">›</span></button>
+        </div>
+      </div>
+      <p id="status" role="status" class="visually-hidden"></p>
+      <div id="meal-results" class="meal-grid"></div>
+      <details id="allergens" class="allergens" hidden>
+        <summary>알레르기 번호 안내</summary>
+        <ol id="allergen-list"></ol>
+      </details>
+    </section>
+    <footer>급식 정보 제공 · 나이스 교육정보 개방 포털</footer>
+  </main>
+</body>
+</html>
+
+

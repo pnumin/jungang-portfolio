@@ -1,0 +1,18 @@
+# Local dependencies and generated files
+node_modules/
+coverage/
+npm-debug.log*
+*.log
+
+# Environment variables and API credentials
+.env
+.env.*
+!.env.example
+
+# Editor settings and temporary files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+~$*

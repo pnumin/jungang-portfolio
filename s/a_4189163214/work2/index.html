@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7ee">
+  <title>오늘의 급식 | 부산중앙고등학교</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" type="module"></script>
+</head>
+<body>
+  <header class="masthead wrap">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">中</span> 부산중앙고등학교</a>
+    <a class="source" href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17320190722180924242823&amp;infSeq=1" target="_blank" rel="noopener">나이스 데이터 <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <h1 id="title">오늘의 급식</h1>
+        <p>날짜를 선택해 급식 식단을 확인하세요.</p>
+      </div>
+      <form id="lookup">
+        <label for="meal-date">급식 날짜</label>
+        <div class="fields">
+          <input id="meal-date" type="date" required min="1900-01-01" max="9999-12-31">
+          <button class="primary" type="submit">급식 조회</button>
+        </div>
+      </form>
+    </section>
+    <section class="results" aria-labelledby="result-date">
+      <div class="result-heading">
+        <h2 id="result-date">급식 식단</h2>
+        <nav aria-label="조회 날짜 이동">
+          <button type="button" id="previous" aria-label="하루 전">‹</button>
+          <button type="button" id="today">오늘</button>
+          <button type="button" id="next" aria-label="하루 뒤">›</button>
+        </nav>
+      </div>
+      <div id="status" role="status" aria-live="polite"></div>
+      <div id="meals"></div>
+    </section>
+  </main>
+  <footer class="wrap">부산중앙고등학교 급식 안내</footer>
+</body>
+</html>
