@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2025–2026 대학 등록금 대시보드</title>
+<style>
+:root{color-scheme:light;--base:#e4e4e4;--paper:#f6f6f6;--ink:#1b1b1b;--dark:#0e0e0e;--muted:#4f4f4f;--line:#bdbdbd;--orange:#fe7023;--soft:#ffded0;--old:#858585;--mono:Consolas,"Malgun Gothic",monospace;font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--base);color:var(--ink);line-height:1.55}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(32px,4.75vw,66px);line-height:1.1;letter-spacing:-.075em;overflow-wrap:anywhere}
+h2{font-size:clamp(22px,3vw,31px);line-height:1.18;letter-spacing:-.055em} h3{font-size:19px;letter-spacing:-.04em}
+a{color:inherit;text-underline-offset:4px}
+button,select,input{font:inherit;color:var(--ink)}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid #973909;outline-offset:3px}
+[hidden]{display:none!important}
+.shell{width:min(100%,1360px);margin-inline:auto;border-inline:1px solid var(--line)}
+.site-top{display:grid;grid-template-columns:1fr 2fr 1fr;min-height:64px;border-bottom:1px solid var(--line);background:var(--paper)}
+.site-top>*{display:flex;align-items:center;padding:12px clamp(12px,2.3vw,30px)}
+.site-top>*+*{border-left:1px solid var(--line)}
+.identity{font-weight:800;gap:10px}
+.mark{display:inline-grid;place-content:center;width:28px;height:27px;background:var(--orange);clip-path:polygon(19% 0,100% 0,100% 81%,81% 100%,0 100%,0 19%);font:900 16px var(--mono)}
+nav{gap:clamp(12px,3vw,42px);justify-content:center;flex-wrap:wrap}
+nav a{font-size:13px;white-space:nowrap}
+.hero,.pane{position:relative;border-bottom:1px solid var(--line)}
+.hero{background:repeating-linear-gradient(to right,transparent 0,transparent calc(25% - 1px),var(--line) calc(25% - 1px),var(--line) 25%);padding:clamp(16px,2.35vw,34px) clamp(14px,2.3vw,30px)}
+.period{font:700 clamp(15px,2vw,24px) var(--mono);width:max-content;background:var(--base);padding-right:12px;margin-bottom:6px}
+.period::before,.count::before{display:inline-block;content:"";width:9px;height:9px;background:var(--orange);margin-right:9px;vertical-align:2px}
+.hero h1 span{background:var(--base);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding-right:12px}
+.hero p{margin-top:8px;width:fit-content;max-width:100%;background:var(--base);font-size:14px}
+.pane{scroll-margin-top:12px}
+.controls{display:grid;grid-template-columns:minmax(190px,1fr) minmax(240px,2fr) minmax(150px,1fr);border-bottom:1px solid var(--line);background:var(--paper)}
+.controls>*{padding:18px clamp(12px,2.2vw,30px)}
+.controls>*+*{border-left:1px solid var(--line)}
+.controls label,.control-label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.control-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.reset-cell{display:flex;align-items:end;justify-content:end}
+select,input,button.neutral{min-height:43px;max-width:100%;border:1px solid var(--line);background:white;padding:8px 10px;font-size:14px}
+select,input{width:100%;min-width:0}button.neutral:hover{background:var(--soft)} button:disabled{cursor:default;opacity:.48}
+.pane-head{display:flex;gap:10px 18px;justify-content:space-between;align-items:end;flex-wrap:wrap;padding:19px clamp(12px,2.2vw,30px);border-bottom:1px solid var(--line)}
+.pane-head p{font-size:13px;color:var(--muted);margin-top:5px}
+.pane-head label{font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.stat{padding:12px clamp(9px,2.2vw,30px);background:var(--paper);min-width:0}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat:last-child{background:var(--dark);color:white}
+.stat b,.cell b{display:block;font-variant-numeric:tabular-nums;font-size:clamp(16px,3.1vw,35px);letter-spacing:-.065em;overflow-wrap:anywhere}
+.stat:last-child b{color:var(--orange)}
+.stat span,.cell span{font-size:13px}
+.split-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(255px,1fr)}
+.chart-pane,.direction-pane{padding:17px clamp(12px,2.2vw,30px) 22px;min-width:0;background:var(--paper)}
+.direction-pane{border-left:1px solid var(--line);background:var(--base)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend i,.dot{display:inline-block;width:10px;height:10px;margin-right:5px;background:var(--old)}
+.legend .latest{background:var(--orange)}
+.chart{display:grid;gap:9px;margin-top:14px}
+.chart-row{display:grid;grid-template-columns:minmax(75px,.45fr) minmax(94px,1.4fr) 62px;align-items:center;gap:5px 9px;font-size:14px}
+.track-row{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:5px;align-items:center;font:13px var(--mono)}
+.track{background:#dedede;height:9px;overflow:hidden}
+.fill{height:100%;background:var(--old)}
+.fill.latest{background:var(--orange)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.muted,small{color:var(--muted)}
+.direction-pane>p{margin:4px 0 14px;color:var(--muted);font-size:13px}
+.direction-list{display:grid;gap:6px}.direction-item{display:flex;align-items:center;justify-content:space-between;gap:6px;padding-bottom:6px;border-bottom:1px solid var(--line);font-size:14px}.direction-item strong{font:700 15px var(--mono)}
+.school-grid{display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,2fr)}
+.school-side{padding:16px clamp(12px,2.2vw,30px);background:var(--paper)}
+.school-side label{display:block;font-weight:700;margin-bottom:6px;font-size:14px}
+#status{display:block;color:var(--muted);font-size:13px;margin:8px 0 5px}
+.results{overflow:auto;max-height:310px;border:1px solid var(--line);background:#fff;position:relative}
+.result{width:100%;display:block;border:0;border-bottom:1px solid #dedede;padding:9px 10px;background:white;text-align:left;overflow-wrap:anywhere}
+.result strong,.result small{display:block}.result:hover,.result[aria-pressed=true]{background:var(--soft)}
+.result[aria-pressed=true]{box-shadow:inset 4px 0 var(--orange)}
+.detail{min-width:0;padding:18px clamp(12px,2.2vw,30px);border-left:1px solid var(--line)}
+.detail .compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
+.cell{padding:8px 10px;border:1px solid var(--line);background:var(--paper)}
+.cell b{font-size:clamp(14px,2.25vw,26px)}
+.cell:last-child{border-color:#d38761;background:#fff0e8}
+.pane-nav{display:flex;flex-wrap:wrap;gap:9px 17px;font-size:13px}
+.scope-text{font-size:13px;color:var(--muted);margin-top:5px;font-weight:400;overflow-wrap:anywhere}
+.chart-pane .group-head{align-items:center}
+.chart-pane .group-head>div:last-child{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.chart-pane .group-head label{margin:0}
+.chart-pane .group-head select{width:auto}
+.summary-note{font-weight:700;font-size:14px;margin-bottom:8px}
+.table-wrap{overflow:auto}table{width:100%;font-size:13px;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:7px 5px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child{text-align:left}
+.media-card{min-width:0;padding:15px clamp(12px,2.2vw,30px) 22px;background:var(--paper)}
+.media-head{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between;align-items:center;margin-bottom:12px}
+.media-head a{font-size:13px}
+video{display:block;width:100%;background:var(--dark);aspect-ratio:16/9}
+.foot{padding:18px clamp(12px,2.2vw,30px) 25px;color:var(--muted);font-size:13px}
+.foot summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.foot p{margin:6px 0}
+@media(max-width:770px){.site-top{grid-template-columns:1fr 1fr}.site-top nav{grid-column:1/-1;grid-row:2;border-left:0;border-top:1px solid var(--line);padding:8px}.controls{grid-template-columns:minmax(0,1fr) auto}.controls>div:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}.controls .control-fields{border-left:0}.split-layout{grid-template-columns:1fr}.direction-pane{border-left:0;border-top:1px solid var(--line)}.school-grid{grid-template-columns:1fr}.detail{border-left:0;border-top:1px solid var(--line)}.results{max-height:177px}}
+@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}.controls .control-fields{grid-template-columns:1fr}.chart-row{grid-template-columns:73px minmax(84px,1fr) 49px;font-size:12px}.track-row{grid-template-columns:minmax(0,1fr) 46px;font-size:12px}}
+
+.site-top{grid-template-columns:minmax(140px,1fr) minmax(0,3fr)}
+#page-nav{justify-content:flex-start;gap:8px;padding-block:10px}
+#page-nav a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1px solid var(--line);background:var(--paper);font-weight:700;text-decoration:none}
+#page-nav a:hover{background:var(--soft)}
+#page-nav a[aria-current="page"]{color:var(--ink);background:var(--orange);border-color:var(--ink)}
+.pane h2[tabindex="-1"]:focus{outline:none}
+.filter-context{width:fit-content;border-left:3px solid var(--orange);padding-left:7px}
+.video-panel{padding-block:22px}
+.video-panel{background:var(--dark);color:var(--paper)}
+.video-panel video{max-width:1060px;margin-inline:auto}
+@media(max-width:770px){.site-top{grid-template-columns:1fr}.site-top #page-nav{grid-column:1;grid-row:2;justify-content:flex-start;gap:6px}.site-top #page-nav a{min-height:38px;padding-inline:9px}}
+
+.report-page{background:var(--paper)}
+.report-head{padding:clamp(19px,4vw,42px) clamp(13px,4vw,46px);border-bottom:1px solid var(--line);background:var(--base)}
+.report-head h2{font-size:clamp(29px,5vw,60px);margin:7px 0 11px;letter-spacing:-.065em}
+.report-head p:last-child{max-width:73ch}
+.report-nav{justify-content:flex-start;border-bottom:1px solid var(--line);padding:10px clamp(13px,4vw,46px);gap:8px 12px}
+.report-nav a{display:block;background:white;border:1px solid var(--line);padding:7px 10px;font-weight:700;text-decoration:none}
+.report-nav a:hover{background:var(--soft)}
+.report-body{max-width:1080px;margin:auto;padding:0 clamp(12px,3vw,34px)}
+.report-block{border-bottom:1px solid var(--line);padding:19px 0 26px;min-width:0}
+.report-block:last-child{border:0}
+.report-block h3{font-size:clamp(21px,3vw,29px);margin-bottom:8px;scroll-margin-top:15px}
+.report-block h3:focus{outline:none}
+.report-block>p{line-height:1.65;margin:6px 0 12px}
+.report-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:13px 0;border:1px solid var(--line)}
+.report-metrics>div{background:#fff;padding:10px clamp(6px,2vw,16px)}
+.report-metrics>div+div{border-left:1px solid var(--line)}
+.report-metrics>div:first-child{background:var(--dark);color:var(--paper)}
+.report-metrics span{display:block;font-size:13px}
+.report-metrics strong{display:block;font-size:clamp(15px,3vw,31px);letter-spacing:-.045em}
+.report-metrics>div:first-child strong{color:var(--orange)}
+.report-metrics small{white-space:nowrap}
+.report-figure{border:1px solid var(--line);background:white;padding:12px;margin:12px 0}
+.report-figure figcaption{font-weight:700;margin-bottom:8px}
+.report-figure figcaption span,.report-table caption span{color:var(--muted);font-size:12px;font-weight:400;margin-left:5px}
+.report-stack{display:flex;height:12px}.report-stack span:nth-child(1){background:var(--orange)}.report-stack span:nth-child(2){background:#888}.report-stack span:nth-child(3){background:var(--ink)}
+.report-legend{padding:0;list-style:none;display:flex;gap:7px 20px;flex-wrap:wrap;margin:6px 0 0;font-size:13px}
+.report-legend li::before{display:inline-block;content:"";width:9px;height:9px;margin-right:5px;background:var(--orange)}
+.report-legend li:nth-child(2)::before{background:#888}.report-legend li:nth-child(3)::before{background:var(--ink)}
+.report-table{overflow:auto;margin:10px 0}
+.report-table caption{text-align:left;font-weight:700;padding:0 0 5px}
+.report-table table{width:100%;min-width:0;background:white;font-size:14px}
+.report-table thead{background:var(--base)}
+.report-table th,.report-table td{padding:8px clamp(4px,1vw,14px)}
+.report-table tbody th{white-space:normal}
+.report-note{color:var(--muted);font-size:14px}
+.report-details{margin-top:12px;border:1px solid var(--line);background:#fff;padding:8px 12px}
+.report-details summary{cursor:pointer;font-weight:700;padding:4px 0}
+.report-ranks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 15px}
+.report-ranks article{border:1px solid var(--line);padding:10px;background:#fff}
+.report-ranks h4{margin:0 0 6px}
+.report-ranks ol{margin:0;padding-left:23px}
+.report-ranks li{padding:5px 0;border-top:1px solid #ddd;font-size:13px}
+.report-ranks li b{white-space:nowrap}
+.report-hist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.report-hist li{display:grid;grid-template-columns:minmax(105px,1fr) minmax(46px,3fr) 34px;gap:7px;align-items:center;font-size:13px}
+.report-hist .hist-track{height:10px;background:var(--base)}
+.report-hist .hist-bar{display:block;height:100%;background:var(--orange)}
+.report-hist b{text-align:right;white-space:nowrap}
+.report-method{margin:12px 0;display:grid;grid-template-columns:minmax(95px,1fr) minmax(0,5fr);gap:0 10px}
+.report-method dt,.report-method dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}
+.report-method dt{font-weight:700}
+.report-sources{font-size:14px}
+@media(max-width:640px){.report-table table{font-size:12px}.report-ranks{grid-template-columns:1fr}.report-method{display:block}.report-method dt{border-bottom:0;padding-bottom:0}.report-method dd{padding-top:4px}}
+
+/* The linework and orange marker carry the report grid across the different views. */
+body{background:linear-gradient(90deg,transparent calc(100% - 1px),#d3d3d3 0) center / 48px 48px,var(--base)}
+.shell{min-height:100dvh;display:flex;flex-direction:column;background:var(--base)}
+.shell>main{flex:1;background:repeating-linear-gradient(0deg,transparent 0 31px,#d9d9d9 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,#d9d9d9 31px 32px)}
+.foot{border-top:1px solid var(--line);background:var(--paper)}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,1fr);gap:clamp(14px,3vw,40px);align-items:center}
+.hero-graphic{min-width:0;min-height:164px;position:relative;isolation:isolate;overflow:hidden;background:#151515;border:1px solid #303030;padding:22px 26px;display:grid;place-items:center}
+.hero-graphic::before{position:absolute;inset:0;z-index:-1;content:"";background:repeating-linear-gradient(90deg,#f6f6f616 0 1px,transparent 1px 28px),repeating-linear-gradient(0deg,#f6f6f616 0 1px,transparent 1px 28px);mask-image:linear-gradient(110deg,transparent,#000 45%,#000)}
+.hero-graphic::after{position:absolute;right:14px;top:14px;width:8px;height:8px;content:"";background:var(--orange);box-shadow:0 0 20px #fe70239a}
+.hero-graphic .graphic-scan{width:min(100%,340px);height:116px;position:relative;display:grid;place-items:center}
+.hero-graphic .graphic-scan::before{content:"";position:absolute;inset:6% 1%;border:1px solid #777;clip-path:polygon(0 0,19% 0,19% 12%,81% 12%,81% 0,100% 0,100% 20%,99% 20%,99% 80%,100% 80%,100% 100%,81% 100%,81% 88%,19% 88%,19% 100%,0 100%,0 80%,1% 80%,1% 20%,0 20%)}
+.hero-graphic .graphic-scan span{grid-area:1/1;display:block;width:clamp(44px,8vw,104px);aspect-ratio:1.4;border:1px solid #b9b9b9;transform:translateX(-21%) rotate(-28deg) skewX(12deg);background:linear-gradient(135deg,#7775,#bbb3)}
+.hero-graphic .graphic-scan span:nth-child(2){transform:translateX(22%) rotate(25deg) skewX(-12deg);border-color:#898989;background:#111b}
+.hero-graphic .graphic-scan span:last-child{width:clamp(34px,5vw,66px);aspect-ratio:1;transform:rotate(45deg);border:2px solid var(--orange);background:#fe70234d;box-shadow:0 0 22px #fe702345,inset 0 0 15px #fe70235f}
+.overview-extra{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);border-bottom:1px solid var(--line)}
+.overview-chart,.overview-links{padding:clamp(13px,2.4vw,30px);min-width:0}
+.overview-chart{background:var(--paper)}
+.overview-chart .muted{font-size:13px;margin-top:2px}
+.overview-bars{display:grid;gap:12px;margin-top:13px}
+.overview-bar{display:grid;grid-template-columns:55px minmax(0,1fr) minmax(62px,auto);align-items:center;gap:9px;font-size:14px}
+.overview-bar .track{height:13px}
+.overview-bar strong{font-variant-numeric:tabular-nums;text-align:right}
+.overview-note{margin-top:11px;color:var(--muted);font-size:13px}
+.overview-links{border-left:1px solid var(--line);background:repeating-linear-gradient(90deg,transparent 0 27px,#d5d5d5 27px 28px),var(--base);display:grid;align-content:center;gap:8px}
+.overview-links a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border:1px solid var(--line);background:var(--paper);text-decoration:none;font-size:14px;font-weight:700}
+.overview-links a::after{content:"↗";display:grid;place-content:center;width:24px;height:22px;background:var(--orange);clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px);font:800 14px var(--mono)}
+.overview-links a:hover{background:var(--soft)}
+#charts .direction-pane{background:linear-gradient(177deg,var(--base) 45%,#eeeeee 100%);align-self:stretch}
+.direction-ring{width:min(100%,145px);aspect-ratio:1;margin:12px auto 16px;display:grid;place-items:center;border-radius:50%}
+.direction-ring-inner{display:grid;place-content:center;text-align:center;width:70%;height:70%;border-radius:50%;background:var(--base)}
+.direction-ring-inner strong{font-size:24px;font-variant-numeric:tabular-nums;letter-spacing:-.05em}
+.video-panel{background:repeating-linear-gradient(90deg,#ffffff0e 0 1px,transparent 1px 28px),repeating-linear-gradient(0deg,#ffffff0e 0 1px,transparent 1px 28px),var(--dark)}
+.video-panel video{border:1px solid #535353}
+@media(max-width:770px){.hero{grid-template-columns:minmax(0,1fr) minmax(130px,.6fr);gap:12px}.hero-graphic{min-height:122px;padding:14px}.hero-graphic .graphic-scan{height:81px;padding:0 8px}.overview-extra{grid-template-columns:1fr}.overview-links{grid-template-columns:repeat(3,minmax(0,1fr));border-left:0;border-top:1px solid var(--line);padding-block:10px}.overview-links a{padding:6px;font-size:12px}.overview-links a::after{width:16px;height:17px;font-size:11px}}
+@media(max-width:470px){.hero{grid-template-columns:1fr}.hero-graphic{min-height:69px;padding:8px 16px}.hero-graphic .graphic-scan{height:51px}.overview-bar{grid-template-columns:42px minmax(0,1fr) minmax(62px,auto)}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="site-top">
+<div class="identity"><span class="mark" aria-hidden="true">↗</span><span>대학 등록금</span></div>
+<nav id="page-nav" aria-label="대시보드 페이지">
+<a href="#overview" aria-current="page">비교 범위</a><a href="#schools">학교 검색</a><a href="#charts">통계 그래프</a><a href="#report">분석 보고서</a><a href="#video">영상</a>
+</nav>
+</header>
+<main>
+<header class="hero" id="dashboard-hero">
+<div>
+<div class="period">2025 → 2026</div>
+<h1><span>대학 등록금 비교</span></h1>
+<p>학교 종류와 지역으로 범위를 좁혀 2025년과 2026년 등록금을 비교하세요.</p>
+</div>
+<div class="hero-graphic" aria-hidden="true"><div class="graphic-scan"><span></span><span></span><span></span></div></div>
+</header>
+<section class="pane" id="overview" aria-labelledby="overview-title">
+<div class="controls">
+<div><h2 id="overview-title">비교 범위</h2><p class="scope-text" id="scope-text"></p></div>
+<div class="control-fields">
+<div><label for="kind">학교 종류</label><select id="kind"><option value="">전체 학교 종류</option></select></div>
+<div><label for="region">지역</label><select id="region"><option value="">전체 지역</option></select></div>
+</div>
+<div class="reset-cell"><button id="reset" class="neutral" type="button">필터 초기화</button></div>
+</div>
+<div id="stats" class="stats" aria-live="polite" aria-label="필터에 맞는 동일 표본 요약"></div>
+<div class="overview-extra">
+<section class="overview-chart" aria-labelledby="overview-chart-title">
+<h3 id="overview-chart-title">한눈에 보는 평균 등록금</h3>
+<p class="muted">동일 학교·캠퍼스 · 단위 만 원</p>
+<div class="overview-bars" id="overview-bars"></div>
+<p class="overview-note" id="overview-change"></p>
+</section>
+<div class="overview-links" role="group" aria-label="상세 화면 바로가기">
+<a href="#schools">학교별 등록금</a>
+<a href="#charts">지역·유형별 그래프</a>
+<a href="#report">분석 보고서</a>
+</div>
+</div>
+</section>
+<section class="pane" id="schools" aria-labelledby="search-title" hidden>
+<header class="pane-head"><div><h2 id="search-title">학교별 등록금 검색</h2><p>검색 결과에서 학교나 캠퍼스를 선택하면 두 해의 금액과 차이를 볼 수 있습니다.</p><p id="school-scope" class="filter-context"></p></div><div class="pane-nav"><a href="#overview">필터 바꾸기 ↑</a><a href="#charts">통계 그래프 ↓</a></div></header>
+<div class="school-grid">
+<div class="school-side">
+<label for="query">학교명 또는 캠퍼스명</label>
+<input id="query" type="search" placeholder="예: 연세대, 강원대 제2캠퍼스" autocomplete="off" aria-describedby="status">
+<span id="status" role="status"></span>
+<div id="results" class="results" role="group" aria-label="검색 결과"></div>
+</div>
+<article id="detail" class="detail" aria-label="선택한 학교의 등록금 비교" aria-live="polite"></article>
+</div>
+</section>
+<section class="pane" id="charts" aria-labelledby="charts-title" hidden>
+<header class="pane-head"><div><h2 id="charts-title">통계 그래프</h2><p>두 해 모두 비교할 수 있는 학교·캠퍼스 기준</p><p id="chart-scope" class="filter-context"></p></div><a href="#overview">비교 범위 바꾸기 ↑</a></header>
+<div class="split-layout">
+<section aria-labelledby="chart-title" class="chart-pane">
+<div class="media-head group-head"><h3 id="chart-title">평균 등록금 비교</h3><div><label for="group" class="control-label">비교 항목</label><select id="group"><option value="kinds">학교 종류</option><option value="regions">지역</option><option value="types">설립구분</option><option value="fields">계열</option></select></div></div>
+<div id="chart-key" class="legend"><span><i></i>2025년</span><span><i class="latest"></i>2026년</span><span>막대는 0부터 표시 · 단위 만 원</span></div>
+<div id="chart" class="chart" role="list" aria-describedby="chart-key"></div>
+</section>
+<section class="direction-pane" aria-labelledby="direction-title">
+<h3 id="direction-title">상승·동일·하락</h3>
+<p>두 해 모두 비교 가능한 학교·캠퍼스</p>
+<div id="directions"></div>
+</section>
+</div>
+</section>
+<section class="pane report-page" id="report" aria-labelledby="report-title" hidden>
+<header class="report-head">
+<p class="period">2025 → 2026</p>
+<h2 id="report-title">대학 등록금 분석 보고서</h2>
+<p>2025년과 2026년 등록금 현황 자료를 학교·캠퍼스 단위로 비교했습니다. 주요 수치는 두 해 모두 자료가 있는 일반대학교 205개를 기준으로 합니다.</p>
+</header>
+<nav class="report-nav" aria-label="보고서 목차">
+<a href="#report-summary">핵심 결과</a><a href="#report-types">학교 유형</a><a href="#report-regions">지역</a><a href="#report-fields">계열</a><a href="#report-schools">대학별 변화</a><a href="#report-distribution">분포</a><a href="#report-method">비교 기준</a>
+</nav>
+<div class="report-body">
+<section class="report-block" aria-labelledby="report-summary">
+<h3 id="report-summary" tabindex="-1">핵심 결과</h3>
+<p>동일한 일반대학교·캠퍼스 205개의 평균 등록금이 <strong>711.59만 원에서 727.30만 원으로</strong> 올랐습니다.</p>
+<div class="report-metrics">
+<div><span>평균 상승률</span><strong>+2.21%</strong></div>
+<div><span>평균 상승액</span><strong>+15.71만 원</strong></div>
+<div><span>등록금이 오른 곳</span><strong>176개 <small>(85.9%)</small></strong></div>
+</div>
+<figure class="report-figure">
+<figcaption>일반대학교·캠퍼스 205개의 등록금 변화</figcaption>
+<div class="report-stack" aria-hidden="true"><span style="flex:176"></span><span style="flex:11"></span><span style="flex:18"></span></div>
+<ul class="report-legend"><li>상승 <b>176개</b></li><li>동일 <b>11개</b></li><li>하락 <b>18개</b></li></ul>
+</figure>
+<div class="report-table" role="region" aria-label="표본 범위별 평균 등록금 상승률" tabindex="0">
+<table><caption>비교 범위에 따른 평균 상승률</caption><thead><tr><th scope="col">학교 유형</th><th scope="col">동일 표본</th><th scope="col">연도별 전체</th></tr></thead><tbody>
+<tr><th scope="row">일반대학교</th><td>+2.21%</td><td>+1.06%</td></tr>
+<tr><th scope="row">모든 학교 유형</th><td>+2.13%</td><td>+1.28%</td></tr>
+</tbody></table>
+</div>
+<p class="report-note">모든 학교 유형을 포함한 동일 표본은 237개입니다. 평균 등록금은 661.08만 원에서 675.19만 원으로 올랐고, 192개가 상승, 20개가 동일, 25개가 하락했습니다. 2026년에만 포함된 유효 행 7개의 평균은 479.21만 원이었습니다.</p>
+</section>
+<section class="report-block" aria-labelledby="report-types">
+<h3 id="report-types" tabindex="-1">학교 유형과 설립구분</h3>
+<p>사립과 국립 일반대학교의 평균 등록금 격차는 <strong>359.73만 원에서 376.92만 원</strong>으로 커졌습니다.</p>
+<div class="report-table" role="region" aria-label="설립구분별 평균 등록금" tabindex="0">
+<table><caption>일반대학교 설립구분별 평균 <span>단위 만 원</span></caption><thead><tr><th scope="col">설립구분</th><th scope="col">표본</th><th scope="col">2025년</th><th scope="col">2026년</th><th scope="col">증감률</th></tr></thead><tbody>
+<tr><th scope="row">사립</th><td>169</td><td>768.92</td><td>787.53</td><td>+2.42%</td></tr>
+<tr><th scope="row">국립</th><td>27</td><td>409.19</td><td>410.61</td><td>+0.35%</td></tr>
+<tr><th scope="row">특별법법인</th><td>5</td><td>643.40</td><td>648.30</td><td>+0.76%</td></tr>
+<tr><th scope="row">국립대법인</th><td>2</td><td>535.54</td><td>537.11</td><td>+0.29%</td></tr>
+<tr><th scope="row">특별법국립</th><td>1</td><td>338.24</td><td>348.32</td><td>+2.98%</td></tr>
+<tr><th scope="row">공립</th><td>1</td><td>252.96</td><td>253.16</td><td>+0.08%</td></tr>
+</tbody></table>
+</div>
+<details class="report-details"><summary>학교 유형별 2026년 평균</summary>
+<div class="report-table" role="region" aria-label="학교 유형별 평균 등록금" tabindex="0">
+<table><caption>모든 학교 유형 동일 표본 <span>단위 만 원</span></caption><thead><tr><th scope="col">학교 유형</th><th scope="col">표본</th><th scope="col">2026년</th></tr></thead><tbody>
+<tr><th scope="row">산업대학</th><td>2</td><td>775.1</td></tr><tr><th scope="row">대학교</th><td>205</td><td>727.3</td></tr><tr><th scope="row">각종학교</th><td>2</td><td>551.4</td></tr><tr><th scope="row">교육대학</th><td>10</td><td>361.0</td></tr><tr><th scope="row">사이버대학</th><td>17</td><td>269.6</td></tr><tr><th scope="row">방송통신대학</th><td>1</td><td>76.2</td></tr>
+</tbody></table></div>
+</details>
+</section>
+<section class="report-block" aria-labelledby="report-regions">
+<h3 id="report-regions" tabindex="-1">수도권과 비수도권</h3>
+<p>2026년 평균 등록금은 수도권 <strong>797.93만 원</strong>, 비수도권 <strong>680.21만 원</strong>이었습니다. 격차는 113.66만 원에서 117.72만 원으로 커졌습니다.</p>
+<div class="report-table" role="region" aria-label="권역별 평균 등록금" tabindex="0">
+<table><caption>권역별 일반대학교 평균 <span>단위 만 원</span></caption><thead><tr><th scope="col">권역</th><th scope="col">표본</th><th scope="col">2025년</th><th scope="col">2026년</th></tr></thead><tbody>
+<tr><th scope="row">수도권</th><td>82</td><td>779.78</td><td>797.93</td></tr><tr><th scope="row">비수도권</th><td>123</td><td>666.13</td><td>680.21</td></tr>
+</tbody></table></div>
+<p class="report-note">부산의 상승률이 +2.85%로 가장 높았습니다. 지역별 평균에는 지역마다 다른 설립구분과 학교 구성이 반영됩니다.</p>
+<details class="report-details"><summary>전체 지역 16곳 비교</summary>
+<div class="report-table" role="region" aria-label="지역별 등록금 및 증가율" tabindex="0"><table><caption>지역별 일반대학교 평균 <span>단위 만 원</span></caption><thead><tr><th scope="col">지역</th><th scope="col">표본</th><th scope="col">2026년</th><th scope="col">증감률</th></tr></thead><tbody>
+<tr><th scope="row">세종</th><td>3</td><td>807.3</td><td>+2.29%</td></tr>
+<tr><th scope="row">서울</th><td>42</td><td>803.0</td><td>+2.57%</td></tr>
+<tr><th scope="row">경기</th><td>35</td><td>800.7</td><td>+2.06%</td></tr>
+<tr><th scope="row">인천</th><td>5</td><td>736.0</td><td>+2.20%</td></tr>
+<tr><th scope="row">충남</th><td>15</td><td>731.1</td><td>+2.36%</td></tr>
+<tr><th scope="row">강원</th><td>9</td><td>726.6</td><td>+2.12%</td></tr>
+<tr><th scope="row">울산</th><td>2</td><td>726.1</td><td>+1.66%</td></tr>
+<tr><th scope="row">대전</th><td>12</td><td>719.0</td><td>+2.12%</td></tr>
+<tr><th scope="row">경북</th><td>18</td><td>714.4</td><td>+1.65%</td></tr>
+<tr><th scope="row">대구</th><td>3</td><td>689.9</td><td>+2.05%</td></tr>
+<tr><th scope="row">전북</th><td>8</td><td>681.7</td><td>+2.11%</td></tr>
+<tr><th scope="row">충북</th><td>11</td><td>675.2</td><td>+1.66%</td></tr>
+<tr><th scope="row">부산</th><td>13</td><td>669.8</td><td>+2.85%</td></tr>
+<tr><th scope="row">경남</th><td>8</td><td>636.9</td><td>+2.48%</td></tr>
+<tr><th scope="row">전남·광주</th><td>19</td><td>581.9</td><td>+2.17%</td></tr>
+<tr><th scope="row">제주</th><td>2</td><td>494.0</td><td>+0.27%</td></tr>
+</tbody></table></div>
+</details>
+</section>
+<section class="report-block" aria-labelledby="report-fields">
+<h3 id="report-fields" tabindex="-1">계열별 등록금</h3>
+<p>의학의 2026년 평균 등록금은 <strong>1,063.75만 원</strong>으로 인문사회보다 427.83만 원 높았습니다. 의학은 상승액도 +25.58만 원으로 가장 컸습니다.</p>
+<div class="report-table" role="region" aria-label="계열별 등록금 비교" tabindex="0">
+<table><caption>두 해에 해당 계열 값이 있는 일반대학교 <span>단위 만 원</span></caption><thead><tr><th scope="col">계열</th><th scope="col">표본</th><th scope="col">2025년</th><th scope="col">2026년</th><th scope="col">증감률</th></tr></thead><tbody>
+<tr><th scope="row">의학</th><td>46</td><td>1,038.17</td><td>1,063.75</td><td>+2.46%</td></tr><tr><th scope="row">예체능</th><td>162</td><td>778.02</td><td>794.18</td><td>+2.08%</td></tr><tr><th scope="row">공학</th><td>155</td><td>771.70</td><td>786.79</td><td>+1.96%</td></tr><tr><th scope="row">자연과학</th><td>161</td><td>747.87</td><td>766.14</td><td>+2.44%</td></tr><tr><th scope="row">인문사회</th><td>188</td><td>621.28</td><td>635.93</td><td>+2.36%</td></tr>
+</tbody></table>
+</div>
+<p class="report-note">계열별로 비교에 들어간 학교·캠퍼스가 다릅니다.</p>
+</section>
+<section class="report-block" aria-labelledby="report-schools">
+<h3 id="report-schools" tabindex="-1">대학별 변화</h3>
+<p>영산대학교(해운대)가 상승률 <strong>+4.14%</strong>, 을지대학교가 상승액 <strong>+31.11만 원</strong>으로 각각 가장 컸습니다.</p>
+<div class="report-ranks">
+<article><h4>상승률 상위 5개</h4><ol><li>영산대학교(해운대) <b>+4.14%</b></li><li>명지대학교 제2캠퍼스 <b>+3.92%</b></li><li>을지대학교 제3캠퍼스 <b>+3.49%</b></li><li>아주대학교 <b>+3.39%</b></li><li>경기대학교 제2캠퍼스 <b>+3.34%</b></li></ol></article>
+<article><h4>상승액 상위 5개</h4><ol><li>을지대학교 <b>+31.11만 원</b></li><li>을지대학교 제3캠퍼스 <b>+30.27만 원</b></li><li>영산대학교(해운대) <b>+29.98만 원</b></li><li>아주대학교 <b>+29.83만 원</b></li><li>추계예술대학교 <b>+29.82만 원</b></li></ol></article>
+<article><h4>하락률 상위 5개</h4><ol><li>강원대학교 제2캠퍼스 <b>−1.17%</b></li><li>칼빈대학교 <b>−1.02%</b></li><li>극동대학교 <b>−0.94%</b></li><li>한동대학교 <b>−0.79%</b></li><li>한국침례신학대학교 <b>−0.70%</b></li></ol></article>
+</div>
+<a href="#schools">학교별로 2025년·2026년 금액 비교하기 →</a>
+</section>
+<section class="report-block" aria-labelledby="report-distribution">
+<h3 id="report-distribution" tabindex="-1">대학별 증감률 분포</h3>
+<p>3% 이상 4% 미만으로 오른 곳이 <strong>81개</strong>로 가장 많았습니다. 등록금 중앙값은 756.89만 원에서 776.26만 원으로 올랐습니다.</p>
+<figure class="report-figure">
+<figcaption>증감률 구간별 학교·캠퍼스 수 <span>일반대학교 205개</span></figcaption>
+<ul class="report-hist"><li><span>하락</span><span class="hist-track" aria-hidden="true"><i class="hist-bar" style="width:21.176470588235293%"></i></span><b>18개</b></li>
+<li><span>동일</span><span class="hist-track" aria-hidden="true"><i class="hist-bar" style="width:12.941176470588236%"></i></span><b>11개</b></li>
+<li><span>0% 초과~1% 미만</span><span class="hist-track" aria-hidden="true"><i class="hist-bar" style="width:42.35294117647059%"></i></span><b>36개</b></li>
+<li><span>1% 이상~2% 미만</span><span class="hist-track" aria-hidden="true"><i class="hist-bar" style="width:10.588235294117647%"></i></span><b>9개</b></li>
+<li><span>2% 이상~3% 미만</span><span class="hist-track" aria-hidden="true"><i class="hist-bar" style="width:57.64705882352941%"></i></span><b>49개</b></li>
+<li><span>3% 이상~4% 미만</span><span class="hist-track" aria-hidden="true"><i class="hist-bar" style="width:95.29411764705883%"></i></span><b>81개</b></li>
+<li><span>4% 이상</span><span class="hist-track" aria-hidden="true"><i class="hist-bar" style="width:1.1764705882352942%"></i></span><b>1개</b></li></ul>
+</figure>
+<div class="report-table" role="region" aria-label="연도별 등록금 백분위" tabindex="0">
+<table><caption>등록금 분포의 25·50·75백분위 <span>단위 만 원</span></caption><thead><tr><th scope="col">구간</th><th scope="col">2025년</th><th scope="col">2026년</th></tr></thead><tbody>
+<tr><th scope="row">하위 25% 경계</th><td>659.80</td><td>678.20</td></tr><tr><th scope="row">중앙값</th><td>756.89</td><td>776.26</td></tr><tr><th scope="row">상위 25% 경계</th><td>827.84</td><td>841.78</td></tr>
+</tbody></table></div>
+</section>
+<section class="report-block" aria-labelledby="report-method">
+<h3 id="report-method" tabindex="-1">자료와 비교 기준</h3>
+<dl class="report-method">
+<dt>원자료</dt><dd>2025년은 원자료 242개 행 중 237개, 2026년은 246개 행 중 244개를 유효 행으로 집계했습니다. 두 파일의 Sheet1 A~M열을 사용했습니다.</dd>
+<dt>같은 학교 연결</dt><dd>학교명 공백을 정리해 두 해의 행을 연결했습니다. 별도 행으로 표시된 캠퍼스는 개별 집계했습니다. 전남과 광주는 두 해 모두 전남·광주로 묶었습니다.</dd>
+<dt>제외 기준</dt><dd>폐교가 표시된 2025년 3개 행과 등록금이 0원인 두 해 각각 2개 행을 제외했습니다. 계열별로는 해당 계열 금액이 두 해 모두 양수인 행을 사용했습니다.</dd>
+<dt>평균과 증감률</dt><dd>등록금(D=B)을 학교·캠퍼스마다 같은 비중으로 평균했습니다. 상승률은 2026년 평균을 2025년 평균으로 나눈 뒤 1을 빼고 100을 곱했습니다. 원 단위 계산 후 표시값을 반올림했습니다.</dd>
+<dt>해석 범위</dt><dd>재학생 수, 장학금, 학과별 학생 구성은 원자료에 없습니다. 학교·캠퍼스별 평균과 1년간의 변화를 읽는 데 사용하세요.</dd>
+</dl>
+<p class="report-sources"><a href="./assets/docs/tuition-report.pdf" download>분석 보고서 PDF 다운로드</a></p>
+<p class="report-sources">원자료 <a href="./assets/data/tuition-2025.xlsx">2025년 등록금 현황</a> · <a href="./assets/data/tuition-2026.xlsx">2026년 등록금 현황</a></p>
+</section>
+</div>
+</section>
+<section class="pane" id="video" aria-labelledby="video-title" hidden>
+<div class="media-card video-panel">
+<div class="media-head"><h2 id="video-title">모션그래픽 MP4</h2><a href="./assets/video/tuition-motion-piano.mp4" target="_blank" rel="noopener">영상 파일 열기 ↗</a></div>
+<video controls playsinline preload="metadata" aria-label="한국어 내레이션과 피아노 음악이 포함된 대학 등록금 비교 영상">
+<source src="./assets/video/tuition-motion-piano.mp4" type="video/mp4">
+브라우저에서 영상 재생을 지원하지 않으면 위의 영상 파일 링크를 사용하세요.
+</video>
+</div>
+</section>
+</main>
+<footer class="foot"><details><summary>원자료 및 계산 기준</summary>
+<p>필터는 2026년 원본의 학교 종류와 지역을 사용하며, 2025년에만 있는 행은 해당 연도 분류를 사용합니다. 전남과 광주는 두 해 모두 전남·광주로 묶었습니다.</p>
+<p>학교 검색은 한 해에만 있는 학교도 보여줍니다. 그래프와 요약은 두 해 모두 등록금이 양수인 동일 학교·캠퍼스의 단순 평균을 사용하며 폐교 표시 행을 제외합니다. 계열별 평균에는 해당 계열이 두 해 모두 양수인 학교·캠퍼스만 포함합니다.</p>
+<p>원자료 <a href="./assets/data/tuition-2025.xlsx">2025년 등록금 현황</a> · <a href="./assets/data/tuition-2026.xlsx">2026년 등록금 현황</a></p></details></footer>
+</div>
+<script type="application/json" id="source-data">[{"name":"가야대학교(김해)","region":"경남","type":"대학교","founding":"사립","closed":false,"a":[7239309.3,6359893.9,7534000.0,0.0,0.0,0.0],"b":[7446294.0,6478040.9,7740000.0,0.0,0.0,0.0]},{"name":"가천대학교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":null,"b":[9094425.6,7871353.6,9125927.5,9856019.0,9817461.9,10651428.6]},{"name":"가톨릭관동대학교","region":"강원","type":"대학교","founding":"사립","closed":false,"a":[7505368.9,6595136.5,7998357.9,8522435.7,8549265.1,10390000.0],"b":[7725838.9,6731562.9,8463848.6,8702722.6,8735187.5,11066000.0]},{"name":"가톨릭꽃동네대학교","region":"충북","type":"대학교","founding":"사립","closed":false,"a":[7506277.8,6655500.0,7833500.0,0.0,0.0,0.0],"b":[7468777.8,6618000.0,7796000.0,0.0,0.0,0.0]},{"name":"가톨릭대학교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[7493634.7,6435650.1,7813473.6,9004000.0,8719758.6,0.0],"b":[7725223.0,6619374.4,7955226.1,9254000.0,8797801.4,0.0]},{"name":"가톨릭대학교 제2캠퍼스","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[9728300.7,0.0,8899241.1,0.0,0.0,10856000.0],"b":[9999517.1,0.0,9146355.7,0.0,0.0,11160000.0]},{"name":"가톨릭대학교 제3캠퍼스","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[6450000.0,6450000.0,0.0,0.0,0.0,0.0],"b":[6630000.0,6630000.0,0.0,0.0,0.0,0.0]},{"name":"감리교신학대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[6820923.7,6820923.7,0.0,0.0,0.0,0.0],"b":[6941350.0,6941350.0,0.0,0.0,0.0,0.0]},{"name":"강남대학교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[7968388.7,7248339.4,0.0,9242376.8,9094084.1,0.0],"b":[8206173.1,7478673.2,0.0,9502764.5,9356010.5,0.0]},{"name":"강서대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[7924720.2,7287551.3,8980000.0,8855000.0,0.0,0.0],"b":[7933023.5,7288641.1,8980000.0,8855000.0,0.0,0.0]},{"name":"강원대학교","region":"강원","type":"대학교","founding":"국립","closed":false,"a":[4179919.0,3444907.0,4345621.5,4569547.4,4422248.7,8506384.4],"b":[4236211.1,3442287.8,4410889.6,4568860.0,4422610.9,8598989.9]},{"name":"강원대학교 제2캠퍼스","region":"강원","type":"대학교","founding":"국립","closed":false,"a":[4242824.4,3542414.8,4201127.3,4574026.8,4436000.0,0.0],"b":[4193092.9,3529546.3,4197850.4,4568963.7,4330923.1,0.0]},{"name":"강원대학교 제3캠퍼스","region":"강원","type":"대학교","founding":"국립","closed":false,"a":null,"b":[4252250.3,3488000.0,4320540.7,5051417.0,4616000.0,7966000.0]},{"name":"강원대학교 제4캠퍼스","region":"강원","type":"대학교","founding":"국립","closed":false,"a":null,"b":[4259854.0,3488000.0,4298000.0,0.0,4616000.0,0.0]},{"name":"건국대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[8748292.8,7093388.9,8610007.3,9572867.8,9718284.8,10700000.0],"b":[8985986.4,7302582.0,8872626.9,9862270.0,9917198.4,11018000.0]},{"name":"건국대학교(글로컬) 분교","region":"충북","type":"대학교","founding":"사립","closed":false,"a":[8570181.3,7133196.2,8586586.3,9515847.7,9474782.8,12136000.0],"b":[8838628.7,7351752.0,8849870.5,9800738.8,9754018.1,12136000.0]},{"name":"건양대학교","region":"충남","type":"대학교","founding":"사립","closed":false,"a":[6625935.9,6091962.1,7356193.5,6894000.0,7470000.0,0.0],"b":[6810819.3,6251626.9,7486353.2,7064000.0,7606000.0,0.0]},{"name":"건양대학교 제2캠퍼스","region":"대전","type":"대학교","founding":"사립","closed":false,"a":[7641372.9,5900000.0,7574016.8,0.0,7620000.0,10490000.0],"b":[7864692.8,6008000.0,7850721.0,0.0,7766260.4,10856000.0]},{"name":"건양사이버대학교","region":"대전","type":"사이버대학(대학)","founding":"사립","closed":false,"a":[2541328.6,2541328.6,0.0,0.0,0.0,0.0],"b":[2537763.9,2537763.9,0.0,0.0,0.0,0.0]},{"name":"경기대학교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[7796243.6,6812125.6,8051172.4,8432243.6,8737279.2,0.0],"b":[8028841.1,7003518.8,8275862.4,8673745.1,8905794.9,0.0]},{"name":"경기대학교 제2캠퍼스","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[7548841.5,6828025.1,0.0,8792168.1,7733000.0,0.0],"b":[7800638.0,7020600.8,0.0,9037942.9,7844961.5,0.0]},{"name":"경남과학기술대학교 (폐교)","region":"경남","type":"대학교","founding":"국립","closed":true,"a":[4048000.0,0.0,0.0,0.0,4048000.0,0.0],"b":null},{"name":"경남대학교","region":"경남","type":"대학교","founding":"사립","closed":false,"a":[6850262.3,5981967.0,6939866.7,7812237.0,7861088.3,0.0],"b":[7060677.8,6151242.4,7193856.2,7932240.1,8071553.7,0.0]},{"name":"경동대학교","region":"강원","type":"대학교","founding":"사립","closed":false,"a":[6728666.7,6728666.7,0.0,0.0,0.0,0.0],"b":[6782000.0,6782000.0,0.0,0.0,0.0,0.0]},{"name":"경동대학교 제3캠퍼스","region":"강원","type":"대학교","founding":"사립","closed":false,"a":[8954410.8,6929400.0,9048378.8,0.0,0.0,0.0],"b":[9054457.1,7040000.0,9094829.4,0.0,0.0,0.0]},{"name":"경동대학교 제4캠퍼스","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[8137293.6,7082580.0,8589174.6,8994693.1,8741874.9,0.0],"b":[8146586.1,7099233.7,8649304.3,9035881.2,8784000.0,0.0]},{"name":"경북대학교","region":"대구","type":"대학교","founding":"국립","closed":false,"a":[4514173.1,3557732.3,4565276.0,4675279.2,4633911.7,8074942.7],"b":[4527790.5,3558923.3,4591635.2,4673472.6,4620533.3,8074942.7]},{"name":"경상국립대학교","region":"경남","type":"대학교","founding":"국립","closed":false,"a":[4078055.3,3275309.8,4176106.3,4354509.8,4330000.0,8312888.9],"b":[4095673.4,3275063.3,4225712.9,4354389.0,4330000.0,8312888.9]},{"name":"경성대학교","region":"부산","type":"대학교","founding":"사립","closed":false,"a":[7328471.4,6182905.0,7984896.4,8189229.4,8232980.2,0.0],"b":[7561386.3,6383340.4,8352932.4,8411052.9,8462502.8,0.0]},{"name":"경운대학교","region":"경북","type":"대학교","founding":"사립","closed":false,"a":[8093237.8,6506196.9,8315063.4,8423510.4,8650863.5,0.0],"b":[8046670.2,6500891.1,8311760.5,8421423.5,8681348.7,0.0]},{"name":"경인교육대학교","region":"인천","type":"교육대학","founding":"국립","closed":false,"a":[3492872.4,3492872.4,0.0,0.0,0.0,0.0],"b":[3493348.8,3493348.8,0.0,0.0,0.0,0.0]},{"name":"경일대학교","region":"경북","type":"대학교","founding":"사립","closed":false,"a":[7753759.3,6346003.3,8112564.2,8100866.8,8094980.4,0.0],"b":[7997556.5,6620764.0,8328693.1,8339879.4,8326034.8,0.0]},{"name":"경희대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[8441574.6,6857502.8,9044369.7,8933206.8,9064258.5,11888214.8],"b":[8701099.7,7067273.0,9353731.1,9198003.6,9303009.1,12238872.5]},{"name":"경희사이버대학교","region":"서울","type":"사이버대학(대학)","founding":"사립","closed":false,"a":[2914434.8,2914434.8,0.0,0.0,0.0,0.0],"b":[2931652.2,2931652.2,0.0,0.0,0.0,0.0]},{"name":"계명대학교","region":"대구","type":"대학교","founding":"사립","closed":false,"a":[8079008.3,6627964.6,8806849.9,9385915.5,9038078.0,10834000.0],"b":[8236598.9,6829564.7,9042564.2,9511969.0,9232499.4,11234000.0]},{"name":"고려대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[8814464.2,7602954.1,9156476.8,9426057.7,10223456.9,13034000.0],"b":[9091429.8,7827285.4,9421185.3,9699711.5,10501472.8,13412000.0]},{"name":"고려대학교(세종) 분교","region":"세종","type":"대학교","founding":"사립","closed":false,"a":[8939543.3,7530529.4,9314651.2,8873187.5,10224176.5,0.0],"b":[9214313.7,7754174.8,9655203.9,9130959.0,10519866.2,0.0]},{"name":"고려사이버대학교","region":"서울","type":"사이버대학(대학)","founding":"사립","closed":false,"a":[2571227.0,2567531.2,0.0,0.0,2576611.4,0.0],"b":[2647878.4,2647757.6,0.0,0.0,2648043.3,0.0]},{"name":"고신대학교","region":"부산","type":"대학교","founding":"사립","closed":false,"a":[7057229.3,6126806.0,7337240.9,7750384.6,0.0,9915000.0],"b":[7280970.9,6307605.4,7518851.1,7900370.4,0.0,10175000.0]},{"name":"공주교육대학교","region":"충남","type":"교육대학","founding":"국립","closed":false,"a":[3600000.0,3600000.0,3600000.0,3600000.0,0.0,0.0],"b":[3600000.0,3600000.0,3600000.0,3600000.0,0.0,0.0]},{"name":"광신대학교","region":"전남·광주","type":"대학교","founding":"사립","closed":false,"a":[6176458.1,5807337.3,0.0,7252000.0,0.0,0.0],"b":[6367853.5,6004984.4,0.0,7372000.0,0.0,0.0]},{"name":"광운대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[8330757.9,7208339.3,7906863.6,7920000.0,9001922.7,0.0],"b":[8595586.5,7403234.4,8124692.3,8134000.0,9239442.8,0.0]},{"name":"광주가톨릭대학교","region":"전남·광주","type":"대학교","founding":"사립","closed":false,"a":[0.0,0.0,0.0,0.0,0.0,0.0],"b":[0.0,0.0,0.0,0.0,0.0,0.0]},{"name":"광주과학기술원","region":"전남·광주","type":"대학교","founding":"특별법법인","closed":false,"a":[2060000.0,0.0,2060000.0,0.0,2060000.0,0.0],"b":[2060000.0,0.0,2060000.0,0.0,2060000.0,0.0]},{"name":"광주교육대학교","region":"전남·광주","type":"교육대학","founding":"국립","closed":false,"a":[3795250.0,3818333.3,3764000.0,3764000.0,0.0,0.0],"b":[3795154.4,3816785.0,3764000.0,3764000.0,0.0,0.0]},{"name":"광주대학교","region":"전남·광주","type":"대학교","founding":"사립","closed":false,"a":[6919352.4,6501979.4,7171242.7,7304892.9,7298907.4,0.0],"b":[7133783.6,6683160.2,7488000.0,7488000.0,7488000.0,0.0]},{"name":"광주여자대학교","region":"전남·광주","type":"대학교","founding":"사립","closed":false,"a":[6600791.0,5856047.3,7058245.3,6778000.0,0.0,0.0],"b":[6809350.9,6045482.7,7287563.5,7020000.0,0.0,0.0]},{"name":"국립강릉원주대학교 (폐교)","region":"강원","type":"대학교","founding":"국립","closed":true,"a":[4256798.1,3488000.0,4315624.2,5057569.9,4616000.0,7966000.0],"b":null},{"name":"국립강릉원주대학교 제2캠퍼스(폐교)","region":"강원","type":"대학교","founding":"국립","closed":true,"a":[4273990.8,3488000.0,4298000.0,0.0,4616000.0,0.0],"b":null},{"name":"국립경국대학교","region":"경북","type":"대학교","founding":"국립","closed":false,"a":[3787927.3,3338636.0,3873358.8,3929678.6,4163570.4,0.0],"b":[3844993.9,3441168.5,3929508.0,3977129.7,4192497.4,0.0]},{"name":"국립공주대학교","region":"충남","type":"대학교","founding":"국립","closed":false,"a":[3858723.3,3246840.2,3880560.4,4180803.2,4246183.2,0.0],"b":[3883800.8,3295551.5,3904451.5,4180803.2,4262530.9,0.0]},{"name":"국립군산대학교","region":"전북","type":"대학교","founding":"국립","closed":false,"a":[3897282.2,3318000.0,3888536.1,4138859.4,4238000.0,0.0],"b":[3891106.1,3318000.0,3903952.3,4121694.9,4238000.0,0.0]},{"name":"국립금오공과대학교","region":"경북","type":"대학교","founding":"국립","closed":false,"a":[3770399.6,3400400.0,3536400.0,0.0,3792400.0,0.0],"b":[3773623.1,3400400.0,3536400.0,0.0,3791107.5,0.0]},{"name":"국립목포대학교","region":"전남·광주","type":"대학교","founding":"국립","closed":false,"a":[3873166.5,3407503.1,4105938.2,4110482.8,4236000.0,0.0],"b":[3871727.8,3393295.9,4099847.6,4111046.7,4236000.0,0.0]},{"name":"국립목포대학교(담양캠퍼스) 제2캠퍼스","region":"전남·광주","type":"대학교","founding":"국립","closed":false,"a":null,"b":[3376851.1,0.0,2890000.0,4236000.0,3355923.1,0.0]},{"name":"국립목포해양대학교","region":"전남·광주","type":"대학교","founding":"국립","closed":false,"a":[3409473.1,0.0,0.0,3920000.0,3401901.4,0.0],"b":[3412114.0,0.0,0.0,3920000.0,3400734.9,0.0]},{"name":"국립부경대학교","region":"부산","type":"대학교","founding":"국립","closed":false,"a":[4046157.9,3416331.8,4107729.5,4262245.1,4349388.0,0.0],"b":[4049668.0,3420890.3,4094151.1,4260365.9,4347303.1,0.0]},{"name":"국립순천대학교","region":"전남·광주","type":"대학교","founding":"국립","closed":false,"a":[3971633.4,3370824.3,4151446.2,4245063.3,4307640.6,0.0],"b":[3970127.2,3372933.0,4143322.7,4249081.6,4307712.0,0.0]},{"name":"국립창원대학교","region":"경남","type":"대학교","founding":"국립","closed":false,"a":[3906256.3,3417046.8,4041000.0,4289637.7,4382968.1,0.0],"b":[3919778.2,3444891.0,4040965.0,4299240.1,4382968.7,0.0]},{"name":"국립창원대학교(거창캠퍼스) 제2캠퍼스","region":"경남","type":"대학교","founding":"국립","closed":false,"a":null,"b":[2841174.4,2396000.0,2890000.0,0.0,2890000.0,0.0]},{"name":"국립창원대학교(남해캠퍼스) 제3캠퍼스","region":"경남","type":"대학교","founding":"국립","closed":false,"a":null,"b":[2746910.3,2396000.0,2773764.7,0.0,2890000.0,0.0]},{"name":"국립한국교통대학교","region":"충북","type":"대학교","founding":"국립","closed":false,"a":[4111989.3,3727619.7,4131239.9,4389418.0,4238014.0,0.0],"b":[4103672.1,3715552.4,4131278.6,4375297.3,4235161.2,0.0]},{"name":"국립한국해양대학교","region":"부산","type":"대학교","founding":"국립","closed":false,"a":[3721746.4,3284000.0,3994000.0,3994000.0,3808432.4,0.0],"b":[3722953.1,3284000.0,3994000.0,3994000.0,3809785.5,0.0]},{"name":"국립한밭대학교","region":"대전","type":"대학교","founding":"국립","closed":false,"a":[4479446.5,3841901.8,0.0,4602162.2,4658763.2,0.0],"b":[4479849.4,3842570.2,0.0,4614591.0,4651241.4,0.0]},{"name":"국민대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[8376923.6,7546054.7,8244784.0,9364684.8,9005076.5,0.0],"b":[8616796.8,7887273.1,8478001.9,9640435.5,9259532.9,0.0]},{"name":"국제사이버대학교","region":"경기","type":"사이버대학(대학)","founding":"사립","closed":false,"a":[2557224.0,2534990.1,0.0,2733384.5,0.0,0.0],"b":[2524286.0,2490121.0,0.0,2723246.8,0.0,0.0]},{"name":"극동대학교","region":"충북","type":"대학교","founding":"사립","closed":false,"a":[7921017.8,6776266.4,8084540.4,8351021.0,8661426.7,0.0],"b":[7846600.1,6753068.4,8080161.7,8274331.8,8661494.3,0.0]},{"name":"글로벌사이버대학교","region":"충남","type":"사이버대학(대학)","founding":"사립","closed":false,"a":[2443653.6,2439107.0,0.0,2448114.6,2492415.3,0.0],"b":[2502176.9,2500133.1,0.0,2500985.2,2523010.6,0.0]},{"name":"금강대학교","region":"충남","type":"대학교","founding":"사립","closed":false,"a":[6598000.0,6598000.0,0.0,0.0,0.0,0.0],"b":[6598000.0,6584923.1,0.0,6700000.0,0.0,0.0]},{"name":"김천대학교","region":"경북","type":"대학교","founding":"사립","closed":false,"a":[7159777.6,6561351.5,7296974.5,7313586.2,7325600.0,0.0],"b":[7387386.5,6779116.2,7520268.7,7543200.0,7546854.5,0.0]},{"name":"나사렛대학교","region":"충남","type":"대학교","founding":"사립","closed":false,"a":[7865196.9,7286237.8,8724000.0,8599551.4,0.0,0.0],"b":[7911622.7,7371971.6,8828800.0,8661221.7,0.0,0.0]},{"name":"남부대학교","region":"전남·광주","type":"대학교","founding":"사립","closed":false,"a":[6565533.5,5838050.9,6599884.7,7081374.5,7082164.7,0.0],"b":[6766873.8,6023637.9,6809684.2,7306540.6,7302037.8,0.0]},{"name":"남서울대학교","region":"충남","type":"대학교","founding":"사립","closed":false,"a":[8356230.6,7414040.7,9334582.2,8973922.4,8742378.9,0.0],"b":[8616388.3,7625125.1,9607788.3,9224056.9,8993317.0,0.0]},{"name":"단국대학교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[8511519.8,7446825.9,8826000.0,9576426.7,9378630.2,0.0],"b":[8756933.3,7718019.8,9076000.0,9847536.4,9647964.8,0.0]},{"name":"단국대학교 제2캠퍼스","region":"충남","type":"대학교","founding":"사립","closed":false,"a":[8658564.6,7284637.8,9198386.2,8920083.0,9316244.3,10832000.0],"b":[8922944.1,7544936.5,9512619.7,9185164.1,9566020.8,11140000.0]},{"name":"대구가톨릭대학교","region":"경북","type":"대학교","founding":"사립","closed":false,"a":[7669044.1,6212729.5,8307453.6,8895023.1,8378652.4,10080000.0],"b":[7904801.4,6417017.4,8514524.9,9127160.7,8577034.5,10886000.0]},{"name":"대구경북과학기술원","region":"대구","type":"대학교","founding":"특별법법인","closed":false,"a":[7690000.0,0.0,7690000.0,0.0,0.0,0.0],"b":[7934000.0,0.0,7934000.0,0.0,0.0,0.0]},{"name":"대구교육대학교","region":"대구","type":"교육대학","founding":"국립","closed":false,"a":[3896000.0,3896000.0,0.0,0.0,0.0,0.0],"b":[3896000.0,3896000.0,0.0,0.0,0.0,0.0]},{"name":"대구대학교","region":"경북","type":"대학교","founding":"사립","closed":false,"a":[7324173.1,6284887.2,7871166.7,8667233.5,8443139.4,0.0],"b":[7556022.7,6502316.7,8099956.0,8911638.8,8691308.3,0.0]},{"name":"대구사이버대학교","region":"경북","type":"사이버대학(대학)","founding":"사립","closed":false,"a":[2622947.4,2622947.4,0.0,0.0,0.0,0.0],"b":[2691789.5,2691789.5,0.0,0.0,0.0,0.0]},{"name":"대구예술대학교","region":"경북","type":"대학교","founding":"사립","closed":false,"a":[8319377.8,0.0,0.0,8319377.8,0.0,0.0],"b":[8390429.3,0.0,0.0,8390429.3,0.0,0.0]},{"name":"대구한의대학교","region":"경북","type":"대학교","founding":"사립","closed":false,"a":[7604772.0,6072019.4,7968274.9,7681161.3,8055200.0,9760000.0],"b":[7845054.2,6246685.6,8220359.9,7956162.2,8189200.0,10044000.0]},{"name":"대신대학교","region":"경북","type":"대학교","founding":"사립","closed":false,"a":[6588923.7,6234080.9,0.0,7396657.9,0.0,0.0],"b":[6618297.1,6249071.0,0.0,7344838.7,0.0,0.0]},{"name":"대전가톨릭대학교","region":"세종","type":"대학교","founding":"사립","closed":false,"a":[5760000.0,5760000.0,0.0,0.0,0.0,0.0],"b":[5760000.0,5760000.0,0.0,0.0,0.0,0.0]},{"name":"대전대학교","region":"대전","type":"대학교","founding":"사립","closed":false,"a":[7453927.6,6721767.7,7621545.5,7861112.4,7968719.6,9350000.0],"b":[7685682.1,6937749.6,7869912.7,8091695.9,8213858.6,9624000.0]},{"name":"대전신학대학교","region":"대전","type":"대학교","founding":"사립","closed":false,"a":[5956000.0,5956000.0,0.0,0.0,0.0,0.0],"b":[6100000.0,6100000.0,0.0,0.0,0.0,0.0]},{"name":"대진대학교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[8009719.7,6803479.6,8429062.3,8897442.9,8909544.3,0.0],"b":[8246988.5,7050596.6,8681203.1,9116404.3,9132093.8,0.0]},{"name":"덕성여자대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[7593288.1,6423130.1,8819934.8,8905108.1,8401800.7,0.0],"b":[7810760.7,6590574.8,9084594.3,9127696.3,8280222.3,0.0]},{"name":"동국대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[8392497.2,7380269.2,8872540.9,9356779.8,9664391.3,0.0],"b":[8656274.3,7606564.7,9180593.1,9608311.7,9929717.8,0.0]},{"name":"동국대학교(WISE) 분교","region":"경북","type":"대학교","founding":"사립","closed":false,"a":[8380054.6,7366320.1,9109574.8,8919766.3,9631875.5,10709074.4],"b":[8417791.5,7374580.9,9214499.6,8912364.2,9633092.1,10709074.4]},{"name":"동덕여자대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[7882190.2,6314898.6,8053097.4,9150580.8,0.0,0.0],"b":[8126346.6,6495876.1,8322753.2,9233316.2,0.0,0.0]},{"name":"동명대학교","region":"부산","type":"대학교","founding":"사립","closed":false,"a":[7427185.3,6238088.7,8033054.1,7781953.9,8140000.0,0.0],"b":[7663538.1,6307425.5,8380838.9,8061445.8,8300000.0,0.0]},{"name":"동서대학교","region":"부산","type":"대학교","founding":"사립","closed":false,"a":[7311715.9,6262971.0,8021620.1,7814572.5,8002664.7,0.0],"b":[7543205.4,6510674.9,8252372.3,8044902.9,8235967.1,0.0]},{"name":"동신대학교","region":"전남·광주","type":"대학교","founding":"사립","closed":false,"a":[7064104.4,6259122.7,7173979.7,7263804.0,7566970.0,9498000.0],"b":[7249025.9,6471673.7,7381158.4,7476168.1,7780221.8,9782000.0]},{"name":"동아대학교","region":"부산","type":"대학교","founding":"사립","closed":false,"a":[7655191.2,6512553.6,7713871.9,8370897.3,8740772.3,10925800.0],"b":[7896057.5,6742915.5,8023607.5,8588957.8,8938293.7,11576800.0]},{"name":"동양대학교","region":"경북","type":"대학교","founding":"사립","closed":false,"a":[7706351.5,6416447.2,7542611.0,8430596.7,8019812.9,0.0],"b":[7942642.8,6805608.8,7744281.4,8650878.6,8236573.0,0.0]},{"name":"동의대학교","region":"부산","type":"대학교","founding":"사립","closed":false,"a":[7346090.8,6167765.1,7499800.5,7842883.5,8282909.2,9094000.0],"b":[7580400.9,6382756.2,7908910.0,8098839.2,8571071.3,9418000.0]},{"name":"디지털서울문화예술대학교","region":"서울","type":"사이버대학(대학)","founding":"사립","closed":false,"a":[3042212.5,0.0,0.0,3042212.5,0.0,0.0],"b":[3126349.9,0.0,0.0,3126349.9,0.0,0.0]},{"name":"루터대학교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[6334500.0,6334500.0,0.0,0.0,0.0,0.0],"b":[6300000.0,6300000.0,0.0,0.0,0.0,0.0]},{"name":"명지대학교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[9592689.4,0.0,8712329.0,9958595.6,9668650.6,0.0],"b":[9829417.3,0.0,8911295.4,10222502.2,9941893.3,0.0]},{"name":"명지대학교 제2캠퍼스","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[7445643.1,7148217.5,8832000.0,0.0,9593365.9,0.0],"b":[7737615.2,7349160.5,8878000.0,0.0,9859500.0,0.0]},{"name":"목원대학교","region":"대전","type":"대학교","founding":"사립","closed":false,"a":[7722257.3,6753972.6,7659121.5,8417075.7,8488194.4,0.0],"b":[7965994.0,6956369.4,7911823.6,8664045.1,8742351.0,0.0]},{"name":"목포가톨릭대학교","region":"전남·광주","type":"대학교","founding":"사립","closed":false,"a":[6554800.0,5648210.5,6837180.3,0.0,0.0,0.0],"b":[6758000.0,5805358.5,7028000.0,0.0,0.0,0.0]},{"name":"배재대학교","region":"대전","type":"대학교","founding":"사립","closed":false,"a":[7731641.1,6802695.3,7697582.5,8419215.8,8416000.0,0.0],"b":[7959587.6,6976726.3,7898608.0,8629040.5,8626000.0,0.0]},{"name":"백석대학교","region":"충남","type":"대학교","founding":"사립","closed":false,"a":[8362803.7,7337352.4,8816437.4,9458861.9,0.0,0.0],"b":[8626213.5,7557371.4,9042166.9,9737806.0,0.0,0.0]},{"name":"부산가톨릭대학교","region":"부산","type":"대학교","founding":"사립","closed":false,"a":[7245362.2,6270000.0,7348668.1,0.0,8022000.0,0.0],"b":[7470200.0,6452000.0,7563000.0,0.0,8255000.0,0.0]},{"name":"부산교육대학교","region":"부산","type":"교육대학","founding":"국립","closed":false,"a":[3316000.0,3316000.0,3316000.0,3316000.0,0.0,0.0],"b":[3316000.0,3316000.0,3316000.0,3316000.0,0.0,0.0]},{"name":"부산대학교","region":"부산","type":"대학교","founding":"국립","closed":false,"a":[4472115.7,3440565.2,4638534.9,4734852.6,4728000.0,10100000.0],"b":[4514543.2,3484151.0,4753342.6,4736970.3,4726107.2,10100000.0]},{"name":"부산디지털대학교","region":"부산","type":"사이버대학(대학)","founding":"사립","closed":false,"a":[2522964.0,2522964.0,0.0,0.0,0.0,0.0],"b":[2522964.0,2522964.0,0.0,0.0,0.0,0.0]},{"name":"부산외국어대학교","region":"부산","type":"대학교","founding":"사립","closed":false,"a":[6734485.2,6654071.4,0.0,6933000.0,7762000.0,0.0],"b":[6947305.6,6924087.1,0.0,6967440.0,7762000.0,0.0]},{"name":"부산장신대학교","region":"경남","type":"대학교","founding":"사립","closed":false,"a":[6133687.5,6133687.5,0.0,0.0,0.0,0.0],"b":[6316875.0,6316875.0,0.0,0.0,0.0,0.0]},{"name":"사이버한국외국어대학교","region":"서울","type":"사이버대학(대학)","founding":"사립","closed":false,"a":[2887435.2,2887435.2,0.0,0.0,0.0,0.0],"b":[2888042.3,2888042.3,0.0,0.0,0.0,0.0]},{"name":"삼육대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[8278362.1,7286535.9,8448999.3,9176577.6,8771599.3,0.0],"b":[8537542.9,7575661.8,8710709.3,9402935.6,8989438.7,0.0]},{"name":"상명대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[8173318.3,7193793.0,8390669.9,9613192.8,9061481.4,0.0],"b":[8417417.1,7460853.3,8622168.8,9856374.4,9241646.1,0.0]},{"name":"상명대학교 제2캠퍼스","region":"충남","type":"대학교","founding":"사립","closed":false,"a":[8535797.4,7011163.7,8502345.5,8988349.3,8841358.2,0.0],"b":[8772147.7,7257256.6,8741507.0,9226742.4,9058814.4,0.0]},{"name":"상지대학교","region":"강원","type":"대학교","founding":"사립","closed":false,"a":[7859253.5,7023046.2,8146406.6,8106854.3,8719839.8,10338000.0],"b":[8102877.5,7263773.6,8397549.3,8327680.0,8979196.6,10338000.0]},{"name":"서강대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[8439438.6,7658999.7,8943460.3,0.0,9899012.1,0.0],"b":[8698676.8,7895046.4,9211635.3,0.0,10146113.3,0.0]},{"name":"서경대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[8422266.4,6838090.9,7854000.0,8959122.6,8899395.3,0.0],"b":[8688695.9,6982337.7,7854000.0,9022061.5,9080274.5,0.0]},{"name":"서울과학기술대학교","region":"서울","type":"대학교","founding":"국립","closed":false,"a":[5494399.4,4744838.0,5540420.0,5567222.5,5585268.8,0.0],"b":[5494477.2,4746029.7,5540420.0,5581839.9,5577278.9,0.0]},{"name":"서울교육대학교","region":"서울","type":"교육대학","founding":"국립","closed":false,"a":[3256000.0,3256000.0,0.0,0.0,0.0,0.0],"b":[3256000.0,3256000.0,0.0,0.0,0.0,0.0]},{"name":"서울기독대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[7913735.3,7141692.3,0.0,8952000.0,0.0,0.0],"b":[8139117.6,7322000.0,0.0,9238000.0,0.0,0.0]},{"name":"서울대학교","region":"서울","type":"대학교","founding":"국립대법인","closed":false,"a":[6058797.7,5030003.4,6109490.7,7392814.0,6161354.9,9896342.9],"b":[6091815.7,5033654.6,6158241.4,7392814.0,6228872.4,9896342.9]},{"name":"서울디지털대학교","region":"서울","type":"사이버대학(대학)","founding":"사립","closed":false,"a":[2274830.3,2273979.6,2257027.4,2273167.8,2282722.0,0.0],"b":[2311658.9,2310669.6,2299353.2,2312461.8,2314975.9,0.0]},{"name":"서울사이버대학교","region":"서울","type":"사이버대학(대학)","founding":"사립","closed":false,"a":[2849189.4,2849189.4,0.0,0.0,0.0,0.0],"b":[2850600.1,2850600.1,0.0,0.0,0.0,0.0]},{"name":"서울시립대학교","region":"서울","type":"대학교","founding":"공립","closed":false,"a":[2529571.5,2160150.8,2546035.4,3078560.6,2848000.0,0.0],"b":[2531600.4,2169633.8,2546374.7,3078560.6,2848000.0,0.0]},{"name":"서울신학대학교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[7637187.8,7133808.5,0.0,9008687.1,9067637.8,0.0],"b":[7676276.8,7157911.9,0.0,9009498.2,9054725.4,0.0]},{"name":"서울여자대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[7990814.1,7129992.2,8453118.4,9724397.6,0.0,0.0],"b":[8244464.4,7348576.3,8704725.6,10017184.1,0.0,0.0]},{"name":"서울장신대학교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[7728884.6,7167828.6,0.0,8884000.0,0.0,0.0],"b":[7781326.9,7172388.1,0.0,8884000.0,0.0,0.0]},{"name":"서울한영대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[7082277.8,7018705.9,0.0,8163000.0,0.0,0.0],"b":[7245388.9,7222514.3,0.0,8046000.0,0.0,0.0]},{"name":"서원대학교","region":"충북","type":"대학교","founding":"사립","closed":false,"a":[7340153.8,6607487.1,7719826.9,7727973.3,8134761.3,0.0],"b":[7574190.5,6821827.0,7975836.4,7948071.4,8371011.8,0.0]},{"name":"선문대학교","region":"충남","type":"대학교","founding":"사립","closed":false,"a":[8004005.6,7064201.9,8511165.5,8325621.7,8656140.1,0.0],"b":[8244256.0,7343130.4,8766150.4,8573141.9,8914442.3,0.0]},{"name":"성결대학교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[7621682.4,6810862.0,0.0,9257593.2,8551446.3,0.0],"b":[7857086.3,7037293.9,0.0,9529190.9,8803761.2,0.0]},{"name":"성공회대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[7450011.2,7285789.4,0.0,0.0,7898721.2,0.0],"b":[7626671.5,7479937.8,0.0,0.0,8073972.6,0.0]},{"name":"성균관대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[8905163.3,8107272.1,9544152.0,9326137.3,9603818.6,11892000.0],"b":[9145523.9,8344582.9,9812897.3,9593166.7,9862845.3,12236000.0]},{"name":"성신여자대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[8404243.1,7226960.5,8950244.6,9870472.0,8579667.8,0.0],"b":[8437832.3,7332134.0,8961919.6,9869706.7,8573152.5,0.0]},{"name":"세명대학교","region":"충북","type":"대학교","founding":"사립","closed":false,"a":[7280563.3,6313323.1,7593497.7,7955000.0,7955000.0,9318000.0],"b":[7503323.4,6507000.0,7833218.5,8193000.0,8037861.4,9597000.0]},{"name":"세종대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[8388326.2,6569375.0,7986287.9,8888792.0,9021138.3,0.0],"b":[8651037.4,6760570.1,8355370.0,9143860.0,9243775.9,0.0]},{"name":"세종사이버대학교","region":"서울","type":"사이버대학(대학)","founding":"사립","closed":false,"a":[2928327.6,2918733.6,2919629.8,2925608.2,2956780.0,0.0],"b":[2920578.9,2911675.6,2918245.8,2925890.9,2939618.4,0.0]},{"name":"세한대학교","region":"전남·광주","type":"대학교","founding":"사립","closed":false,"a":[7766246.0,7286041.6,7717290.2,7831589.0,9073259.9,0.0],"b":[8013059.4,7543134.5,8046996.0,8037394.5,9388097.6,0.0]},{"name":"송원대학교","region":"전남·광주","type":"대학교","founding":"사립","closed":false,"a":[6895898.1,6195349.4,7214454.1,7119826.3,7271000.0,0.0],"b":[7106105.0,6387914.3,7426507.2,7298950.8,7454012.3,0.0]},{"name":"수원가톨릭대학교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[5097000.0,5097000.0,0.0,0.0,0.0,0.0],"b":[5249000.0,5249000.0,0.0,0.0,0.0,0.0]},{"name":"수원대학교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[7941876.5,6516050.4,7692000.0,8719402.6,8470000.0,0.0],"b":[8195102.4,6698224.5,7906000.0,8960145.3,8694631.1,0.0]},{"name":"숙명여자대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[8593005.8,7513317.8,9331286.8,10111384.9,9860946.0,0.0],"b":[8825485.2,7734063.7,9625719.8,10353786.0,10172966.0,0.0]},{"name":"순복음총회신학교","region":"충북","type":"각종학교(대학)","founding":"사립","closed":false,"a":[6048025.2,5915164.3,0.0,7180000.0,0.0,0.0],"b":[6222413.8,6120754.7,0.0,7300000.0,0.0,0.0]},{"name":"순천향대학교","region":"충남","type":"대학교","founding":"사립","closed":false,"a":[8284598.3,7433137.1,8477490.8,8157465.8,8748342.3,10536000.0],"b":[8540656.9,7647712.4,8777831.6,8496704.5,9000750.0,10840000.0]},{"name":"숭실대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[8408228.0,7445773.0,8624410.1,9319712.6,9256059.0,0.0],"b":[8643438.3,7690288.6,8734029.0,9592425.3,9557038.5,0.0]},{"name":"숭실사이버대학교","region":"서울","type":"사이버대학(대학)","founding":"사립","closed":false,"a":[2772244.9,2766631.8,0.0,0.0,2780147.4,0.0],"b":[2772244.9,2770139.7,0.0,0.0,2774446.8,0.0]},{"name":"신경주대학교","region":"경북","type":"대학교","founding":"사립","closed":false,"a":[7492471.5,6250186.9,7846104.0,8448206.5,7751372.5,0.0],"b":[7637546.0,6390492.3,8015513.2,8536289.8,7833615.4,0.0]},{"name":"신라대학교","region":"부산","type":"대학교","founding":"사립","closed":false,"a":[7073302.5,5986909.9,7685264.2,7830697.4,8408386.9,0.0],"b":[7298401.8,6195400.3,7932427.4,8058163.4,8678445.6,0.0]},{"name":"신한대학교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[9525092.6,7840000.0,9500000.0,0.0,9980000.0,0.0],"b":[9568571.4,0.0,9500000.0,0.0,9980000.0,0.0]},{"name":"신한대학교 제2캠퍼스","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[9103881.7,7840000.0,9500000.0,9960000.0,9980000.0,0.0],"b":[9156576.9,7840000.0,9500000.0,9960000.0,9980000.0,0.0]},{"name":"아신대학교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[6900000.0,6900000.0,0.0,0.0,0.0,0.0],"b":[6900000.0,6900000.0,0.0,0.0,0.0,0.0]},{"name":"아주대학교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[8794887.9,7399934.9,9005487.9,7143000.0,9357433.2,11824000.0],"b":[9093154.8,7640462.7,9378681.5,7347000.0,9618288.1,12154000.0]},{"name":"안양대학교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[8024922.1,7004388.7,8445805.6,8854266.4,8831795.9,0.0],"b":[8261377.2,7208396.3,8694356.2,9114743.8,9046960.3,0.0]},{"name":"안양대학교 제2캠퍼스","region":"인천","type":"대학교","founding":"사립","closed":false,"a":[8845841.4,0.0,0.0,8860241.4,8824241.4,0.0],"b":[9105397.9,0.0,0.0,9120000.0,9082982.5,0.0]},{"name":"연세대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[9660089.5,8912458.3,9581624.7,10020845.7,10317152.7,12706000.0],"b":[9957805.4,9223142.2,9825159.3,10279295.5,10652687.5,13036000.0]},{"name":"연세대학교(미래) 분교","region":"강원","type":"대학교","founding":"사립","closed":false,"a":[9063319.2,8523742.9,8917022.6,0.0,9678076.9,12706000.0],"b":[9304672.8,8743310.6,9145773.8,0.0,9934829.0,13036000.0]},{"name":"영남대학교","region":"경북","type":"대학교","founding":"사립","closed":false,"a":[7845686.1,6266537.1,8755451.7,9306854.6,8630425.6,11238000.0],"b":[8072811.3,6504718.1,9076143.9,9561870.1,8877191.9,11554000.0]},{"name":"영남신학대학교","region":"경북","type":"대학교","founding":"사립","closed":false,"a":[6614000.0,6614000.0,0.0,0.0,0.0,0.0],"b":[6812000.0,6812000.0,0.0,0.0,0.0,0.0]},{"name":"영산대학교(양산) 제2캠퍼스","region":"경남","type":"대학교","founding":"사립","closed":false,"a":[7057917.4,6127391.3,7998000.0,7336000.0,8180000.0,0.0],"b":[7223987.2,6510579.1,8292000.0,7606000.0,8480000.0,0.0]},{"name":"영산대학교(해운대)","region":"부산","type":"대학교","founding":"사립","closed":false,"a":[7244899.2,6038000.0,7842000.0,7689587.8,0.0,0.0],"b":[7544721.2,6262000.0,8130000.0,7944819.8,0.0,0.0]},{"name":"영산선학대학교","region":"전남·광주","type":"대학교","founding":"사립","closed":false,"a":[2000000.0,2000000.0,0.0,0.0,0.0,0.0],"b":[2000000.0,2000000.0,0.0,0.0,0.0,0.0]},{"name":"예수대학교","region":"전북","type":"대학교","founding":"사립","closed":false,"a":[7273000.0,0.0,7273000.0,0.0,0.0,0.0],"b":[7491000.0,0.0,7491000.0,0.0,0.0,0.0]},{"name":"예원예술대학교","region":"전북","type":"대학교","founding":"사립","closed":false,"a":[8504806.2,0.0,0.0,8504806.2,0.0,0.0],"b":[8665159.6,0.0,0.0,8665159.6,0.0,0.0]},{"name":"예원예술대학교 제2캠퍼스","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[8828407.1,0.0,0.0,8828407.1,0.0,0.0],"b":[9026715.3,0.0,0.0,9026715.3,0.0,0.0]},{"name":"용인대학교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[8160711.2,7299067.6,8088355.1,8476336.5,0.0,0.0],"b":[8397852.6,7512159.5,8324617.0,8709348.4,0.0,0.0]},{"name":"우석대학교","region":"전북","type":"대학교","founding":"사립","closed":false,"a":[7287330.8,6356619.4,7855513.8,7294771.5,8305226.7,10041000.0],"b":[7519491.2,6540022.1,8210412.7,7453884.1,8477883.0,10287000.0]},{"name":"우송대학교","region":"대전","type":"대학교","founding":"사립","closed":false,"a":[7593389.1,7553564.8,7674829.8,7747642.9,7547177.2,0.0],"b":[7817764.1,7789460.8,7878798.6,7942204.5,7773603.6,0.0]},{"name":"울산과학기술원","region":"울산","type":"대학교","founding":"특별법법인","closed":false,"a":[6554198.7,5591000.0,6633000.0,0.0,6633000.0,0.0],"b":[6554850.0,5591000.0,6633000.0,0.0,6633000.0,0.0]},{"name":"울산대학교","region":"울산","type":"대학교","founding":"사립","closed":false,"a":[7730241.2,6036000.0,8069506.7,8769190.9,8538343.6,11462000.0],"b":[7966453.2,6180000.0,8499963.5,8953601.7,8745167.4,11736000.0]},{"name":"원광대학교","region":"전북","type":"대학교","founding":"사립","closed":false,"a":[7864062.3,6406252.1,8295575.6,7837933.1,8364987.1,10510053.2],"b":[8114465.8,6595002.3,8583141.4,7971241.7,8507368.5,11030258.6]},{"name":"원광디지털대학교","region":"전북","type":"사이버대학(대학)","founding":"사립","closed":false,"a":[2735824.2,2739640.7,2733714.3,2725981.3,0.0,0.0],"b":[2735094.3,2737612.4,2733613.9,2728472.5,0.0,0.0]},{"name":"위덕대학교","region":"경북","type":"대학교","founding":"사립","closed":false,"a":[7299169.0,6360244.5,7993705.1,8428000.0,7988000.0,0.0],"b":[7312427.9,6336101.9,7999471.9,8428000.0,7988000.0,0.0]},{"name":"유원대학교","region":"충북","type":"대학교","founding":"사립","closed":false,"a":[7202405.7,6300000.0,7880000.0,7880000.0,7880000.0,0.0],"b":[7193377.1,6325549.8,7880000.0,7880000.0,7880000.0,0.0]},{"name":"을지대학교","region":"대전","type":"대학교","founding":"사립","closed":false,"a":[10969266.7,0.0,11158142.9,0.0,0.0,10804000.0],"b":[11280388.9,0.0,11411900.0,0.0,0.0,11116000.0]},{"name":"을지대학교 제2캠퍼스","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[8838078.6,8483028.0,8892319.3,9564000.0,9010363.6,0.0],"b":[9079638.6,8780315.1,9133165.1,9840000.0,9271090.9,0.0]},{"name":"을지대학교 제3캠퍼스","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[8682056.0,8462021.0,8776000.0,8482000.0,0.0,0.0],"b":[8984798.6,8921071.9,9026950.0,8726000.0,0.0,0.0]},{"name":"이화여자대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[9025874.9,7854748.0,9558988.5,10296099.5,9793873.3,13296000.0],"b":[9311388.0,8085090.9,9907258.8,10597893.8,10070597.3,13688000.0]},{"name":"인제대학교","region":"경남","type":"대학교","founding":"사립","closed":false,"a":[7701980.4,6002948.6,7968655.7,7587691.2,8215257.0,10480500.0],"b":[7926630.2,6204496.3,8142347.8,7648676.8,8483040.2,10927000.0]},{"name":"인천가톨릭대학교","region":"인천","type":"대학교","founding":"사립","closed":false,"a":[5446000.0,5446000.0,0.0,0.0,0.0,0.0],"b":[5446000.0,5446000.0,0.0,0.0,0.0,0.0]},{"name":"인천가톨릭대학교 제2캠퍼스","region":"인천","type":"대학교","founding":"사립","closed":false,"a":[8842141.8,0.0,9038634.8,8757668.2,0.0,0.0],"b":[9109951.0,0.0,9306500.0,9020100.0,0.0,0.0]},{"name":"인천대학교","region":"인천","type":"대학교","founding":"국립대법인","closed":false,"a":[4651923.7,4169448.6,4537885.2,4863836.2,5148000.0,0.0],"b":[4650414.5,4169025.6,4538166.3,4863836.2,5148000.0,0.0]},{"name":"인하대학교","region":"인천","type":"대학교","founding":"사립","closed":false,"a":[8223784.8,7149084.0,8561005.4,8664514.8,8878143.6,11098000.0],"b":[8490347.9,7417345.9,8910660.6,8915933.6,9136050.4,11420000.0]},{"name":"장로회신학대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[7202000.0,6265000.0,0.0,9076000.0,0.0,0.0],"b":[7308300.0,6379135.8,0.0,9238102.6,0.0,0.0]},{"name":"전남대학교","region":"전남·광주","type":"대학교","founding":"국립","closed":false,"a":[4193327.5,3422465.9,4277104.1,4525349.1,4440000.0,6087333.3],"b":[4222785.6,3428852.7,4271720.0,4525349.1,4440000.0,6118363.6]},{"name":"전남대학교 제2캠퍼스","region":"전남·광주","type":"대학교","founding":"국립","closed":false,"a":[4091933.4,3489969.7,4100000.0,0.0,4368177.7,0.0],"b":[4089474.5,3526660.6,4100000.0,0.0,4369234.0,0.0]},{"name":"전북대학교","region":"전북","type":"대학교","founding":"국립","closed":false,"a":[4447738.3,3322000.0,4459184.7,4674090.5,4580101.7,8811637.9],"b":[4461484.3,3322000.0,4496387.4,4673451.1,4565041.0,8609100.2]},{"name":"전주교육대학교","region":"전북","type":"교육대학","founding":"국립","closed":false,"a":[3646000.0,3646000.0,3646000.0,3646000.0,0.0,0.0],"b":[3646000.0,3646000.0,3646000.0,3646000.0,0.0,0.0]},{"name":"전주대학교","region":"전북","type":"대학교","founding":"사립","closed":false,"a":[7326872.5,6534339.0,7603496.7,7834388.3,8264000.0,0.0],"b":[7543384.2,6786489.9,7855013.0,8033298.5,8526000.0,0.0]},{"name":"정석대학","region":"서울","type":"기술대학","founding":"사립","closed":false,"a":[0.0,0.0,0.0,0.0,0.0,0.0],"b":[0.0,0.0,0.0,0.0,0.0,0.0]},{"name":"제주국제대학교","region":"제주","type":"대학교","founding":"사립","closed":false,"a":[5824216.2,5498742.9,5976000.0,6003627.9,6003529.4,0.0],"b":[5819108.1,5498000.0,0.0,6004285.7,6003000.0,0.0]},{"name":"제주대학교","region":"제주","type":"대학교","founding":"국립","closed":false,"a":[4028696.6,3243582.1,4327890.2,4244031.3,4347486.2,8263000.0],"b":[4060630.6,3255560.5,4417705.5,4244031.3,4347332.9,8263000.0]},{"name":"조선대학교","region":"전남·광주","type":"대학교","founding":"사립","closed":false,"a":[7477306.4,6109188.9,8025620.3,7683156.5,8084843.2,11204000.0],"b":[7718958.2,6278112.4,8337921.3,7913536.1,8326883.0,11540000.0]},{"name":"중부대학교","region":"충남","type":"대학교","founding":"사립","closed":false,"a":[7607472.7,7078054.2,7729663.2,8213586.0,8096590.3,0.0],"b":[7846832.5,7311099.9,7985988.0,8463070.8,8336854.5,0.0]},{"name":"중앙대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[8363819.1,7197000.0,9017151.2,9372523.8,9530476.5,11536000.0],"b":[8587174.5,7375806.6,9295128.3,9604904.8,9768650.5,11824000.0]},{"name":"중앙대학교 제2캠퍼스","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[9165370.4,0.0,8379000.0,9444286.5,9530715.1,0.0],"b":[9386076.4,0.0,8587000.0,9669710.5,9770619.3,0.0]},{"name":"중앙승가대학교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[1820000.0,1820000.0,0.0,0.0,0.0,0.0],"b":[1820000.0,1820000.0,0.0,0.0,0.0,0.0]},{"name":"중원대학교","region":"충북","type":"대학교","founding":"사립","closed":false,"a":[7423544.2,6304290.9,7870916.5,7441507.1,7854681.5,0.0],"b":[7659699.5,6474411.3,8130089.7,7665668.2,8147442.2,0.0]},{"name":"진주교육대학교","region":"경남","type":"교육대학","founding":"국립","closed":false,"a":[3778500.0,3778930.1,3778128.1,3778290.3,0.0,0.0],"b":[3778500.0,3778622.6,3777977.0,3779022.5,0.0,0.0]},{"name":"차의과학대학교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[7568914.7,7101799.1,7942607.1,0.0,0.0,0.0],"b":[7762597.4,7218711.8,8328511.1,0.0,0.0,0.0]},{"name":"창신대학교","region":"경남","type":"대학교","founding":"사립","closed":false,"a":[6752313.4,5769180.7,6994417.4,7089517.2,7824975.6,0.0],"b":[6964561.1,6014000.0,7209661.5,7308235.3,7717461.5,0.0]},{"name":"청운대학교","region":"충남","type":"산업대학","founding":"사립","closed":false,"a":[7759020.6,7366020.7,8002000.0,8190445.8,8002000.0,0.0],"b":[8000799.0,7593990.8,8250000.0,8412686.8,8243410.3,0.0]},{"name":"청주교육대학교","region":"충북","type":"교육대학","founding":"국립","closed":false,"a":[3600000.0,3600000.0,0.0,0.0,0.0,0.0],"b":[3714000.0,3714000.0,0.0,0.0,0.0,0.0]},{"name":"청주대학교","region":"충북","type":"대학교","founding":"사립","closed":false,"a":[8062329.9,7281633.2,8255529.7,8505359.4,8684969.6,0.0],"b":[8319491.0,7516247.4,8491656.2,8798827.3,8931423.1,0.0]},{"name":"초당대학교","region":"전남·광주","type":"대학교","founding":"사립","closed":false,"a":[7018931.6,6010650.8,7109424.5,6628307.7,8128814.4,0.0],"b":[7231632.4,6091007.3,7390178.3,6887194.2,8295423.5,0.0]},{"name":"총신대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[7336119.7,6933866.6,0.0,9220750.0,0.0,0.0],"b":[7556237.0,7142163.0,0.0,9496250.0,0.0,0.0]},{"name":"추계예술대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[9600692.0,7895238.1,0.0,10175256.7,0.0,0.0],"b":[9898886.0,8278900.8,0.0,10474002.7,0.0,0.0]},{"name":"춘천교육대학교","region":"강원","type":"교육대학","founding":"국립","closed":false,"a":[3494000.0,3494137.1,3494179.0,3493528.3,0.0,0.0],"b":[3603000.0,3602835.2,3603106.9,3603142.0,0.0,0.0]},{"name":"충남대학교","region":"대전","type":"대학교","founding":"국립","closed":false,"a":[4387467.0,3373207.0,4297501.3,4589432.7,4844000.0,8308317.1],"b":[4401836.0,3374159.4,4340093.4,4589432.7,4815481.5,8308317.1]},{"name":"충북대학교","region":"충북","type":"대학교","founding":"국립","closed":false,"a":[4286467.0,3515090.2,4363621.8,4448214.3,4597009.4,7477557.9],"b":[4305681.0,3520974.1,4379995.9,4448214.3,4597348.4,7362713.6]},{"name":"칼빈대학교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[8113055.6,7461176.5,8780000.0,8680000.0,8400000.0,0.0],"b":[8030000.0,7462500.0,8780000.0,8680000.0,0.0,0.0]},{"name":"평택대학교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[7952521.6,7121487.1,8266000.0,9186000.0,8600723.4,0.0],"b":[8198774.1,7403725.7,8496000.0,9442000.0,8845946.4,0.0]},{"name":"포항공과대학교","region":"경북","type":"대학교","founding":"사립","closed":false,"a":[5613500.0,0.0,0.0,0.0,5613500.0,0.0],"b":[5613500.0,0.0,0.0,0.0,5613500.0,0.0]},{"name":"한경국립대학교","region":"경기","type":"대학교","founding":"국립","closed":false,"a":[4020513.3,3604640.0,3967440.0,4330040.0,4148840.0,0.0],"b":[4021297.0,3604640.0,3967440.0,4330040.0,4148840.0,0.0]},{"name":"한국공학대학교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[9450433.9,7943904.6,0.0,0.0,9614481.5,0.0],"b":[9449101.3,7948127.8,0.0,0.0,9607286.3,0.0]},{"name":"한국과학기술원","region":"대전","type":"대학교","founding":"특별법법인","closed":false,"a":[6866000.0,6866000.0,6866000.0,0.0,6866000.0,0.0],"b":[6866000.0,6866000.0,6866000.0,0.0,6866000.0,0.0]},{"name":"한국교원대학교","region":"충북","type":"대학교","founding":"국립","closed":false,"a":[3350393.8,3030000.0,3664685.7,4009333.3,3796000.0,0.0],"b":[3456068.7,3126000.0,3780571.4,4136000.0,3916000.0,0.0]},{"name":"한국기술교육대학교","region":"충남","type":"대학교","founding":"사립","closed":false,"a":[4475315.8,3303000.0,0.0,0.0,4727500.0,0.0],"b":[4475287.1,3302304.0,0.0,0.0,4720913.6,0.0]},{"name":"한국방송통신대학교","region":"서울","type":"방송통신대학","founding":"국립","closed":false,"a":[761694.9,730888.8,731600.0,757600.0,2214000.0,0.0],"b":[762435.9,731914.7,731600.0,757600.0,2214000.0,0.0]},{"name":"한국성서대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[7490682.3,7086000.0,8372000.0,0.0,7908000.0,0.0],"b":[7506665.2,7086000.0,8372000.0,0.0,7908000.0,0.0]},{"name":"한국에너지공과대학교","region":"전남·광주","type":"대학교","founding":"특별법법인","closed":false,"a":[9000000.0,0.0,0.0,0.0,9000000.0,0.0],"b":[9000000.0,0.0,0.0,0.0,9000000.0,0.0]},{"name":"한국열린사이버대학교","region":"서울","type":"사이버대학(대학)","founding":"사립","closed":false,"a":[2349103.4,2349103.4,0.0,0.0,0.0,0.0],"b":[2423087.7,2423087.7,0.0,0.0,0.0,0.0]},{"name":"한국예술종합학교","region":"서울","type":"각종학교(대학)","founding":"특별법국립","closed":false,"a":[4806454.7,0.0,0.0,4806454.7,0.0,0.0],"b":[4806454.7,0.0,0.0,4806454.7,0.0,0.0]},{"name":"한국외국어대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[7594228.1,7359601.2,8217302.5,0.0,8913031.9,0.0],"b":[7791804.0,7537100.5,8425138.4,0.0,9113343.3,0.0]},{"name":"한국전통문화대학교","region":"충남","type":"대학교","founding":"특별법국립","closed":false,"a":[3382410.7,2891833.3,3756500.0,3538500.0,3621000.0,0.0],"b":[3483232.1,2977500.0,3868500.0,3644500.0,3729000.0,0.0]},{"name":"한국체육대학교","region":"서울","type":"대학교","founding":"국립","closed":false,"a":[3860074.8,0.0,0.0,3860074.8,0.0,0.0],"b":[3860074.8,0.0,0.0,3860074.8,0.0,0.0]},{"name":"한국침례신학대학교","region":"대전","type":"대학교","founding":"사립","closed":false,"a":[6032225.3,5695028.2,0.0,7615300.0,0.0,0.0],"b":[5989978.1,5699845.0,0.0,7607113.1,0.0,0.0]},{"name":"한국항공대학교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[8935459.5,7108000.0,8552320.0,0.0,9246759.9,0.0],"b":[9210265.3,7322000.0,8628074.0,0.0,9507931.8,0.0]},{"name":"한남대학교","region":"대전","type":"대학교","founding":"사립","closed":false,"a":[7657067.8,6868430.0,7865944.1,8659058.4,8722218.9,0.0],"b":[7869677.4,7040189.9,8087378.7,8880540.7,8945099.9,0.0]},{"name":"한동대학교","region":"경북","type":"대학교","founding":"사립","closed":false,"a":[7471730.5,6995911.7,8136000.0,0.0,8136000.0,0.0],"b":[7413037.9,7125377.9,8136000.0,0.0,8136000.0,0.0]},{"name":"한라대학교","region":"강원","type":"대학교","founding":"사립","closed":false,"a":[7532127.5,6214814.8,0.0,8148822.3,8149604.7,0.0],"b":[7767468.5,6439008.4,0.0,8453225.1,8441442.6,0.0]},{"name":"한림대학교","region":"강원","type":"대학교","founding":"사립","closed":false,"a":[7971522.3,7016695.2,8293176.1,8536206.3,8864277.1,10888291.7],"b":[8226649.5,7222725.0,8531516.8,8782206.3,9126185.2,11200468.3]},{"name":"한서대학교","region":"충남","type":"대학교","founding":"사립","closed":false,"a":[8366237.5,7786924.7,8346892.6,8361876.0,8873789.2,0.0],"b":[8525200.1,7952193.5,8499351.2,8486261.6,9028718.6,0.0]},{"name":"한성대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[7793161.1,6786471.7,0.0,8662377.4,8566029.8,0.0],"b":[8033733.0,7003044.9,0.0,8919330.1,8814267.2,0.0]},{"name":"한세대학교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[8598513.3,7528722.6,8640000.0,9959822.0,9272000.0,0.0],"b":[8859564.3,7816077.4,8877500.0,10233376.1,9528769.2,0.0]},{"name":"한신대학교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[7641273.8,7270761.9,8243447.9,8244300.0,8678484.5,0.0],"b":[7882204.1,7497991.7,8487170.2,8482250.0,8915642.6,0.0]},{"name":"한양대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[9016311.6,7466805.8,8981732.5,9793064.5,9807885.6,11352000.0],"b":[9289910.8,7659372.8,9218764.9,10048625.0,10105084.6,11646000.0]},{"name":"한양대학교(ERICA) 분교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[9004779.7,7414100.8,9332928.6,9586364.1,9678392.2,0.0],"b":[9281769.8,7605548.8,9700226.1,9831849.1,9925309.5,0.0]},{"name":"한양사이버대학교","region":"서울","type":"사이버대학(대학)","founding":"사립","closed":false,"a":[2939051.5,2939051.5,0.0,0.0,0.0,0.0],"b":[2936765.0,2936765.0,0.0,0.0,0.0,0.0]},{"name":"한일장신대학교","region":"전북","type":"대학교","founding":"사립","closed":false,"a":[6810205.5,6020063.3,7280000.0,7234109.6,0.0,0.0],"b":[6852602.7,6020845.1,7280000.0,7220845.1,0.0,0.0]},{"name":"협성대학교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[7896848.6,7027916.3,8931406.7,9045497.1,9047465.3,0.0],"b":[8135252.7,7301520.0,9217062.1,9333934.8,9334325.8,0.0]},{"name":"호남대학교","region":"전남·광주","type":"대학교","founding":"사립","closed":false,"a":[6581105.5,5938948.2,6769616.5,6852069.5,6890115.3,0.0],"b":[6788793.8,6141574.7,7070417.2,7076313.3,6947796.6,0.0]},{"name":"호남신학대학교","region":"전남·광주","type":"대학교","founding":"사립","closed":false,"a":null,"b":[6973029.8,6077139.2,0.0,8286693.3,0.0,0.0]},{"name":"호서대학교","region":"충남","type":"대학교","founding":"사립","closed":false,"a":[8164909.4,7168131.9,8280456.5,8682813.3,8665180.7,0.0],"b":[8412408.0,7391111.1,8533004.1,8935004.4,8920461.4,0.0]},{"name":"호원대학교","region":"전북","type":"산업대학","founding":"사립","closed":false,"a":[7269319.6,6010206.7,7462473.7,7750319.3,7178862.6,0.0],"b":[7501238.6,6278739.9,7653408.1,7930230.0,7566083.1,0.0]},{"name":"홍익대학교","region":"서울","type":"대학교","founding":"사립","closed":false,"a":[8836668.5,7238597.1,7239800.0,9653790.7,9347585.5,0.0],"b":[9101269.7,7455804.1,7473800.0,9940883.3,9628893.2,0.0]},{"name":"홍익대학교 제2캠퍼스","region":"세종","type":"대학교","founding":"사립","closed":false,"a":[8975828.6,7239323.9,0.0,9481371.4,9375095.4,0.0],"b":[9244386.3,7453560.8,0.0,9763584.8,9649495.9,0.0]},{"name":"화성의과학대학교","region":"경기","type":"대학교","founding":"사립","closed":false,"a":[7704138.4,7210792.8,8237894.7,7570907.8,0.0,0.0],"b":[7748928.3,7238309.5,8285606.8,7599447.5,0.0,0.0]},{"name":"화신사이버대학교","region":"부산","type":"사이버대학(대학)","founding":"사립","closed":false,"a":[2527107.2,2527107.2,0.0,0.0,0.0,0.0],"b":[2515636.4,2515636.4,0.0,0.0,0.0,0.0]}]</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const schools = JSON.parse(byId("source-data").textContent);
+const fieldNames = ["인문사회","자연과학","예체능","공학","의학"];
+const normalize = value => value.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu,"");
+const decimalFormats = Array.from({length:3}, (_, maximumFractionDigits) => new Intl.NumberFormat("ko-KR",{maximumFractionDigits}));
+const number = (value, decimals=0) => decimalFormats[decimals].format(value);
+const money = value => value == null ? "자료 없음" : number(value,1)+"원";
+const averageFormat = new Intl.NumberFormat("ko-KR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const man = value => averageFormat.format(value/10000);
+const signed = (value, f) => (value>0?"+":value<0?"−":"")+f(Math.abs(value));
+const rate = (a,b) => (b-a)/a*100;
+const pct = value => signed(value,n=>n.toFixed(2))+"%";
+function make(tag, cls, content) {
+  const node=document.createElement(tag);
+  if(cls) node.className=cls;
+  if(content!=null) node.textContent=content;
+  return node;
+}
+function metric(label,value,cls) {
+  const el=make("div",cls);
+  el.append(make("span","",label),make("b","",value));
+  return el;
+}
+function populate(field,id) {
+  const entries=[...new Set(schools.map(s=>s[field]))].sort((a,b)=>a.localeCompare(b,"ko"));
+  for(const entry of entries) byId(id).append(new Option(entry,entry));
+}
+populate("type","kind");
+populate("region","region");
+let filtered=schools, cohort=[], selected=null;
+function isPaired(s) {
+  return !s.closed && s.a?.[0]>0 && s.b?.[0]>0;
+}
+function averages(rows,col=0) {
+  if(!rows.length) return null;
+  return ["a","b"].map(year=>rows.reduce((sum,s)=>sum+s[year][col],0)/rows.length);
+}
+function summary() {
+  const avg=averages(cohort);
+  byId("stats").replaceChildren(
+    metric("동일 비교 표본",number(cohort.length)+"개","stat"),
+    metric("2025년 평균",avg?man(avg[0])+"만 원":"—","stat"),
+    metric("2026년 평균",avg?man(avg[1])+"만 원":"—","stat"),
+    metric("전년 대비",avg?pct(rate(...avg)):"—","stat"));
+  const mini=byId("overview-bars");
+  const note=byId("overview-change");
+  if(!avg) {
+    mini.replaceChildren();
+    note.textContent="선택한 범위에 두 해를 비교할 수 있는 학교·캠퍼스가 없습니다.";
+    return;
+  }
+  const max=Math.ceil(Math.max(...avg)/1000000)*1000000;
+  mini.replaceChildren(...avg.map((value,index)=>{
+    const row=make("div","overview-bar");
+    const track=make("div","track");
+    track.setAttribute("aria-hidden","true");
+    const fill=make("div",index?"fill latest":"fill");
+    fill.style.width=100*value/max+"%";
+    track.append(fill);
+    row.append(make("span","",2025+index+"년"),track,make("strong","",man(value)));
+    return row;
+  }));
+  note.textContent="평균 차액 "+signed(avg[1]-avg[0],man)+"만 원";
+}
+function chartGroups() {
+  const field={regions:"region",kinds:"type",types:"founding"}[byId("group").value];
+  if(!field) {
+    return fieldNames.map((name,i)=>({name,rows:cohort.filter(s=>s.a[i+1]>0 && s.b[i+1]>0),col:i+1}));
+  }
+  const groups=new Map();
+  for(const s of cohort) {
+    const key=s[field];
+    if(!groups.has(key)) groups.set(key,[]);
+    groups.get(key).push(s);
+  }
+  return Array.from(groups,([name,rows])=>({name,rows,col:0}));
+}
+function renderChart() {
+  const rows=chartGroups().filter(g=>g.rows.length).map(g=>({...g,values:averages(g.rows,g.col)}))
+    .sort((a,b)=>b.values[1]-a.values[1]);
+  if(!rows.length) {
+    const msg=make("p","muted","선택한 범위에 두 해를 비교할 수 있는 등록금 자료가 없습니다.");
+    msg.setAttribute("role","listitem");
+    byId("chart").replaceChildren(msg);
+    return;
+  }
+  const max=Math.ceil(Math.max(...rows.flatMap(row=>row.values))/1000000)*1000000;
+  byId("chart").replaceChildren(...rows.map(row=>{
+    const item=make("div","chart-row");
+    item.setAttribute("role","listitem");
+    const label=make("div");
+    label.append(make("b","",row.name),make("br"),make("small","",row.rows.length+"개"));
+    const tracks=make("div");
+    row.values.forEach((value,i)=>{
+      const mark=make("div","track-row");
+      mark.setAttribute("aria-label",(2025+i)+"년 "+man(value)+"만 원");
+      const track=make("div","track");
+      const fill=make("div",i?"fill latest":"fill");
+      fill.style.width=(100*value/max)+"%";
+      track.append(fill); mark.append(track,make("span","num",man(value)));tracks.append(mark);
+    });
+    item.append(label,tracks,make("strong","num",pct(rate(...row.values))));
+    return item;
+  }));
+}
+function renderDirections() {
+  const counts=[0,0,0];
+  for(const s of cohort) {
+    const diff=s.b[0]-s.a[0];
+    counts[diff>0?0:diff===0?1:2]++;
+  }
+  const ring=make("div","direction-ring");
+  ring.setAttribute("aria-hidden","true");
+  const inner=make("div","direction-ring-inner");
+  inner.append(make("strong","",number(cohort.length)),make("small","","학교·캠퍼스"));
+  ring.append(inner);
+  const list=make("div","direction-list");
+  const colors=["#fe7023","#8a8a8a","#1b1b1b"];
+  const rise=cohort.length?100*counts[0]/cohort.length:0;
+  const stable=cohort.length?100*(counts[0]+counts[1])/cohort.length:0;
+  ring.style.background=cohort.length?("conic-gradient("+colors[0]+" 0 "+rise+"%, "+colors[1]+" "+rise+"% "+stable+"%, "+colors[2]+" "+stable+"% 100%)"):"#cdcdcd";
+  ["상승","동일","하락"].forEach((label,i)=>{
+    const row=make("div","direction-item");
+    const tag=make("span");
+    const dot=make("i","dot");
+    dot.style.background=colors[i];dot.setAttribute("aria-hidden","true");
+    tag.append(dot,document.createTextNode(label));
+    const count=counts[i]+"개";
+    row.append(tag,make("strong","",cohort.length?count+" ("+(100*counts[i]/cohort.length).toFixed(1)+"%)":count));
+    list.append(row);
+  });
+  byId("directions").replaceChildren(ring,list);
+}
+function schoolDetail(s) {
+  const detail=byId("detail");
+  if(!s) {
+    detail.replaceChildren(make("p","muted","조건에 맞는 학교가 없습니다. 필터나 검색어를 바꿔 주세요."));
+    return;
+  }
+  const a=s.a?.[0], b=s.b?.[0];
+  const paired=a>0 && b>0 && !s.closed;
+  const cards=make("div","compare");
+  cards.append(metric("2025년",money(a),"cell"),metric("2026년",money(b),"cell"),
+    metric("전년 대비",paired?signed(b-a,money):"비교 불가","cell"));
+  const note=paired?"증감률 "+pct(rate(a,b)):s.closed?"원본에 폐교 표시가 있는 학교입니다.":
+    a==null||b==null?"한 해의 원자료에 해당 학교·캠퍼스 행이 없습니다.":"0원은 원본 표기이며 증감 계산에서 제외합니다.";
+  detail.replaceChildren(make("h3","",s.name),make("p","muted",[s.type,s.region,s.founding].join(" · ")),cards,
+    make("p","summary-note",note));
+  const wrap=make("div","table-wrap"), table=make("table");
+  table.setAttribute("aria-label","계열별 등록금 비교");
+  const head=table.createTHead().insertRow();
+  ["계열","2025년","2026년","증감률"].forEach(label=>{
+    const th=make("th","",label);th.scope="col";head.append(th);
+  });
+  const body=table.createTBody();
+  fieldNames.forEach((name,i)=>{
+    const x=s.a?.[i+1], y=s.b?.[i+1];
+    if(!(x>0 || y>0)) return;
+    const row=body.insertRow(), th=make("th","",name);
+    th.scope="row";
+    row.append(th,make("td","",x>0?money(x):"—"),make("td","",y>0?money(y):"—"),
+      make("td","",x>0 && y>0 && !s.closed?pct(rate(x,y)):"—"));
+  });
+  if(body.rows.length) {wrap.append(table);detail.append(wrap);}
+}
+const keys=new Map(schools.map(s=>[s,[normalize(s.name),normalize(s.name.replaceAll("대학교","대"))]]));
+function renderSearch(keepSelection) {
+  const query=byId("query").value.trim();
+  const exact=normalize(query);
+  const tokens=query.split(/\s+/).map(normalize).filter(Boolean);
+  const matches=filtered.filter(s=>tokens.every(term=>keys.get(s).some(key=>key.includes(term))));
+  const best=matches.find(s=>exact&&keys.get(s).includes(exact));
+  selected=keepSelection&&matches.includes(selected)?selected:best??matches[0]??null;
+  byId("status").textContent=(tokens.length?"검색 결과 ":"필터에 맞는 학교·캠퍼스 ")+matches.length+"개";
+  const list=byId("results");
+  const buttons=matches.map(s=>{
+    const button=make("button","result");button.type="button";
+    button.setAttribute("aria-pressed",String(s===selected));
+    button.append(make("strong","",s.name),make("small","",s.region+" · "+s.type));
+    button.addEventListener("click",()=>{
+      list.querySelector('[aria-pressed="true"]')?.setAttribute("aria-pressed","false");
+      button.setAttribute("aria-pressed","true");
+      selected=s;
+      schoolDetail(s);
+    });
+    return button;
+  });
+  list.replaceChildren(...buttons);
+  list.hidden=!matches.length;
+  const active=buttons[matches.indexOf(selected)];
+  list.scrollTop=active?active.offsetTop:0;
+  schoolDetail(selected);
+}
+function updateFilters() {
+  const kind=byId("kind").value, region=byId("region").value;
+  filtered=schools.filter(s=>(!kind||s.type===kind)&&(!region||s.region===region));
+  cohort=filtered.filter(isPaired);
+  const scope=(kind||"전체 학교 종류")+" · "+(region||"전체 지역");
+  byId("scope-text").textContent=scope;
+  byId("school-scope").textContent=scope;
+  byId("chart-scope").textContent=scope;
+  byId("reset").disabled=!kind&&!region;
+  summary();renderChart();renderDirections();renderSearch(true);
+}
+["kind","region"].forEach(id=>byId(id).addEventListener("change",updateFilters));
+byId("reset").addEventListener("click",()=>{
+  byId("kind").value="";byId("region").value="";
+  byId("kind").focus();updateFilters();
+});
+byId("group").addEventListener("change",renderChart);
+byId("query").addEventListener("input",()=>renderSearch(false));
+updateFilters();
+const nav=byId("page-nav");
+const pageKeys=["overview","schools","charts","report","video"];
+let currentPage=null;
+function showPage({focus=false}={}) {
+  const hash=location.hash.slice(1);
+  const target=hash.startsWith("report-")?byId(hash):null;
+  const next=pageKeys.includes(hash)?hash:target?.closest("#report")||hash==="media"?"report":"overview";
+  if(next===currentPage && !target && !focus) return;
+  if(currentPage==="video") byId("video").querySelector("video").pause();
+  currentPage=next;
+  for(const id of pageKeys) byId(id).hidden=id!==next;
+  byId("dashboard-hero").hidden=next!=="overview";
+  for(const button of nav.querySelectorAll("a")) {
+    if(button.hash==="#"+next) button.setAttribute("aria-current","page");
+    else button.removeAttribute("aria-current");
+  }
+  const active=byId(next);
+  document.title=active.querySelector("h2").textContent+" | 2025–2026 대학 등록금";
+  if(target?.closest("#report")) {
+    target.scrollIntoView({block:"start"});
+    if(focus) target.focus({preventScroll:true});
+    return;
+  }
+  window.scrollTo(0,0);
+  if(focus) {
+    const heading=active.querySelector("h2");
+    heading.tabIndex=-1;
+    heading.focus({preventScroll:true});
+  }
+}
+window.addEventListener("hashchange",()=>showPage({focus:true}));
+showPage();
+</script>
+</body>
+</html>

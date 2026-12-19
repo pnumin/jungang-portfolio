@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="학교와 날짜를 선택해 나이스 급식 메뉴와 알레르기 정보를 확인하세요.">
+<title>한입급식 — 학교 급식과 알레르기</title>
+<style>
+:root{color-scheme:light;--ink:#141414;--yellow:#f6fd47;--green:#32c444;--pink:#ff82ca;--hot:#fb2f9d;--blue:#46d8f7;--cream:#fff9ef;--paper:#fff;--stroke:2px solid var(--ink);font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;color:var(--ink);line-height:1.55}
+*{box-sizing:border-box}body{margin:0;background:#f3f0e9}h1,h2,h3,p,ul{margin:0}button,input{font:inherit;color:inherit}button,summary{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.6}a{color:inherit;text-underline-offset:4px}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #25257b;outline-offset:3px}[hidden]{display:none!important}
+.app{max-width:1450px;margin:auto;min-height:100dvh;border-inline:var(--stroke);display:grid;grid-template-columns:69px minmax(0,1fr)}
+.rail{background:var(--yellow);border-right:var(--stroke);display:flex;align-items:center;flex-direction:column;padding:16px 0;gap:20px}
+.rail a{text-decoration:none;font-weight:900;letter-spacing:-.075em}.rail .vertical{writing-mode:vertical-rl;font-size:36px;line-height:1.1;letter-spacing:.02em;margin-block:auto}.rail .star{font-size:32px;line-height:1}
+main{min-width:0;padding:10px;display:grid;gap:9px;align-content:start}
+.hero{background:var(--yellow);border:var(--stroke);border-radius:24px;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);min-height:266px}
+.hero-copy{padding:clamp(19px,4vw,49px);z-index:1;align-self:center}
+.hero h1{font-size:clamp(44px,8vw,112px);letter-spacing:-.115em;line-height:.98;font-weight:950;color:var(--ink);text-shadow:4px 4px 0 var(--pink);margin:7px 0 14px}
+.hero-copy p{font-size:clamp(14px,2vw,18px);font-weight:750;max-width:30em}
+.music-control{margin-top:11px;display:flex;align-items:center;gap:6px 9px;flex-wrap:wrap}
+.music-control .music-button{min-height:39px;padding:5px 9px;background:white;font-size:13px;max-width:100%;white-space:normal}
+.music-control .music-button:hover:not(:disabled),.music-control .music-button[aria-pressed=true]{background:var(--pink)}
+.music-mark{display:inline-grid;place-items:center;margin-right:4px;width:20px;height:20px;border:1px solid var(--ink);background:var(--yellow);border-radius:5px;line-height:1}
+.music-control .music-status{font-size:12px;flex-basis:100%}
+.music-control .music-status:empty{display:none}
+.hero-art{position:relative;min-height:180px;isolation:isolate;display:grid;place-items:center}
+.hero-art::before{content:"";position:absolute;width:82%;height:88%;background:var(--hot);transform:rotate(-11deg);border-radius:55% 45% 65% 35%;z-index:-2}
+.hero-character{display:block;width:min(94%,282px);height:auto;filter:drop-shadow(4px 5px 0 var(--ink))}
+.layout{display:grid;grid-template-columns:minmax(250px,.86fr) minmax(0,1.42fr) minmax(215px,.72fr);gap:9px;align-items:start}
+.card{border:var(--stroke);border-radius:21px;min-width:0;overflow:hidden}
+.card h2{font-size:clamp(22px,2.55vw,34px);line-height:1.1;letter-spacing:-.07em;font-weight:900}
+.card h3{font-size:18px;line-height:1.2;letter-spacing:-.055em}
+.controls{background:var(--green);padding:18px}
+.card-title{display:flex;gap:8px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin-bottom:15px}
+.control-block+.control-block{border-top:1px solid #174d1f;margin-top:15px;padding-top:14px}
+label,.field-label{display:block;font-size:14px;font-weight:850;margin-bottom:5px}
+.input-row{display:flex;gap:6px;min-width:0}
+input{width:100%;min-width:0;background:white;min-height:43px;border:var(--stroke);border-radius:9px;padding:7px 9px;font-size:16px}
+.button{border:var(--stroke);background:var(--yellow);border-radius:9px;font-weight:850;padding:7px 12px;min-height:43px;white-space:nowrap}
+.button:hover:not(:disabled){background:white}
+.button.secondary{background:white}
+.button.secondary:hover:not(:disabled){background:var(--yellow)}
+.button.ink{background:var(--ink);color:white;width:100%}.button.ink:hover:not(:disabled){background:#323232}
+.date-nav{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:5px;margin-bottom:8px}
+.date-nav .button{padding-inline:0;font-size:19px}
+.api-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.api-actions .button{white-space:normal}
+.notice{font-size:13px;margin-top:7px}
+.status{font-size:13px;margin:6px 0 3px;min-height:20px}
+.results{list-style:none;padding:0;max-height:205px;overflow:auto;background:white;border:var(--stroke);border-radius:9px;margin-top:6px}
+.results li+li{border-top:1px solid #d4d4d4}
+.school-button{display:block;background:white;border:0;width:100%;text-align:left;padding:7px 9px;overflow-wrap:anywhere}
+.school-button:hover,.school-button[aria-pressed=true]{background:#e9ffbe}
+.school-button small{display:block;color:#42443e;font-size:12px}
+.selected{font-size:13px;font-weight:800;margin-top:8px}
+.meals{background:var(--cream);min-height:360px}
+.meal-head{background:var(--pink);padding:16px 17px;border-bottom:var(--stroke)}
+.meal-head .card-title{margin-bottom:5px}
+.meal-head p{font-size:13px;font-weight:700}
+.source-tag{display:inline-block;border:1px solid var(--ink);border-radius:999px;background:white;padding:2px 8px;font-size:11px;font-weight:850;white-space:nowrap}
+.meal-content{padding:14px 16px}
+.meal-card+.meal-card{margin-top:17px}
+.meal-title{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:0 0 8px;border-bottom:var(--stroke)}
+.meal-title small{font-weight:700}
+.dishes{list-style:none;padding:0}
+.food{padding:9px 0;border-bottom:1px solid #d6d1c7}
+.food-name{display:block;font-size:16px;font-weight:850;overflow-wrap:anywhere}
+.food small{color:#4d4d45;font-size:12px}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.chip{font-size:12px;border:1px solid #53441e;background:#fff3af;border-radius:999px;line-height:1.35;padding:3px 7px;overflow-wrap:anywhere}
+.origin{margin-top:10px;font-size:13px}
+.origin summary{font-weight:800}.origin p{margin:5px 0;white-space:pre-line;overflow-wrap:anywhere}
+.empty{padding:17px 9px 13px;max-width:38ch}
+.empty p{font-size:14px;color:#4b4b44;margin-top:5px}
+.meta{display:grid;gap:9px}
+.guide{background:var(--blue);padding:17px}
+.guide p,.source p{margin-top:7px;font-size:13px}
+.allergens{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:10px}
+.allergens li{background:#ffffffb3;border:1px solid #3b5961;border-radius:8px;padding:4px;font-size:12px;overflow-wrap:anywhere}
+.allergens b{font-variant-numeric:tabular-nums;margin-right:4px}
+.source{background:var(--yellow);padding:15px 17px}.source a{display:block;font-size:13px;font-weight:800;margin-top:6px}
+@media(max-width:1000px){.layout{grid-template-columns:minmax(220px,.83fr) minmax(0,1.3fr)}.meta{grid-column:1/-1;grid-template-columns:1.3fr 1fr}.allergens{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:650px){.app{display:block;border:0}.rail{flex-direction:row;justify-content:space-between;padding:6px 12px;border-right:0;border-bottom:var(--stroke)}.rail .vertical{writing-mode:horizontal-tb;font-size:20px;margin:0}.rail .star{font-size:25px}main{padding:7px;gap:7px}.hero{min-height:0;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);border-radius:17px}.hero-copy{padding:13px}.hero h1{font-size:clamp(31px,8vw,52px);letter-spacing:-.095em}.hero-copy p{font-size:12px}.hero-art{min-height:119px}.hero-character{width:min(100%,240px);filter:drop-shadow(2px 3px 0 var(--ink))}.layout,.meta{grid-template-columns:1fr;gap:7px}.meta{grid-column:auto}.card{border-radius:17px}.controls,.guide,.source{padding:13px}.meals{min-height:0}.allergens{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:350px){.allergens{grid-template-columns:1fr 1fr}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header class="rail"><a class="star" href="#app-title" aria-label="한입급식 처음으로">✦</a><a class="vertical" href="#lookup-title">한입급식</a></header>
+<main>
+<header class="hero">
+<div class="hero-copy">
+<p>학교 급식 조회</p><h1 id="app-title">한입급식</h1><p>학교와 날짜를 골라 메뉴와 알레르기 표시를 확인하세요.</p>
+<div class="music-control">
+<button type="button" class="button music-button" id="music-toggle" aria-label="배경음악" aria-pressed="false" title="바다가 보이는 마을"><span class="music-mark" aria-hidden="true">♪</span><span id="music-label">배경음악 켜기</span></button>
+<p class="music-status" id="music-status" role="status"></p>
+</div>
+<audio id="background-music" src="assets/coastal-town.mp3" preload="none" loop hidden></audio>
+</div>
+<div class="hero-art" aria-hidden="true">
+<img class="hero-character" src="assets/meal-character-sticker.png" width="1254" height="1254" alt="">
+</div>
+</header>
+<div class="layout">
+<section class="card controls" aria-labelledby="lookup-title">
+<div class="card-title"><h2 id="lookup-title">급식 찾기</h2></div>
+<div class="control-block">
+<form id="school-form">
+<label for="school-query">학교명</label>
+<div class="input-row"><input id="school-query" type="search" required placeholder="예: 서울고등학교" autocomplete="off"><button class="button" type="submit">검색</button></div>
+</form>
+<p class="status" id="school-status" role="status"></p>
+<ul class="results" id="school-results" aria-label="학교 검색 결과" hidden></ul>
+<p class="selected" id="selection" hidden></p>
+</div>
+<div class="control-block">
+<label for="date">날짜</label>
+<div class="date-nav"><button type="button" class="button secondary" id="previous" aria-label="전날">←</button><input id="date" type="date" required><button type="button" class="button secondary" id="following" aria-label="다음 날">→</button></div>
+<button type="button" class="button ink" id="load-meals" disabled>급식 조회</button>
+</div>
+<div class="control-block">
+<button type="button" class="button secondary" id="demo">예시 식단 보기</button>
+</div>
+<details class="control-block">
+<summary class="field-label">나이스 API 인증키</summary>
+<form id="key-form">
+<label for="key">발급받은 인증키</label>
+<input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="인증키 입력">
+<div class="api-actions"><button class="button" type="submit">적용</button><button class="button secondary" type="button" id="clear-key">지우기</button></div>
+</form>
+<p class="notice" id="key-status" role="status">인증키 없이 공개 샘플을 조회합니다.</p>
+<p class="notice">인증키는 현재 열린 탭에서만 사용합니다. <a href="https://open.neis.go.kr/portal/guide/actKeyPage.do" target="_blank" rel="noopener">인증키 발급 ↗</a></p>
+</details>
+</section>
+<section class="card meals" id="menu" aria-labelledby="meal-heading">
+<header class="meal-head"><div class="card-title"><h2 id="meal-heading">급식 메뉴</h2><span class="source-tag" id="mode">나이스 공개 샘플</span></div><p id="meal-context">학교를 먼저 선택하세요.</p></header>
+<div class="meal-content" id="meal-content" aria-live="polite"></div>
+</section>
+<div class="meta">
+<section class="card guide" aria-labelledby="allergen-heading">
+<h2 id="allergen-heading">알레르기 번호</h2>
+<p>메뉴의 번호를 나이스 기준으로 식재료 이름과 함께 표시합니다. 표시가 비어 있거나 식단이 바뀐 경우에는 섭취 전 학교에 확인하세요.</p>
+<ul class="allergens" id="legend"></ul>
+</section>
+<section class="card source" aria-labelledby="source-heading">
+<h3 id="source-heading">자료 출처</h3>
+<a href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17320190722180924242823&amp;infSeq=1" target="_blank" rel="noopener">나이스 급식식단정보 ↗</a>
+<a href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17020190531110010104913&amp;infSeq=2" target="_blank" rel="noopener">나이스 학교기본정보 ↗</a>
+</section>
+</div>
+</div>
+</main>
+</div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const music = $("background-music");
+const musicToggle = $("music-toggle");
+const updateMusicControl = () => {
+ const playing = !music.paused && !music.ended && !music.error;
+ musicToggle.setAttribute("aria-pressed",String(playing));
+ $("music-label").textContent=playing?"배경음악 끄기":"배경음악 켜기";
+};
+music.volume=.32;
+musicToggle.addEventListener("click",()=>{
+ $("music-status").textContent="";
+ if(!music.paused){music.pause();updateMusicControl();return;}
+ music.play().catch(error=>{
+  if(error.name==="AbortError")return;
+  $("music-status").textContent="음악을 재생할 수 없습니다. 음원 파일이 있는지 확인해 주세요.";
+  updateMusicControl();
+ });
+});
+["playing","pause","ended","error"].forEach(event=>music.addEventListener(event,updateMusicControl));
+const api = "https://open.neis.go.kr/hub/";
+const allergens = ["","난류","우유","메밀","땅콩","대두","밀","고등어","게","새우","돼지고기","복숭아","토마토","아황산류","호두","닭고기","쇠고기","오징어","조개류","잣"];
+const dateFormat = new Intl.DateTimeFormat("ko-KR",{timeZone:"Asia/Seoul",year:"numeric",month:"long",day:"numeric",weekday:"short"});
+const keyDateFormat = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"});
+let key="", selected=null, isDemo=false, schoolRequest=null, mealRequest=null, results=[];
+const demoSchool = {name:"예시 학교",office:"",code:"",detail:"기능 체험용 식단"};
+function element(tag, cls, text){
+ const node=document.createElement(tag);
+ if(cls) node.className=cls;
+ if(text!=null) node.textContent=text;
+ return node;
+}
+function dateISO(value){
+ const parts=Object.fromEntries(keyDateFormat.formatToParts(value).map(part=>[part.type,part.value]));
+ return [parts.year,parts.month,parts.day].join("-");
+}
+function displayDate(iso){return iso?dateFormat.format(new Date(iso+"T00:00:00+09:00")):"날짜 미선택";}
+function dayShift(iso,delta){const d=new Date(iso+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+delta);return d.toISOString().slice(0,10);}
+$("date").value=dateISO(new Date());
+const demoDate=$("date").value;
+const demoDays={
+ [demoDate]:[{MMEAL_SC_NM:"중식",CAL_INFO:"예시 701.2 Kcal",DDISH_NM:"현미밥<br/>들깨미역국 (5.6)<br/>닭고기덮밥 (1.5.6.15)<br/>사과요거트 (2)<br/>배추김치 (9)"}],
+ [dayShift(demoDate,1)]:[{MMEAL_SC_NM:"중식",CAL_INFO:"예시 688.0 Kcal",DDISH_NM:"보리밥<br/>두부된장국 (5.6)<br/>돈육불고기 (5.6.10)<br/>오이무침<br/>과일샐러드 (1.2.12)"}],
+};
+allergens.slice(1).forEach((allergen,index)=>{
+ const item=element("li");
+ item.append(element("b","",String(index+1)),document.createTextNode(allergen));
+ if(index===17)item.title="굴, 전복, 홍합 포함";
+ $("legend").append(item);
+});
+function cleanText(value){
+ return String(value??"").replace(/&(?:lt|gt|amp|nbsp|quot|#39);/gi,token=>({
+  "&lt;":"<","&gt;":">","&amp;":"&","&nbsp;":" ","&quot;":'"',"&#39;":"'"
+ })[token.toLowerCase()]??token);
+}
+function readDishes(value){
+ return cleanText(value).split(/<br\b[^>]*>|[\r\n]+/i).map(line=>line.trim()).filter(Boolean).map(line=>{
+  const codes=new Set();
+  const name=line.replace(/\(\s*((?:\d{1,2}\s*[.,·]\s*)*\d{1,2}\s*[.]?)\s*\)/g,(match,list)=>{
+   const values=list.match(/\d+/g).map(Number);
+   if(!values.every(n=>n>=1&&n<=19))return match;
+   values.forEach(n=>codes.add(n));return "";
+  }).trim();
+  return {name:name||line,codes:[...codes]};
+ });
+}
+function panel(title,copy){
+ const box=element("div","empty");
+ box.append(element("h3","",title),element("p","",copy));
+ $("meal-content").replaceChildren(box);
+}
+function refreshMode(){
+ $("mode").textContent=isDemo?"예시 · 실제 급식 아님":key?"나이스 Open API":"나이스 공개 샘플";
+ $("meal-context").textContent=selected?selected.name+" · "+displayDate($("date").value):"학교를 먼저 선택하세요.";
+ $("load-meals").disabled=!selected||!$("date").value;
+ $("selection").hidden=!selected;
+ $("selection").textContent=selected?"선택 학교 · "+selected.name:"";
+}
+async function getRows(service,params,owner){
+ const url=new URL(service,api);
+ const actual={Type:"json",pIndex:1,pSize:key?50:5,...params};
+ if(key)actual.KEY=key;
+ for(const [name,value] of Object.entries(actual))url.searchParams.set(name,String(value));
+ const timer=setTimeout(()=>owner.abort("timeout"),12000);
+ try{
+  const response=await fetch(url,{signal:owner.signal,credentials:"omit",referrerPolicy:"no-referrer"});
+  if(!response.ok)throw new Error("나이스 서버가 HTTP "+response.status+" 응답을 보냈습니다.");
+  const data=await response.json();
+  const head=data[service]?.find(part=>part.head)?.head;
+  const result=data.RESULT??head?.find(part=>part.RESULT)?.RESULT;
+  if(result?.CODE==="INFO-200")return {rows:[],total:0};
+  if(result?.CODE && result.CODE!=="INFO-000")throw new Error("나이스 응답 "+result.CODE+" · "+(result.MESSAGE||"요청 정보를 확인하세요."));
+  const rows=data[service]?.find(part=>Array.isArray(part.row))?.row;
+  if(!Array.isArray(rows))throw new Error("급식 또는 학교 자료의 응답 형식을 확인할 수 없습니다.");
+  const total=head?.find(part=>part.list_total_count!=null)?.list_total_count;
+  return {rows,total:Math.max(rows.length,Number(total)||0)};
+ }catch(error){
+  if(owner.signal.reason==="timeout")throw new Error("응답 시간이 초과됐습니다. 잠시 후 다시 시도하세요.");
+  if(owner.signal.aborted)throw error;
+  if(error instanceof TypeError)throw new Error("나이스에 연결할 수 없습니다. 인터넷 연결을 확인하세요.");
+  throw error;
+ }finally{clearTimeout(timer);}
+}
+function showSchools(){
+ const list=$("school-results");
+ list.hidden=!results.length;
+ const rows=results.map(school=>{
+  const row=element("li"), button=element("button","school-button");
+  button.type="button";
+  button.setAttribute("aria-pressed",String(selected?.office===school.office&&selected?.code===school.code&&!isDemo));
+  button.append(element("b","",school.name),element("small","",school.detail));
+  button.addEventListener("click",()=>{
+   list.querySelector('[aria-pressed=true]')?.setAttribute("aria-pressed","false");
+   button.setAttribute("aria-pressed","true");
+   selected=school;isDemo=false;refreshMode();loadMeals();
+  });
+  row.append(button);return row;
+ });
+ list.replaceChildren(...rows);
+}
+function renderMeals(rows){
+ if(!rows.length){
+  panel("등록된 식단이 없습니다",isDemo?"예시는 오늘과 다음 날을 선택하면 볼 수 있습니다.":"휴일이거나 해당 날짜의 식단이 아직 등록되지 않았을 수 있습니다.");
+  return;
+ }
+ const cards=rows.map(row=>{
+  const article=element("article","meal-card");
+  const heading=element("header","meal-title");
+  heading.append(element("h3","",row.MMEAL_SC_NM||"식단"));
+  if(row.CAL_INFO)heading.append(element("small","",cleanText(row.CAL_INFO)));
+  const list=element("ul","dishes");
+  for(const dish of readDishes(row.DDISH_NM)){
+   const li=element("li","food");
+   li.append(element("strong","food-name",dish.name));
+   if(dish.codes.length){
+    const tags=element("div","chips");
+    for(const code of dish.codes)tags.append(element("span","chip",code+" "+allergens[code]));
+    li.append(tags);
+   }else{li.append(element("small","","원문에 알레르기 번호 표시 없음"));}
+   list.append(li);
+  }
+  article.append(heading,list);
+  if(!list.children.length)article.append(element("p","notice","이 식사의 메뉴 내용이 비어 있습니다."));
+  if(row.ORPLC_INFO){
+   const detail=element("details","origin");
+   detail.append(element("summary","","원산지 정보"),element("p","",cleanText(row.ORPLC_INFO).replace(/<br\b[^>]*>/gi,"\n")));
+   article.append(detail);
+  }
+  return article;
+ });
+ $("meal-content").replaceChildren(...cards);
+}
+async function loadMeals(){
+ mealRequest?.abort();
+ mealRequest=null;
+ refreshMode();
+ const date=$("date").value;
+ if(!selected){
+  panel("학교를 선택해 주세요","왼쪽에서 학교명을 검색하거나 예시 식단으로 기능을 체험할 수 있습니다.");return;
+ }
+ if(!date){panel("날짜를 선택해 주세요","날짜를 선택하면 해당 학교의 식단을 조회합니다.");return;}
+ if(isDemo){renderMeals(demoDays[date]||[]);return;}
+ const request=new AbortController();
+ mealRequest=request;
+ panel("식단을 불러오는 중","나이스 교육정보 개방 포털에서 해당 날짜의 정보를 확인하고 있습니다.");
+ try{
+  const {rows}=await getRows("mealServiceDietInfo",{ATPT_OFCDC_SC_CODE:selected.office,SD_SCHUL_CODE:selected.code,MLSV_YMD:date.replaceAll("-","")},request);
+  if(mealRequest===request)renderMeals(rows);
+ }catch(e){
+  if(mealRequest===request&&(!request.signal.aborted||request.signal.reason==="timeout"))panel("급식 조회에 실패했습니다",e.message);
+ }
+}
+$("school-form").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const query=$("school-query").value.trim();
+ if(!query){$("school-status").textContent="학교명을 입력해 주세요.";return;}
+ schoolRequest?.abort();
+ const request=new AbortController();
+ schoolRequest=request;
+ results=[];showSchools();
+ $("school-status").textContent="학교를 검색하는 중입니다.";
+ try{
+  const {rows,total}=await getRows("schoolInfo",{SCHUL_NM:query},request);
+  if(schoolRequest!==request)return;
+  results=rows.filter(r=>r.SCHUL_NM&&r.ATPT_OFCDC_SC_CODE&&r.SD_SCHUL_CODE).map(r=>({
+   name:r.SCHUL_NM,office:r.ATPT_OFCDC_SC_CODE,code:r.SD_SCHUL_CODE,
+   detail:[r.LCTN_SC_NM,r.ORG_RDNMA||r.SCHUL_KND_SC_NM].filter(Boolean).join(" · ")
+  }));
+  showSchools();
+  $("school-status").textContent=results.length
+   ? "검색 결과 "+results.length+"개"+(total>results.length?" · 학교명을 더 구체적으로 입력하면 결과를 좁힐 수 있습니다.":" · 학교를 선택하세요.")
+   : "검색된 학교가 없습니다. 정식 학교명을 입력해 보세요.";
+ }catch(e){
+  if(schoolRequest===request&&(!request.signal.aborted||request.signal.reason==="timeout"))$("school-status").textContent=e.message;
+ }
+});
+$("key-form").addEventListener("submit",event=>{
+ event.preventDefault();
+ const value=$("key").value.trim();
+ if(!value){$("key-status").textContent="발급받은 인증키를 입력하세요.";return;}
+ key=value;
+ $("key").value="";
+ schoolRequest?.abort();schoolRequest=null;
+ $("school-status").textContent="";
+ $("key-status").textContent="인증키를 적용했습니다. 조회할 때 유효 여부를 확인합니다.";
+ loadMeals();
+});
+$("clear-key").addEventListener("click",()=>{
+ key="";$("key").value="";
+ schoolRequest?.abort();schoolRequest=null;
+ $("school-status").textContent="";
+ $("key-status").textContent="인증키 없이 공개 샘플을 조회합니다.";
+ loadMeals();
+});
+$("demo").addEventListener("click",()=>{
+ selected=demoSchool;isDemo=true;$("date").value=demoDate;
+ $("school-results").querySelector('[aria-pressed=true]')?.setAttribute("aria-pressed","false");
+ loadMeals();
+});
+$("date").addEventListener("change",loadMeals);
+$("load-meals").addEventListener("click",loadMeals);
+for(const [id,delta] of [["previous",-1],["following",1]]){
+ $(id).addEventListener("click",()=>{
+  $("date").value=dayShift($("date").value||demoDate,delta);loadMeals();
+ });
+}
+loadMeals();
+</script>
+</body>
+</html>
