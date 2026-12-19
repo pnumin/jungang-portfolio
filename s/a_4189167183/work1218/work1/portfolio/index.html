@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#192646">
+  <meta name="description" content="대학 등록금 분석과 부산중앙고등학교 급식 조회를 담은 웹 포트폴리오">
+  <title>웹 포트폴리오 | 교육 데이터 프로젝트</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#projects">프로젝트로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>웹 포트폴리오</a>
+      <nav aria-label="프로젝트 탐색">
+        <a href="#tuition">등록금 분석</a>
+        <a href="#meals">급식 조회</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="wrap hero-inner">
+        <div class="hero-photo" aria-hidden="true"><img src="./assets/architecture.jpg" width="600" height="780" alt="" fetchpriority="high"></div>
+        <div class="hero-copy">
+          <h1 id="hero-heading">교육 데이터를<br><span>웹으로</span></h1>
+          <p>대학 등록금을 한눈에 비교하고, 날짜를 골라 학교 급식을 확인하는 두 웹 프로젝트를 만들었습니다.</p>
+          <a class="button hero-button" href="#projects">프로젝트 둘러보기 <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+    <section id="projects" class="wrap projects" aria-labelledby="projects-heading">
+      <div class="section-heading">
+        <h2 id="projects-heading">프로젝트</h2>
+      </div>
+      <div class="project-grid">
+        <article class="project" id="tuition">
+          <div class="preview tuition-preview">
+            <div class="preview-panel">
+              <div class="preview-title"><span>2026년 등록금 분포</span><span>단위 · 만 원</span></div>
+              <div class="chart" role="img" aria-label="등록금 구간별 학교·캠퍼스 수. 0~200만 원 2곳, 200~400만 원 45곳, 400~600만 원 27곳, 600~800만 원 90곳, 800~1000만 원 79곳, 1000~1200만 원 1곳.">
+                <div aria-hidden="true"><b style="--count:2"><span>2</span></b><small>0–200</small></div>
+                <div aria-hidden="true"><b style="--count:45"><span>45</span></b><small>200–400</small></div>
+                <div aria-hidden="true"><b style="--count:27"><span>27</span></b><small>400–600</small></div>
+                <div aria-hidden="true"><b style="--count:90"><span>90</span></b><small>600–800</small></div>
+                <div aria-hidden="true"><b style="--count:79"><span>79</span></b><small>800–1,000</small></div>
+                <div aria-hidden="true"><b style="--count:1"><span>1</span></b><small>1,000–1,200</small></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-content">
+            <p class="category">데이터 분석 · 2025–2026</p>
+            <h3>대학 등록금 분석</h3>
+            <p>지역과 설립 유형을 선택해 학교·캠퍼스별 등록금 분포, 순위, 전년 대비 변화를 비교할 수 있습니다.</p>
+            <div class="project-links">
+              <a class="button primary" href="./tuition/index.html">대시보드 열기 <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="./tuition/assets/tuition-report.pdf">PDF 보고서 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="project" id="meals">
+          <div class="preview meals-preview">
+            <div class="preview-panel">
+              <div class="preview-title"><span>부산중앙고등학교</span><span>식단 예시</span></div>
+              <div class="sample-date">
+                <span class="calendar-icon" aria-hidden="true"></span>
+                <time datetime="2021-02-01">2021. 02. 01.</time>
+                <span class="meal-badge">중식</span>
+              </div>
+              <ul class="meal-sample"><li>작은백미밥</li><li>잔치국수</li><li>충무식어묵볶음</li></ul>
+            </div>
+          </div>
+          <div class="project-content">
+            <p class="category">공공 API · 나이스</p>
+            <h3>학교 급식정보 조회</h3>
+            <p>날짜를 고르면 부산중앙고등학교의 급식 메뉴와 칼로리, 알레르기 유발 식재료, 영양 정보와 원산지를 확인할 수 있습니다.</p>
+            <div class="project-links">
+              <a class="button primary" href="./meals/index.html">급식 조회 열기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner"><span>웹 포트폴리오</span><a href="#top">맨 위로 <span aria-hidden="true">↑</span></a></div>
+  </footer>
+</body>
+</html>

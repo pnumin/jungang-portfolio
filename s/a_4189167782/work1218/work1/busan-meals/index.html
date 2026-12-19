@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11392e">
+  <title>부산중앙고 급식표</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="/"><span class="plate" aria-hidden="true"></span>부산중앙고 급식표</a>
+      <a class="header-link" href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17320190722180924242823&amp;infSeq=1" target="_blank" rel="noopener">나이스 원본 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="school">부산중앙고등학교</p>
+        <h1 id="title">급식 식단표</h1>
+        <p>날짜를 선택해 급식 메뉴를 확인하세요.</p>
+      </div>
+      <div class="tray" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    </section>
+    <section class="controls" aria-label="날짜 선택">
+      <form id="date-form">
+        <label for="date">조회 날짜</label>
+        <div class="form-row">
+          <input type="date" id="date" name="date" min="0001-01-01" max="9999-12-31" required>
+          <button class="primary" type="submit">식단 조회</button>
+        </div>
+      </form>
+      <div class="shortcuts" aria-label="날짜 이동">
+        <button type="button" id="previous" aria-label="이전 날짜">〈</button>
+        <button type="button" id="today">오늘</button>
+        <button type="button" id="next" aria-label="다음 날짜">〉</button>
+      </div>
+    </section>
+    <section class="results" aria-labelledby="result-title">
+      <div class="result-heading"><h2 id="result-title">식단</h2><p id="date-label"></p></div>
+      <p id="status" role="status" class="visually-hidden"></p>
+      <div id="meals"></div>
+      <noscript>식단 조회를 사용하려면 브라우저에서 자바스크립트를 활성화하세요.</noscript>
+    </section>
+  </main>
+  <footer class="shell">
+    <span>데이터 제공 · 나이스 교육정보 개방 포털</span>
+    <a href="https://school.busanedu.net/bjungang-h/dv/dietView/selectDietCalendarView.do" target="_blank" rel="noopener">학교 공식 식단표 <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>

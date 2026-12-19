@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>송출금지 ㅣ DEAD AIR</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+:root{--red:#ef3934;--paper:#f5f3ea;--faint:#b7c2c1;--gap:clamp(19px,3.6vmin,55px)}
+html,body{background:#040708;margin:0;height:100%;overflow:hidden;color:var(--paper);font:500 16px "Malgun Gothic","Apple SD Gothic Neo",sans-serif;touch-action:none}
+button{border:none;cursor:pointer;font:inherit;background:none;color:inherit;padding:0;display:flex;align-items:center;justify-content:center}
+button:hover{color:white}button:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
+svg{width:1.24em;height:1.24em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+[hidden]{display:none!important}.fill{position:absolute;inset:0;width:100%;height:100%}
+#hero{background:#050808 url('@hall@') 50% 50%/cover;transition:filter .4s;overflow:hidden}
+#hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#01030366,transparent 59%),linear-gradient(#0005,transparent 18%,transparent 78%,#0009)}
+#playfield{display:block;outline:none;touch-action:none}
+#noise{opacity:.074;mix-blend-mode:screen;pointer-events:none}
+#glass{pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 4px);box-shadow:inset 0 0 11vmin #0007}
+#frame{pointer-events:none;position:absolute;inset:var(--gap);opacity:.7}
+#frame i{position:absolute;width:clamp(18px,3.4vmin,42px);aspect-ratio:1;border:2px solid #d9e4e2}
+#frame i:first-child{left:0;top:0;border-right:none;border-bottom:none}
+#frame i:nth-child(2){right:0;top:0;border-left:none;border-bottom:none}
+#frame i:nth-child(3){left:0;bottom:0;border-right:none;border-top:none}
+#frame i:last-child{right:0;bottom:0;border-left:none;border-top:none}
+.mono,#tc,.rec{font-family:Consolas,"Courier New",monospace}
+#top,#foot{position:absolute;left:calc(var(--gap)*2);right:calc(var(--gap)*2);display:flex;justify-content:space-between;align-items:center;pointer-events:none;color:#e4e8e6}
+#top{top:calc(var(--gap)*1.52);font-size:clamp(14px,2.2vmin,26px);text-shadow:0 1px 5px black}
+.rec,.line,.footItem,#tools{display:flex;gap:.68em;align-items:center}
+.rec{letter-spacing:.05em;font-weight:bold}.dot{width:.66em;height:.66em;border-radius:50%;background:#ff3932;box-shadow:0 0 9px #f00a;animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.5}}#tc{font-size:.86em;letter-spacing:.065em;color:#d3d8d7;margin-left:.5em;font-weight:normal}
+#tools{pointer-events:auto;gap:1em}#tools button{width:1.8em;height:1.8em}#tools button:hover,#tools button:focus-visible{color:#ff4940}
+#foot{bottom:calc(var(--gap)*1.72);font-size:clamp(12px,1.65vmin,22px);color:#c0c7c6;letter-spacing:.06em}
+#foot .mono{letter-spacing:.12em;font-size:1.04em}#foot svg{font-size:1.15em}
+#menu{position:absolute;left:9.35vw;top:49.8%;transform:translateY(-50%);width:min(42vw,76vh)}
+.eyebrow{color:#fc4640;display:flex;align-items:center;font:bold clamp(12px,2vmin,25px) Consolas,monospace;letter-spacing:.54em;gap:1.18em}
+.eyebrow:before{content:'';height:2px;background:var(--red);width:2.4em}
+#logo{display:block;width:100%;margin:1.8vh 0 0 -2.8%;mix-blend-mode:screen;filter:brightness(.96)}
+#menu h1{margin:0;font-size:0}
+#objective{color:#c8cdcb;font-size:clamp(14px,2.04vmin,28px);font-weight:500;letter-spacing:.035em;margin:2.7vh 0 5.3vh;white-space:nowrap;text-shadow:0 1px 7px black}
+#options{display:flex;flex-direction:column;align-items:flex-start;gap:.65vh;font-size:clamp(17px,2.52vmin,32px);font-weight:700;letter-spacing:.09em}
+#options button,.primary{position:relative;justify-content:flex-start;gap:1.05em;width:13.6em;min-height:2.62em;padding:0 1.24em;letter-spacing:.11em;transition:transform .15s,color .15s}
+#options svg{width:1.05em;height:1.05em}
+#options .start,.primary{isolation:isolate;font-weight:bold}
+.start:before,.primary:before{content:"";position:absolute;z-index:-1;background:linear-gradient(99deg,#e42c27,#bb1819 81%,#9e0e0ad4);inset:0;clip-path:polygon(0 3%,35% 1%,56% 2%,99% 0,97% 9%,100% 10%,97% 14%,99% 16%,95% 90%,97% 90%,95% 95%,96% 98%,76% 97%,39% 99%,0 98%)}
+.start:after{content:'';z-index:-1;position:absolute;inset:0 0 0 45%;background:repeating-linear-gradient(-5deg,#0911110d 0 1px,transparent 2px 5px);mix-blend-mode:multiply}
+#options .start{margin-bottom:1vh;height:2.85em;color:white}
+#options button:hover,.primary:hover{transform:translateX(.32em);filter:brightness(1.2)}
+#options button:not(.start){color:#d4d9d7}#options button:not(.start):hover{color:white}#options button:not(.start):hover svg{color:#fa3731}
+#overlay{display:grid;place-items:center;background:#020607bf;backdrop-filter:blur(8px);z-index:5;overflow:auto}
+.panel{width:min(480px,94vw);padding:clamp(23px,4vmin,54px);background:linear-gradient(135deg,#131c1eee,#080d0ef5);border-top:2px solid #a83331;border-bottom:1px solid #384342;box-shadow:0 20px 90px #000a;position:relative;margin:1em 0}
+.panel h2{margin:12px 0 22px;font-size:clamp(28px,4.3vmin,46px);letter-spacing:-.04em}
+.panel .eyebrow{font-size:12px}.close{position:absolute;top:24px;right:24px;font-size:20px;color:#acb5b4}
+.row,.setting{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #cde2e01e;gap:8px;font-size:15px}
+kbd{font:600 .93em Consolas,"Malgun Gothic",monospace;background:#182224;border:1px solid #ffffff40;padding:.18em .5em;border-radius:3px;color:#eee}
+.note{font-size:14px;line-height:1.85;color:#c3cdca;word-break:keep-all;margin:20px 0}.note b{color:#ff6055}
+.panel .primary,.panel .alt{width:100%;height:46px;justify-content:center;letter-spacing:.08em;margin-top:14px}.panel .primary:before{clip-path:none}.panel .alt{border:1px solid #a8b8b74d;color:#dbe2df}.alt:hover{background:#ffffff10}
+input{accent-color:#e93430;cursor:pointer;width:43%}input[type=checkbox]{width:21px;height:21px}select{background:#10191a;color:white;padding:6px 15px;border:1px solid #596869;font:inherit}
+#hud{pointer-events:none;text-shadow:0 2px 6px #000;font-size:clamp(13px,1.9vmin,23px)}
+#aim{position:absolute;top:50%;left:50%;width:5px;height:5px;transform:translate(-50%,-50%);border-radius:100%;background:#fff9;box-shadow:0 0 4px #000}
+#target{position:absolute;top:6%;right:4.35%;font-weight:bold;display:flex;align-items:center;gap:.7em;color:#f0f0e9}
+#target svg{width:1.6em;height:1.6em}#target strong{font:600 1.16em Consolas,monospace;letter-spacing:.08em}
+#status{position:absolute;left:4.35%;bottom:6%;display:flex;flex-direction:column;gap:1em}
+#stamina{width:8.6em;background:#fff3;height:5px}#stamina i{display:block;height:100%;background:#eff5ed;box-shadow:0 0 5px #d4fffb66}
+#hint{position:absolute;bottom:6%;right:4.35%;display:flex;gap:1.5em;align-items:center;font-size:.91em}
+#prompt,#notice{position:absolute;top:64%;left:50%;transform:translate(-50%,-50%);background:#020707c4;padding:.72em 1.12em;white-space:nowrap}
+#notice{top:19%;font-weight:600;letter-spacing:.06em;padding:.8em 2em;background:linear-gradient(90deg,transparent,#000b 17% 83%,transparent)}
+#prompt:empty,#notice:empty{display:none}
+#map{position:absolute;top:49%;left:50%;width:min(64vh,84vw);transform:translate(-50%,-50%);background:#071414ef;border:1px solid #839f9e80;box-shadow:0 0 90px #000c}
+#burn{background:#fff;opacity:0;pointer-events:none}
+#touch{display:none;pointer-events:none}#touch button,#stick{pointer-events:auto;border:1px solid #ffffff61;background:#03080a77;border-radius:100%;width:54px;height:54px;position:absolute;color:white;font-size:13px;font-weight:700}
+#touch button:active{background:#a22}#stick{left:7%;bottom:13%;width:110px;height:110px}#stick i{background:#fff7;width:40%;height:40%;position:absolute;left:30%;top:30%;border-radius:50%}
+#use{right:5%;bottom:16%}#zap{right:calc(6% + 60px);bottom:10%}#sprint{right:calc(6% + 60px);bottom:calc(10% + 65px)}
+#carto{top:16%;right:4%}#torch{right:4%;top:calc(16% + 63px)}#esc{top:5%;left:44%}
+@media (pointer:coarse){#touch{display:block}#hint{display:none}#status{bottom:3%;font-size:12px;flex-direction:row}#top{top:4%}}
+@media(max-aspect-ratio:1/1){#hero{background-position:68% center}#hero:after{background:linear-gradient(90deg,#000a,transparent),linear-gradient(0deg,#000c,transparent)}
+#menu{top:53%;width:min(78vw,53vh);left:9vw}#objective{font-size:clamp(12px,3.4vw,20px);margin:2vh 0 5vh}#options{font-size:clamp(17px,4.3vw,23px)}
+#foot{font-size:11px}#foot .mono{letter-spacing:.02em}#tc{font-size:12px}#target{top:10%;left:6%}#notice{font-size:12px;max-width:83%;white-space:normal;text-align:center}#touch #esc{left:auto;right:4%}}
+@media(max-height:520px){#menu{width:61vh;left:10vw}.eyebrow{font-size:10px}#options{font-size:14px}#options button{min-height:2.25em}#objective{margin:1vh 0 3vh;font-size:12px}#foot{bottom:6%;font-size:10px}#top{top:5%;font-size:13px}.panel{margin:0}}
+</style></head>
+<body>
+<img hidden id="atlasSource" src="@surfaces@" alt=""><img hidden id="faceSource" src="@mask@" alt="">
+<canvas id="playfield" class="fill" tabindex="-1"></canvas>
+<div id="hero" class="fill"></div>
+<canvas id="noise" width="420" height="236" class="fill"></canvas>
+<div id="glass" class="fill"></div>
+<div id="frame"><i></i><i></i><i></i><i></i></div>
+<header id="top"><div class="rec"><span class="dot"></span>REC<span id="tc">00:00:00:00</span></div><div id="tools">
+<button id="volume" aria-label="소리 끄기" title="소리 켜기 / 끄기" data-icon="sound"></button><button id="full" aria-label="전체 화면" title="전체 화면" data-icon="full"></button></div></header>
+<main id="menu"><div class="eyebrow">DEAD AIR</div><h1><img id="logo" src="@title@" alt="송출금지"></h1>
+<div id="objective">녹화 테이프 3개를 찾고 폐방송국을 탈출하라.</div>
+<nav id="options"><button id="start" class="start" data-icon="play">게임 시작</button><button id="how" data-icon="pad">플레이 방법</button><button id="settings" data-icon="gear">설정</button></nav>
+</main>
+<footer id="foot"><span class="footItem" data-icon="phones">헤드폰 착용 권장</span><span class="footItem mono">CAM 01 &nbsp; &nbsp; SP <span data-icon="battery"></span></span></footer>
+<div id="hud" class="fill" hidden><span id="aim"></span><div id="target"><span data-icon="tape"></span><span id="mission">녹화 테이프</span><strong id="count">0 / 3</strong></div>
+<div id="status"><div class="line"><span data-icon="run"></span><div id="stamina"><i id="bar"></i></div></div><div class="line"><span data-icon="flash"></span><span id="charge"></span></div></div>
+<div id="hint"><span><kbd>F</kbd> 손전등</span><span><kbd>M</kbd> 지도</span><span><kbd>Esc</kbd> 일시정지</span></div>
+<div id="notice"></div><div id="prompt"></div><canvas id="map" width="700" height="784" hidden></canvas></div>
+<div class="fill" id="touch" hidden><div id="stick"><i></i></div><button id="use">조사</button><button id="zap">섬광</button><button id="sprint">달리기</button><button id="carto">지도</button><button id="torch">조명</button><button id="esc">Ⅱ</button></div>
+<div id="burn" class="fill"></div><div class="fill" id="overlay" hidden><section class="panel" id="panel" role="dialog" aria-modal="true"></section></div>
+<script>/*LIB*/</script>
+<script>/*GAME*/</script>
+</body></html>

@@ -1,0 +1,108 @@
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  color: #182e27;
+  background: #f5f4ed;
+  line-height: 1.58;
+  --pine: #193d33;
+  --green: #28624e;
+  --line: #dce3da;
+  --muted: #52645b;
+}
+body { margin: 0; }
+button, input { font: inherit; }
+button, summary { cursor: pointer; }
+button { border: 0; }
+:focus-visible { outline: 3px solid #477e65; outline-offset: 3px; }
+.wrap { width: min(880px, calc(100% - 48px)); margin-inline: auto; }
+.masthead { background: var(--pine); color: #fffdf2; overflow: hidden; }
+.hero { position: relative; isolation: isolate; padding-block: 32px 92px; }
+.school { display: flex; align-items: center; gap: 11px; font-size: .9rem; font-weight: 700; }
+.mark {
+  background: #dce8c4;
+  color: var(--pine);
+  border-radius: 11px;
+  padding: 5px 10px;
+}
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2.1rem, 6vw, 3.65rem); line-height: 1.25; letter-spacing: -.07em; margin-block: 27px 12px; }
+.hero p { color: #e0ead9; font-size: .98rem; }
+.plate {
+  position: absolute;
+  z-index: -1;
+  width: 285px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #80a28d70;
+  right: -16px;
+  top: 22px;
+  background: repeating-radial-gradient(circle, transparent 0 35px, #80a28d53 36px 37px);
+}
+.date-card {
+  position: relative;
+  margin-top: -49px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding: 20px 24px;
+  background: #fffefa;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 30px #193d3311;
+  border-radius: 20px;
+}
+label { display: block; font-weight: 750; font-size: .9rem; margin-bottom: 8px; }
+.date-controls, .actions { display: flex; gap: 8px; }
+.date-controls input, .step, .secondary, .primary { min-height: 44px; border-radius: 10px; padding: 8px 14px; }
+.date-controls input, .step, .secondary {
+  color: var(--pine);
+  border: 1px solid var(--line);
+  background: #fcfdf8;
+}
+.date-controls input { min-width: 0; }
+.step { min-width: 44px; padding: 0; font-size: 1.5rem; line-height: 1; }
+.primary { display: inline-flex; align-items: center; justify-content: center; gap: 12px; color: white; background: var(--green); font-weight: 750; }
+.primary:hover { background: var(--pine); }
+.secondary:hover, .step:hover { background: #e9efe2; }
+.results { margin-top: 36px; }
+.results-heading { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 13px; }
+h2 { font-size: 1.45rem; letter-spacing: -.04em; }
+#result-date { color: var(--muted); font-size: .9rem; }
+.status {
+  padding: 32px 20px;
+  border: 1px dashed #c6d1c6;
+  border-radius: 16px;
+  text-align: center;
+  color: var(--muted);
+  background: #fbfcf6;
+  overflow-wrap: anywhere;
+}
+.status .secondary { display: block; margin: 12px auto 0; }
+.meals { display: grid; gap: 16px; }
+.meal { background: #fffefa; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.meal-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; background: #e7efe1; }
+.calories { color: var(--pine); font-size: .85rem; }
+.dishes { list-style: none; margin: 0; padding: 6px 20px 12px; }
+.dishes li { padding: 8px 0; }
+.dishes li + li { border-top: 1px solid var(--line); }
+.allergen-note { display: block; color: #72643d; font-size: .84rem; }
+details { color: var(--muted); }
+.meal details { border-top: 1px solid var(--line); }
+summary { padding: 12px 20px; font-weight: 700; }
+.detail-list { margin: 0 20px 16px; padding-inline-start: 18px; }
+.allergens { margin-top: 22px; border: 1px solid var(--line); border-radius: 14px; background: #fffefa; }
+.allergens ol { margin: 0 20px 16px; padding-inline-start: 24px; columns: 3; }
+.allergens li { break-inside: avoid; }
+footer { padding-block: 24px 32px; font-size: .84rem; }
+footer a { color: var(--muted); text-underline-offset: 4px; }
+@media (max-width: 520px) {
+  .wrap { width: calc(100% - 32px); }
+  .plate { top: 45px; right: -120px; opacity: .55; }
+  .date-card { padding: 16px; }
+  .date-card > div { width: 100%; }
+  .date-controls input, .actions .primary { flex: 1; }
+  .date-controls input { width: 0; }
+  .allergens ol { columns: 2; }
+}
