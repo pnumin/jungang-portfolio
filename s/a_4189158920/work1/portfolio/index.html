@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c6dfb7">
+  <meta name="description" content="대학 등록금 분석과 부산중앙고등학교 급식정보 조회를 소개하는 웹 포트폴리오입니다.">
+  <title>교육 데이터 웹 포트폴리오</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#projects">프로젝트로 건너뛰기</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="#top"><span aria-hidden="true"></span> 웹 포트폴리오</a>
+    <nav aria-label="프로젝트 바로가기">
+      <a href="#tuition">등록금 분석</a>
+      <a href="#meals">급식정보 조회</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="hero-frame">
+        <h1 id="title">교육 데이터<span>웹 포트폴리오</span></h1>
+        <p class="hero-description">대학 등록금을 비교하고, 우리 학교 급식을 조회합니다.</p>
+        <a class="hero-link" href="#projects">프로젝트 보기 <span aria-hidden="true">↓</span></a>
+
+        <div class="slide-stack" aria-hidden="true">
+          <div class="slide contents-slide">
+            <span class="contents-label">프로젝트</span>
+            <div class="contents-list">
+              <div><b>01</b><span>대학 등록금 분석<small>2025–2026년 비교</small></span></div>
+              <div><b>02</b><span>학교 급식정보 조회<small>날짜별 식단과 영양 정보</small></span></div>
+            </div>
+          </div>
+          <div class="slide meal-slide">
+            <div class="meal-slide-copy"><strong>우리 학교 급식표</strong><span>부산중앙고등학교</span></div>
+            <img src="school-meals/meal-tray.jpg" alt="" width="900" height="600">
+            <span class="meal-slide-tab">급식정보 조회</span>
+          </div>
+          <div class="slide cover-slide">
+            <div class="cover-top"></div>
+            <div class="cover-title">
+              <span>2025–2026 교육 데이터 분석</span>
+              <strong>일반 대학교 등록금 비교</strong>
+              <i lang="en">University Tuition Analysis</i>
+            </div>
+            <div class="cover-bottom">
+              <span>비교 대상<strong>205개</strong>학교·캠퍼스</span>
+              <span class="cover-accent" lang="en">2025 → 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="projects wrap" aria-labelledby="projects-title">
+      <h2 id="projects-title">프로젝트</h2>
+      <div class="project-grid">
+        <article id="tuition" class="project">
+          <figure class="project-visual tuition-visual">
+            <figcaption class="visual-caption">
+              <b>등록금 증감률 분포</b>
+              <span>학교·캠퍼스 수</span>
+            </figcaption>
+            <div class="chart" role="img" aria-label="205개 학교·캠퍼스의 등록금 증감률 분포. 3% 이상 3.5% 미만 구간이 80개로 가장 많습니다.">
+              <div class="chart-bars" aria-hidden="true">
+                <span style="--count:2"></span><span style="--count:5"></span><span style="--count:11"></span>
+                <span style="--count:34"></span><span style="--count:13"></span><span style="--count:3"></span>
+                <span style="--count:6"></span><span style="--count:7"></span><span style="--count:42"></span>
+                <span style="--count:80"></span><span style="--count:1"></span><span style="--count:1"></span>
+              </div>
+              <div class="chart-ticks" aria-hidden="true"><span>−1.5%</span><span>0%</span><span>1.5%</span><span>3%</span><span>4.5%</span></div>
+            </div>
+          </figure>
+          <div class="project-body">
+            <p class="project-meta">2025–2026 · 데이터 대시보드</p>
+            <h3>대학 등록금 분석</h3>
+            <p>205개 일반 대학교·캠퍼스의 등록금을 설립구분과 지역별로 비교합니다. 증감률 분포와 인상 순위를 확인하고, 보고서와 영상으로 분석 결과를 살펴볼 수 있습니다.</p>
+            <a class="project-link" href="../index.html">등록금 대시보드 열기 <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article id="meals" class="project">
+          <figure class="project-visual photo-visual">
+            <img src="school-meals/meal-tray.jpg" alt="" width="900" height="600">
+            <figcaption>급식 예시 이미지</figcaption>
+          </figure>
+          <div class="project-body">
+            <p class="project-meta">부산중앙고등학교 · 나이스 급식 데이터</p>
+            <h3>학교 급식정보 조회</h3>
+            <p>오늘이나 원하는 날짜를 선택해 부산중앙고등학교의 급식 메뉴를 확인합니다. 식단별 열량, 알레르기 유발 성분, 영양과 원산지 정보를 함께 볼 수 있습니다.</p>
+            <a class="project-link" href="school-meals/index.html">급식표 열기 <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <span>교육 데이터 웹 포트폴리오</span>
+    <a href="#top">맨 위로 <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

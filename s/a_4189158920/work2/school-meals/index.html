@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7ef">
+  <meta name="description" content="날짜별 부산중앙고등학교 급식 메뉴, 열량, 알레르기 정보">
+  <title>부산중앙고등학교 급식표</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">급</span> 부산중앙고등학교</div>
+      <a href="#lookup" class="top-link">급식 조회 <span aria-hidden="true">↘</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">부산중앙고등학교</p>
+        <h1 id="page-title">우리 학교<br>급식표<span>.</span></h1>
+        <p class="intro">날짜를 골라 급식 메뉴와 영양 정보를 확인하세요.</p>
+      </div>
+      <figure class="hero-photo">
+        <img src="meal-tray.jpg" alt="" width="900" height="600">
+        <figcaption>급식 예시 이미지</figcaption>
+      </figure>
+    </section>
+    <section id="lookup" class="lookup" aria-labelledby="lookup-title">
+      <div class="lookup-head">
+        <h2 id="lookup-title">날짜 선택</h2>
+        <form id="date-form">
+          <label class="sr-only" for="date">조회할 날짜</label>
+          <input id="date" type="date" min="1900-01-01" max="9999-12-31" required>
+          <button type="submit" class="primary">조회 <span aria-hidden="true">↗</span></button>
+          <button type="button" id="today" class="secondary">오늘</button>
+        </form>
+      </div>
+      <div class="date-strip" id="date-strip" role="group" aria-label="선택한 주의 날짜"></div>
+    </section>
+    <section class="results" aria-labelledby="result-title">
+      <div class="results-head">
+        <h2 id="result-title">급식 식단</h2>
+        <span id="today-label" class="today-label" hidden>오늘</span>
+      </div>
+      <p id="announcement" class="sr-only" role="status"></p>
+      <div id="result" aria-busy="true"></div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <span>부산중앙고등학교 급식표</span>
+      <a href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17320190722180924242823&amp;infSeq=2">출처 · 나이스 교육정보 개방 포털 ↗</a>
+    </div>
+  </footer>
+  <template id="meal-template">
+    <article class="meal">
+      <div class="meal-head">
+        <span class="meal-icon" aria-hidden="true"></span>
+        <h3></h3>
+        <span class="calories" hidden></span>
+      </div>
+      <ul class="menu"></ul>
+      <details class="meal-details" hidden>
+        <summary>영양·원산지 정보</summary>
+        <div class="meal-facts"></div>
+      </details>
+    </article>
+  </template>
+</body>
+</html>

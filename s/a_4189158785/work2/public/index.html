@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173c31">
+  <title>부산중앙고등학교 급식실</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a href="/" class="brand"><span class="brand-mark" aria-hidden="true"><i class="glyph fork"></i></span><span>부산중앙고등학교<span class="brand-divider"></span><small>급식실</small></span></a>
+      <a class="portal" href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17320190722180924242823&amp;infSeq=1" target="_blank" rel="noopener">나이스 교육정보 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="hero-school"><span></span>부산중앙고등학교</p>
+        <h1 id="page-title">우리 학교<br>급식 식단표</h1>
+        <p class="hero-description">날짜를 선택해 식단과 영양 정보를 확인하세요.</p>
+      </div>
+      <span class="image-label">급식 예시 이미지</span>
+    </section>
+    <div class="columns">
+      <section class="main-column" aria-labelledby="meal-date">
+        <div class="section-heading">
+          <div class="heading-title"><span class="section-icon" aria-hidden="true"><i class="glyph fork"></i></span><h2 id="meal-date">급식 식단</h2></div>
+          <span id="today-label" class="today-label" hidden>오늘</span>
+        </div>
+        <div id="meal-results" aria-busy="true"></div>
+        <p id="announcement" class="sr-only" role="status"></p>
+        <noscript>장치의 브라우저에서 JavaScript를 켜면 식단을 조회할 수 있습니다.</noscript>
+      </section>
+      <aside class="sidebar" aria-label="날짜 조회 및 알레르기 안내">
+        <section class="panel calendar-panel" aria-labelledby="calendar-heading">
+          <div class="panel-heading"><span class="section-icon" aria-hidden="true"><i class="glyph calendar"></i></span><h2 id="calendar-heading">급식 날짜 조회</h2></div>
+          <form id="date-form">
+            <label for="date-input">조회할 날짜</label>
+            <div class="date-field">
+              <button type="button" class="date-arrow" id="previous" aria-label="이전 날짜"><i class="glyph chevron left" aria-hidden="true"></i></button>
+              <input type="date" id="date-input" name="date" required min="0001-01-01" max="9999-12-31">
+              <button type="button" class="date-arrow" id="next" aria-label="다음 날짜"><i class="glyph chevron" aria-hidden="true"></i></button>
+            </div>
+            <div class="date-actions">
+              <button type="button" class="secondary" id="today">오늘</button>
+              <button type="submit" class="primary">식단 조회 <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+        </section>
+        <details class="panel allergens-guide">
+          <summary><span class="section-icon amber" aria-hidden="true">!</span><div><h2>알레르기 유발 식재료</h2><p>요리 옆 번호의 의미를 확인하세요.</p></div><i class="glyph chevron" aria-hidden="true"></i></summary>
+          <ol id="allergen-list"></ol>
+        </details>
+      </aside>
+    </div>
+  </main>
+  <footer class="wrap footer">
+    <span>부산중앙고등학교 급식실</span>
+    <a href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17320190722180924242823&amp;infSeq=1" target="_blank" rel="noopener">자료 출처 · 나이스 교육정보 개방 포털 <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>

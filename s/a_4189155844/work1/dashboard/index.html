@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060b32">
+  <title>대학 등록금 대시보드 | 2025–2026</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="tuition-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#analysis">비교 결과로 바로가기</a>
+  <header class="top">
+    <div class="shell nav">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> 등록금 <span>대시보드</span></a>
+      <nav aria-label="주요 메뉴">
+        <a href="#schools">학교별 데이터</a>
+        <a class="report-link" href="../output/pdf/2025-2026 대학 등록금 시각화 보고서.pdf" target="_blank" rel="noopener">PDF 보고서 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <img class="powder" src="powder.webp" width="850" height="693" alt="">
+      <div class="hero-copy">
+        <p class="years">2025 <span aria-hidden="true">→</span><span class="sr-only">년부터</span> 2026<span class="sr-only">년</span></p>
+        <h1 id="hero-title">대학 등록금은<br><em>얼마나 올랐을까?</em></h1>
+        <p class="hero-desc">설립 유형과 지역을 선택해<br class="mobile-break"> 등록금 수준과 전년 대비 변화를 비교하세요.</p>
+        <a class="primary" href="#analysis">비교 결과 보기 <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section id="analysis" class="shell analysis" aria-labelledby="analysis-title">
+      <div class="section-head">
+        <h2 id="analysis-title">등록금 비교</h2>
+        <button type="button" class="link-button" id="reset">↺ 필터 초기화</button>
+      </div>
+      <div class="filters panel">
+        <fieldset>
+          <legend>설립 유형</legend>
+          <div class="segment">
+            <label><input type="radio" name="ownership" value="all" checked><span>전체</span></label>
+            <label><input type="radio" name="ownership" value="private"><span>사립</span></label>
+            <label><input type="radio" name="ownership" value="public"><span>국·공립</span></label>
+          </div>
+        </fieldset>
+        <label class="select-field" for="region"><span>지역</span><select id="region"><option value="all">전체 지역</option></select></label>
+        <label class="select-field" for="scope"><span>학교 범위</span><select id="scope"><option value="university">일반 대학교</option><option value="all">모든 학교 유형</option></select></label>
+      </div>
+      <p class="context" id="context" role="status"></p>
+      <div class="metrics" id="metrics" aria-label="주요 지표"></div>
+
+      <div class="charts">
+        <article class="panel chart trend">
+          <div class="chart-head"><div><h3>연도별 평균 등록금</h3><p>동일 학교·캠퍼스 기준</p></div><span class="chart-unit">단위 만 원</span></div>
+          <div id="trend-chart"></div>
+        </article>
+        <article class="panel chart movement">
+          <div class="chart-head"><div><h3>등록금 변동</h3><p>학교·캠퍼스별 상승 · 동일 · 하락</p></div></div>
+          <div id="movement-chart"></div>
+        </article>
+        <article class="panel chart fields">
+          <div class="chart-head"><div><h3>계열별 평균 등록금</h3><p>두 해 모두 해당 계열 등록금이 있는 학교·캠퍼스 기준</p></div><span class="chart-unit">단위 만 원</span></div>
+          <div id="field-chart"></div>
+        </article>
+        <article class="panel chart regions">
+          <div class="chart-head"><div><h3>지역별 평균 등록금</h3><p>2026년 등록금 및 전년 대비 증감률</p></div><span class="chart-unit">단위 만 원</span></div>
+          <div id="region-chart"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="schools" class="shell schools" aria-labelledby="schools-title">
+      <div class="section-head"><h2 id="schools-title">학교별 데이터</h2><span id="table-count" class="table-count"></span></div>
+      <div class="panel">
+        <div class="table-tools">
+          <label class="search"><span class="sr-only">학교 이름 검색</span><input id="search" type="search" placeholder="학교 이름 검색"></label>
+          <label class="select-field sort"><span class="sr-only">학교 목록 정렬</span><select id="sort"><option value="rate">증감률 높은 순</option><option value="low-rate">증감률 낮은 순</option><option value="tuition">등록금 높은 순</option><option value="name">학교명 가나다순</option></select></label>
+        </div>
+        <div class="table-scroll" tabindex="0" aria-label="학교별 등록금 표">
+          <table>
+            <thead><tr><th scope="col">학교·캠퍼스</th><th scope="col">지역</th><th scope="col">설립 구분</th><th scope="col">2025년</th><th scope="col">2026년</th><th scope="col">증감률</th></tr></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span id="page-info" aria-live="polite"></span>
+          <div><button type="button" id="prev" aria-label="이전 페이지">‹</button><button type="button" id="next" aria-label="다음 페이지">›</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <details>
+      <summary>자료와 분석 기준</summary>
+      <p>두 해에 모두 등록금이 양수로 기록된 학교·캠퍼스를 연결했습니다. 학교·캠퍼스별 등록금의 단순평균을 사용하며, 평균 증감률은 두 연도의 평균을 비교한 값입니다.</p>
+      <p>국·공립은 원자료의 국립, 공립, 국립대법인, 특별법국립을 합한 범주입니다. 특별법법인은 설립 유형 전체에 포함됩니다. 지역은 원자료 표기를 맞추기 위해 전남과 광주를 합산했습니다.</p>
+      <p>원자료 <a href="../data/2025.xlsx">2025.xlsx</a> · <a href="../data/2026.xlsx">2026.xlsx</a></p>
+    </details>
+  </footer>
+</body>
+</html>

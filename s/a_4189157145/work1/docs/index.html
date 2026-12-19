@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2025–2026 대학 등록금 대시보드</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="tuition-data.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="top">
+    <div class="wrap masthead">
+      <a class="brand" href="#main"><span aria-hidden="true"></span> 대학 등록금 분석</a>
+      <nav aria-label="페이지 탐색"><a href="#analysis">등록금 비교</a><a href="#media">보고서·영상</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="cover" aria-labelledby="title">
+      <div class="cover-copy">
+        <p class="period">2025–2026</p>
+        <h1 id="title">대학 등록금,<br> 얼마나 올랐나</h1>
+        <p>같은 대학·캠퍼스의 두 해 등록금을 비교합니다.</p>
+      </div>
+      <div class="motif" aria-hidden="true"></div>
+    </section>
+
+    <section class="analysis" id="analysis" aria-labelledby="analysis-title">
+      <div class="section-head">
+        <h2 id="analysis-title">등록금 비교</h2>
+        <p id="scope" role="status"></p>
+      </div>
+      <form class="filters" id="filters">
+        <label for="owner">설립구분</label>
+        <select id="owner" name="owner"><option value="">설립구분 전체</option></select>
+        <label for="region">지역</label>
+        <select id="region" name="region"><option value="">지역 전체</option></select>
+        <button id="reset" type="reset">초기화</button>
+      </form>
+      <p id="empty" class="empty" hidden>이 조건에 해당하는 대학·캠퍼스가 없습니다. 설립구분이나 지역을 바꿔 보세요.</p>
+      <div id="results">
+        <div class="metrics">
+          <div><p class="metric-label">비교 대상</p><p class="metric-value" id="count"></p><p>대학·캠퍼스</p></div>
+          <div><p class="metric-label">2026년 평균 등록금</p><p class="metric-value" id="current"></p><p id="baseline"></p></div>
+          <div><p class="metric-label">평균 등록금 증감률</p><p class="metric-value" id="rate"></p><p id="difference"></p></div>
+        </div>
+        <div class="overview">
+          <article class="panel">
+            <h3>연도별 평균 등록금</h3>
+            <div id="averages" class="average-chart"></div>
+            <div class="scale" aria-hidden="true"><span>0</span><span id="average-scale"></span></div>
+          </article>
+          <article class="panel movement">
+            <h3>등록금 변화</h3>
+            <div id="distribution" class="stack" aria-hidden="true"></div>
+            <ul id="movement-key" class="movement-key"></ul>
+          </article>
+        </div>
+        <article class="panel ranking">
+          <div class="rank-head">
+            <h3 id="rank-heading">등록금 증감률 순위</h3>
+            <fieldset class="segmented">
+              <legend class="sr-only">순위 기준</legend>
+              <label><input type="radio" name="ranking" value="rate" checked><span>증감률</span></label>
+              <label><input type="radio" name="ranking" value="change"><span>증감액</span></label>
+            </fieldset>
+          </div>
+          <div class="table-scroll">
+            <table aria-labelledby="rank-heading">
+              <thead><tr><th scope="col">순위</th><th scope="col">대학·캠퍼스</th><th scope="col">지역</th><th scope="col">2025년</th><th scope="col">2026년</th><th scope="col" id="rank-metric" aria-sort="descending">증감률</th></tr></thead>
+              <tbody id="ranking-rows"></tbody>
+            </table>
+          </div>
+          <p class="table-note" id="ranking-note"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="media" id="media" aria-labelledby="media-title">
+      <div class="section-head">
+        <h2 id="media-title">보고서와 영상</h2>
+        <p>전체 205곳을 비교한 자료</p>
+      </div>
+      <div class="media-grid">
+        <article class="panel media-card">
+          <div class="media-title">
+            <h3>등록금 분석 보고서</h3>
+            <a href="media/tuition-report.pdf" target="_blank" rel="noopener">PDF 새 창 <span aria-hidden="true">↗</span></a>
+          </div>
+          <iframe title="2025–2026 대학 등록금 분석 PDF" src="media/tuition-report.pdf#view=FitH"></iframe>
+        </article>
+        <article class="panel media-card">
+          <div class="media-title">
+            <h3>등록금 모션그래픽</h3>
+            <a href="media/tuition-motion.mp4" target="_blank" rel="noopener">MP4 새 창 <span aria-hidden="true">↗</span></a>
+          </div>
+          <video controls playsinline preload="metadata" poster="video-poster.jpg" aria-label="등록금 분석 한국어 나레이션 영상">
+            <source src="media/tuition-motion.mp4" type="video/mp4">
+            <a href="media/tuition-motion.mp4">MP4 파일 열기</a>
+          </video>
+          <p class="media-caption">1분 31초 · 한국어 나레이션 · 한글 자막</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="method">
+      <h2>집계 기준</h2>
+      <p>두 해 모두 학교명이 일치하고 등록금이 양수인 ‘대학교’ 행을 학교·캠퍼스별로 동일 가중치로 집계했습니다. 설립구분은 원자료의 값을 따르며, 지역은 2026년 분류를 적용했습니다. ‘전남·광주’는 한 권역입니다.</p>
+      <p>자료 2025년 및 2026년 대학 등록금 자료</p>
+    </footer>
+  </main>
+  <noscript>필터와 차트를 사용하려면 JavaScript를 켜 주세요.</noscript>
+</body>
+</html>
+
+
+

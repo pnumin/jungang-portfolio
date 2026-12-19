@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="대학 등록금 분석 대시보드와 부산중앙고등학교 급식정보 조회 웹 프로젝트를 소개합니다.">
+  <title>웹 포트폴리오 | 등록금 분석 · 급식정보 조회</title>
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#projects">프로젝트로 건너뛰기</a>
+  <header class="frame topbar">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span> 웹 포트폴리오</a>
+    <nav aria-label="프로젝트 메뉴">
+      <a href="#tuition">등록금 분석</a>
+      <a href="#meal">급식정보 조회</a>
+    </nav>
+  </header>
+
+  <main class="frame">
+    <section class="intro" aria-labelledby="main-title">
+      <h1 id="main-title">교육 데이터를<br><em>한눈에.</em></h1>
+      <div class="intro-aside">
+        <p>대학 등록금의 변화를 비교하고,<br class="wide-break"> 우리 학교의 오늘 급식을 확인합니다.</p>
+        <a class="jump" href="#projects">프로젝트 보기 <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="projects" id="projects" aria-labelledby="projects-title" tabindex="-1">
+      <h2 id="projects-title">프로젝트</h2>
+      <div class="project-grid">
+        <article class="project" id="tuition" aria-labelledby="tuition-title">
+          <a class="preview tuition-preview" href="work1/docs/index.html" aria-label="대학 등록금 분석 대시보드 열기">
+            <div class="chart">
+              <div class="chart-heading">
+                <span>연도별 평균 등록금</span>
+                <strong>+2.21%</strong>
+              </div>
+              <div class="chart-row">
+                <span>2025</span><span class="track"><i style="--width: 88.95%"></i></span><b>711.6</b>
+              </div>
+              <div class="chart-row latest">
+                <span>2026</span><span class="track"><i style="--width: 90.91%"></i></span><b>727.3</b>
+              </div>
+              <div class="chart-note"><span>205개 학교·캠퍼스</span><span>단위 · 만 원</span></div>
+            </div>
+          </a>
+          <div class="project-body">
+            <p class="project-type">데이터 시각화</p>
+            <h3 id="tuition-title">대학 등록금 분석</h3>
+            <p class="description">2025년과 2026년 등록금을 지역과 설립구분별로 비교합니다. 학교·캠퍼스별 등록금과 인상률을 확인할 수 있습니다.</p>
+            <div class="actions">
+              <a class="primary" href="work1/docs/index.html#analysis">대시보드 보기 <span aria-hidden="true">↗</span></a>
+              <a href="work1/docs/index.html#resources">보고서·영상 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" id="meal" aria-labelledby="meal-title">
+          <a class="preview meal-preview" href="#meal-run" aria-label="급식정보 조회 실행 안내">
+            <img src="work2/public/lunch.png" width="1536" height="1024" alt="">
+            <span class="meal-caption"><small>부산중앙고등학교</small><strong>우리 학교<br>급식 식단표</strong></span>
+          </a>
+          <div class="project-body">
+            <p class="project-type">공공 API 연동</p>
+            <h3 id="meal-title">급식정보 조회</h3>
+            <p class="description">나이스 급식 데이터를 이용해 날짜별 식단과 알레르기 유발 식재료, 열량, 영양 정보, 원산지를 확인합니다.</p>
+            <div class="actions">
+              <a class="primary" href="http://127.0.0.1:3000/" target="_blank" rel="noopener">급식 조회 열기 <span aria-hidden="true">↗</span></a>
+              <a href="#meal-run">실행 안내 <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="setup" id="meal-run" aria-labelledby="setup-title">
+      <h2 id="setup-title">급식 조회 실행 안내</h2>
+      <div>
+        <p>Node.js 20 이상이 설치된 환경에서 아래 명령을 실행한 뒤, <strong>급식 조회 열기</strong>를 선택하세요. 나이스 급식 데이터를 조회하려면 인터넷 연결이 필요합니다.</p>
+        <pre><code>cd "C:/Users/Admin/Desktop/work1218/work2"
+node server.mjs</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="frame footer">
+    <span>웹 포트폴리오</span>
+    <a href="#top">맨 위로 <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
