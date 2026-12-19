@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>입시 | 내 꿈의 대학 찾기</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABz0lEQVR42mNkQAIafjf+M9AB3NikwQhjM9HbcnS7mOhtObojGAfCcmTAxDDAYNQBLMQoYmZmZIjxFmAIcOJnUJRmY/j77z/DzQc/GVbs+MCwaf8nFLUOpjwM02ukGRgYGBhsE+4yvHn/hzIHsLMxMsyolWGw0ONCEmVkMNTgZDDU4GSw1ONiqJr0guH/fxpFQXqoMIOFHhfDv/8MDG2zXzFYRN9hsEu4yzB3/TsGBgYGhgAnfoYgF37apYFAJ4jhG/Z9ZFi85T3Dxy9/GV6//8PQs+A1w+kr3xgYGBgYgpxp6AAxYUgs3bj3E0PuOlRMUoSFdg54/Q6SiNQV2THkNJUgYi/e/qGdAzYf+ASP62hvQQZ+HmYGEUEWhpIEUQZTHUjCRM8JVM2GU1e+ZTDU5GQw1uJkqEkTY6hJE0OR33b4M8OqnR9o54AfP/8xJNQ8ZojzE2Twc+BjUJBiY/j37z/DrYc/GVbu/MiwYd9HsrPg0KqMeLmZGK5vVGe4vlGdwcuWF6c6B1MeuDpBPuZhUhegg94SKYbekpFUG6KD4p5nDNsOf8aZBmC14fANgWGVBkZbxaMOYELuKNIb3NikwciE3lulp+UoUUBPRyDbBQAdGZW6mdD4SAAAAABJRU5ErkJggg==">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="univ-info.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap masthead">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">입</span>
+        <div><h1 class="brand-name">입시</h1><span class="brand-description">내 꿈의 대학 찾기</span></div>
+      </div>
+      <span class="year-label">2026학년도 · 학생부교과</span>
+    </div>
+    <nav class="wrap tabs" role="tablist" aria-label="앱 메뉴">
+      <button id="tab-recommend" type="button" role="tab" aria-selected="true" aria-controls="recommend" data-tab="recommend">🎯 추천받기</button>
+      <button id="tab-browse" type="button" role="tab" aria-selected="false" aria-controls="browse" tabindex="-1" data-tab="browse">🏫 대학 둘러보기</button>
+      <button id="tab-favorites" type="button" role="tab" aria-selected="false" aria-controls="favorites" tabindex="-1" data-tab="favorites">⭐ 관심 대학<span id="favorite-count" class="tab-count" hidden></span></button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section id="recommend" role="tabpanel" aria-labelledby="tab-recommend">
+      <div class="page-intro">
+        <div><h2>나에게 맞는 대학 찾기</h2><p>내신 등급과 관심사를 바탕으로 지원을 고려할 학과를 찾아보세요.</p></div>
+      </div>
+      <div class="recommend-layout">
+        <form id="recommend-form" class="filter-panel" novalidate>
+          <div class="filter-heading"><h3>추천 조건</h3><button type="button" class="text-button" id="reset-recommend">초기화</button></div>
+          <div class="grade-fields">
+            <label for="grade">내신 평균 등급
+              <input id="grade" name="grade" type="number" min="1" max="9" step="any" value="3.5" inputmode="decimal" aria-describedby="grade-help">
+            </label>
+            <label for="scale">등급제
+              <select id="scale" name="scale"><option value="9">9등급제</option><option value="5">5등급제</option></select>
+            </label>
+          </div>
+          <p id="grade-help" class="field-hint">1.0~9.0 사이의 평균 등급</p>
+          <fieldset><legend>희망 지역</legend><div id="recommend-regions" class="chips"></div></fieldset>
+          <fieldset><legend>관심 분야</legend><div id="interest-chips" class="chips"></div></fieldset>
+          <fieldset><legend>좋아하는 과목</legend><div id="subject-chips" class="chips"></div></fieldset>
+          <label for="experience">경험 · 활동
+            <input id="experience" name="experience" type="text" placeholder="예: 코딩 동아리, 봉사">
+          </label>
+          <label for="rec-type">설립
+            <select id="rec-type" name="type">
+              <option value="all">전체</option><option value="public">국립·공립</option><option value="private">사립</option>
+            </select>
+          </label>
+        </form>
+
+        <section class="result-panel" aria-labelledby="result-title">
+          <p class="notice">⚠️ 합격 가능/불가능이 아니라 2026학년도 70% 컷과 비교한 참고치예요. 환산등급은 대학마다 계산 방식이 달라요.</p>
+          <details class="rule-box">
+            <summary>추천은 어떻게 계산하나요?</summary>
+            <ul>
+              <li>내 등급이 70% 컷보다 0.5 이상 좋으면 <strong>안정</strong>, 0.5 미만으로 좋거나 0.5 이내로 부족하면 <strong>적정</strong>, 0.5 초과 1.0 이내로 부족하면 <strong>도전</strong>이에요. 1.0 초과로 부족하거나 70% 컷이 비어 있으면 결과에서 제외해요.</li>
+              <li>5등급제는 등급별 상위 누적 비율의 중간점을 선형으로 이어 9등급제 값으로 환산해요.</li>
+              <li>모집단위 이름에 관련 낱말이 있으면 관심 분야 3점, 과목 2점, 경험 1.5점을 각각 한 번씩 더해요. 6.5점 만점을 100%로 표시해요. 관심사나 경험을 입력하면 0%인 학과는 제외해요.</li>
+            </ul>
+          </details>
+          <p id="conversion" class="context-note" hidden></p>
+          <div id="school-scope" class="context-note" hidden><span id="scope-label"></span><button id="clear-scope" type="button" class="text-button">✕ 전체 대학 보기</button></div>
+          <div class="top-box" aria-labelledby="top-title">
+            <h3 id="top-title">🎯 나와 어울리는 학과 TOP 5</h3>
+            <div id="top-majors" class="top-list"></div>
+          </div>
+          <div class="section-toolbar">
+            <div class="result-heading"><h3 id="result-title">추천 결과</h3><span id="result-count" class="muted" role="status"></span></div>
+            <div class="sort-controls">
+              <label for="major-query" class="sr-only">학과 낱말 검색</label>
+              <input form="recommend-form" id="major-query" name="query" type="search" placeholder="학과 낱말 검색">
+              <label for="rec-sort" class="sr-only">추천 정렬</label>
+              <select form="recommend-form" id="rec-sort" name="sort">
+                <option value="fit">어울림 높은 순</option><option value="near">내 등급과 가까운 순</option><option value="rate">경쟁률 낮은 순</option><option value="seats">모집인원 많은 순</option>
+              </select>
+            </div>
+          </div>
+          <div id="recommend-results" class="result-grid"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="browse" role="tabpanel" aria-labelledby="tab-browse" hidden>
+      <div class="page-intro"><div><h2>대학 둘러보기</h2><p>지역과 설립 유형으로 대학을 찾고 주요 공시 지표를 비교해 보세요.</p></div></div>
+      <form id="browse-form" class="browse-filters" novalidate>
+        <div class="browse-controls">
+          <label for="university-query">대학 이름 검색<input id="university-query" name="query" type="search" placeholder="예: 부산대학교"></label>
+          <label for="browse-type">설립<select id="browse-type" name="type"><option value="all">국립+사립</option><option value="public">국립·공립</option><option value="private">사립</option></select></label>
+          <label for="browse-sort">정렬<select id="browse-sort" name="sort">
+            <option value="rate">경쟁률 높은 순</option><option value="employment">취업률 높은 순</option><option value="tuition">등록금 낮은 순</option><option value="aid">장학금 많은 순</option><option value="housing">기숙사 높은 순</option><option value="name">이름 순</option>
+          </select></label>
+          <label class="checkbox-label"><input id="browse-starred" name="starred" type="checkbox"> ⭐ 관심 대학만</label>
+        </div>
+        <fieldset><legend>지역</legend><div id="browse-regions" class="chips"></div></fieldset>
+      </form>
+      <div class="section-toolbar browse-summary"><h3 id="university-count" role="status"></h3><p>✅ 대학알리미 공시 실제 값 · 경쟁률은 대학 전체 신입생 기준</p></div>
+      <div id="university-list" class="university-grid"></div>
+    </section>
+
+    <section id="favorites" role="tabpanel" aria-labelledby="tab-favorites" hidden>
+      <div class="page-intro"><div><h2>관심 대학</h2><p>저장한 학과를 최대 3곳까지 골라 입결과 대학 정보를 비교해 보세요.</p></div></div>
+      <div class="favorites-layout">
+        <section class="favorites-section" aria-labelledby="saved-major-title">
+          <div class="section-toolbar"><h3 id="saved-major-title">저장한 학과</h3><span id="selected-count" class="muted" role="status"></span></div>
+          <div id="favorite-majors" class="favorite-list"></div>
+        </section>
+        <section class="favorites-section" aria-labelledby="compare-title">
+          <div class="section-toolbar"><h3 id="compare-title">학과 비교</h3></div>
+          <div id="comparison"></div>
+        </section>
+      </div>
+      <section class="favorites-section favorite-universities" aria-labelledby="saved-school-title">
+        <div class="section-toolbar"><h3 id="saved-school-title">저장한 대학</h3></div>
+        <div id="favorite-universities" class="favorite-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap source-row">
+      <strong>자료 출처</strong>
+      <span>입결 · 대입정보포털 어디가 2026학년도 학생부교과 결과</span>
+      <span>대학 정보 · 대학알리미 대학주요정보</span>
+    </div>
+  </footer>
+</body>
+</html>

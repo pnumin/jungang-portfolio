@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>오늘의 급식 | 부산중앙고등학교</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <p class="school" id="school-name">부산중앙고등학교</p>
+      <h1>오늘의 급식</h1>
+      <time id="today"></time>
+    </header>
+
+    <p id="status" class="status" role="status">식단을 불러오는 중입니다.</p>
+    <div class="meals" id="meals" aria-busy="true">
+      <section class="meal" data-meal="1" aria-labelledby="breakfast">
+        <h2 id="breakfast">조식</h2>
+        <div class="meal-details"></div>
+      </section>
+      <section class="meal" data-meal="2" aria-labelledby="lunch">
+        <h2 id="lunch">중식</h2>
+        <div class="meal-details"></div>
+      </section>
+      <section class="meal" data-meal="3" aria-labelledby="dinner">
+        <h2 id="dinner">석식</h2>
+        <div class="meal-details"></div>
+      </section>
+    </div>
+    <footer>
+      출처 <a href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17320190722180924242823&amp;infSeq=1">나이스 교육정보 개방 포털 · 급식식단정보</a>
+    </footer>
+  </main>
+</body>
+</html>

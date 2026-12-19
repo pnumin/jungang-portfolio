@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>급식</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="sample-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <span class="hero-icon" aria-hidden="true">🍱</span>
+      <div>
+        <p id="school-name" class="school-name"></p>
+        <h1>급식</h1>
+      </div>
+    </header>
+
+    <section class="meals" aria-label="급식 식단">
+      <div class="toolbar">
+        <div class="date-controls">
+          <div class="date"><span aria-hidden="true">📅</span> <time id="selected-date"></time></div>
+          <div class="date-picker-controls" role="group" aria-label="급식 날짜 이동">
+            <button id="previous-day" type="button" aria-label="전날">◀</button>
+            <button id="next-day" type="button" aria-label="다음 날">▶</button>
+            <input id="meal-date" type="date" aria-label="급식 날짜 선택" min="0001-01-01" max="9999-12-31">
+          </div>
+        </div>
+        <button id="refresh" type="button" aria-label="급식 새로고침"><span aria-hidden="true">↻</span> 새로고침</button>
+      </div>
+      <div class="week-toolbar">
+        <div id="week-days" class="week-days" role="group" aria-label="주간 급식 날짜"></div>
+        <button id="go-to-today" type="button">오늘</button>
+      </div>
+      <details class="settings allergy-settings">
+        <summary>⚠️ 내 알레르기</summary>
+        <p class="allergy-help">메뉴에 표시된 알레르기 번호를 기준으로 강조해요.</p>
+        <fieldset id="allergy-options" class="allergy-options" aria-label="알레르기 항목"></fieldset>
+        <p id="allergy-storage-status" class="status" role="status"></p>
+      </details>
+      <p id="status" class="status" role="status"></p>
+      <div id="meal-cards" class="meal-grid" aria-busy="true"></div>
+    </section>
+
+    <footer>
+      <span aria-hidden="true">📡</span> 출처
+      <a id="neis-source" href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17320190722180924242823&amp;infSeq=2">나이스 교육정보 개방 포털</a>
+      <span id="sample-source" hidden>앱에 포함된 예시 식단</span>
+    </footer>
+
+    <details class="settings">
+      <summary>⚙️ 설정</summary>
+      <form id="api-key-form" class="settings-form" autocomplete="off">
+        <label for="api-key">나이스 인증키</label>
+        <div class="settings-controls">
+          <input id="api-key" type="password" placeholder="인증키 입력" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button type="submit">저장</button>
+          <button id="remove-api-key" type="button">삭제</button>
+        </div>
+        <p id="settings-status" class="status" role="status"></p>
+      </form>
+    </details>
+  </main>
+
+  <template id="meal-card-template">
+    <article class="meal-card">
+      <header class="meal-header">
+        <span class="meal-icon" aria-hidden="true"></span>
+        <h2></h2>
+      </header>
+      <div class="meal-body"></div>
+    </article>
+  </template>
+</body>
+</html>

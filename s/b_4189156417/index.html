@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>대학 | 내 꿈의 대학 찾기</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="univ-info.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell brand"><span class="brand-mark" aria-hidden="true">↗</span><span>대학</span></div>
+  </header>
+  <main class="shell">
+    <div class="heading"><h1>내 꿈의 <span>대학</span> 찾기</h1></div>
+    <nav class="tabs" role="tablist" aria-label="대학 찾기 메뉴">
+      <button id="tab-recommend" type="button" role="tab" aria-controls="recommend" aria-selected="true">🎯 추천받기</button>
+      <button id="tab-browse" type="button" role="tab" aria-controls="browse" aria-selected="false" tabindex="-1">🏫 대학 둘러보기</button>
+      <button id="tab-favorites" type="button" role="tab" aria-controls="favorites" aria-selected="false" tabindex="-1">⭐ 관심 대학</button>
+    </nav>
+
+    <section id="recommend" role="tabpanel" aria-labelledby="tab-recommend">
+      <div class="recommend-layout">
+        <form id="recommend-form" class="panel filters" aria-label="추천 조건">
+          <div class="panel-heading"><h2>나의 추천 조건</h2><button id="reset-recommend" type="button" class="text-button">초기화</button></div>
+          <div class="input-grid">
+            <label>내신 평균 등급<input id="grade" type="number" min="1" max="9" step="any" inputmode="decimal" placeholder="예: 3.50" aria-describedby="grade-hint"></label>
+            <label>등급제<select id="scale"><option value="9">9등급제</option><option value="5">5등급제</option></select></label>
+          </div>
+          <p id="grade-hint" class="field-hint">1.0~9.0 등급을 입력해 주세요.</p>
+          <fieldset><legend>희망 지역</legend><div id="recommend-regions" class="chips"></div></fieldset>
+          <fieldset><legend>관심 분야</legend><div id="interests" class="chips"></div></fieldset>
+          <fieldset><legend>좋아하는 과목</legend><div id="subjects" class="chips"></div></fieldset>
+          <label>경험 · 활동<input id="activities" type="text" placeholder="예: 코딩 동아리, 봉사"></label>
+          <label>학과 낱말 검색<input id="major-search" type="search" placeholder="예: 컴퓨터"></label>
+          <div class="input-grid">
+            <label>설립<select id="recommend-owner"><option value="all">전체</option><option value="public">국립·공립</option><option value="private">사립</option></select></label>
+            <label>정렬<select id="recommend-sort"><option value="fit">어울림 높은 순</option><option value="distance">내 등급과 가까운 순</option><option value="rate">경쟁률 낮은 순</option><option value="seats">모집인원 많은 순</option></select></label>
+          </div>
+        </form>
+        <div class="results">
+          <p class="notice">⚠️ 합격 가능/불가능이 아니라 2026학년도 70% 컷과 비교한 참고치예요. 환산등급은 대학마다 계산 방식이 달라요.</p>
+          <div id="university-context" class="notice accent-notice" hidden></div>
+          <p id="conversion" class="notice accent-notice" hidden></p>
+          <details class="calculation">
+            <summary>추천은 어떻게 계산하나요?</summary>
+            <ul>
+              <li>내 등급이 70% 컷보다 0.5등급 이상 좋으면 안정, 그보다 차이가 작거나 0.5등급까지 부족하면 적정, 0.5등급 초과 1등급까지 부족하면 도전으로 표시해요. 1등급보다 더 부족한 학과와 70% 컷이 없는 학과는 제외해요.</li>
+              <li>상위 누적 비율은 5등급제 10·34·66·90·100%, 9등급제 4·11·23·40·60·77·89·96·100%를 써요. 각 등급 구간의 중간 지점을 선형으로 이어 환산해요.</li>
+              <li>학과명과 연결되는 낱말이 있으면 관심 분야 3점, 과목 2점, 경험 1.5점을 각 항목에서 한 번씩 더해요. 6.5점이 100%예요. 분야나 과목을 선택하거나 경험을 입력하면 0점인 학과는 제외해요.</li>
+              <li>TOP 5의 ‘몇 곳’은 같은 학과명이 나온 대학 수예요.</li>
+            </ul>
+          </details>
+          <div class="section-heading"><h2>추천 결과</h2><span id="result-count" aria-live="polite"></span></div>
+          <p id="result-empty" class="empty" role="status"></p>
+          <section id="top-majors" class="panel top-majors" hidden aria-labelledby="top-title">
+            <h3 id="top-title">🎯 나와 어울리는 학과 TOP 5</h3><div id="top-chips" class="chips"></div>
+          </section>
+          <div id="recommend-results" class="result-columns" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="browse" role="tabpanel" aria-labelledby="tab-browse" hidden>
+      <div class="panel browse-filters">
+        <div class="browse-inputs">
+          <label>대학 이름 검색<input id="browse-search" type="search" placeholder="예: 부산대학교"></label>
+          <label>설립<select id="browse-owner"><option value="all">국립+사립</option><option value="public">국립·공립</option><option value="private">사립</option></select></label>
+          <label>정렬<select id="browse-sort"><option value="rate">경쟁률 높은 순</option><option value="employment">취업률 높은 순</option><option value="tuition">등록금 낮은 순</option><option value="scholarship">장학금 많은 순</option><option value="housing">기숙사 높은 순</option><option value="name">이름 순</option></select></label>
+        </div>
+        <fieldset><legend>지역</legend><div id="browse-regions" class="chips"></div></fieldset>
+        <label class="check-label"><input id="browse-favorites" type="checkbox"> ⭐ 관심 대학만</label>
+      </div>
+      <div class="section-heading browse-summary"><h2 id="university-count" aria-live="polite"></h2><p>✅ 대학알리미 공시 실제 값 · 경쟁률은 대학 전체 신입생 기준</p></div>
+      <div id="university-list" class="university-grid"></div>
+    </section>
+
+    <section id="favorites" role="tabpanel" aria-labelledby="tab-favorites" hidden>
+      <div class="section-heading"><h2>관심 대학과 학과</h2><span id="compare-count" aria-live="polite"></span></div>
+      <p class="muted">⭐로 모은 대학과 학과를 살펴보고, 학과를 최대 3곳 선택해 비교해 보세요.</p>
+      <div id="favorite-list" class="favorite-list"></div>
+      <section id="comparison" class="panel comparison" hidden aria-labelledby="comparison-title">
+        <h3 id="comparison-title">선택한 학과 비교</h3>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="comparison-title"><table id="comparison-table"></table></div>
+      </section>
+    </section>
+  </main>
+  <footer class="shell site-footer">
+    <span>입결 · 대입정보포털 어디가 2026학년도 학생부교과 결과</span>
+    <span>대학 정보 · 대학알리미 대학주요정보</span>
+  </footer>
+</body>
+</html>
