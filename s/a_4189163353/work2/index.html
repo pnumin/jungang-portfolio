@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F2F3F5">
+  <meta name="description" content="나이스 급식식단정보를 활용해 부산중앙고등학교의 날짜별 식단과 영양 정보를 조회하는 웹 프로젝트입니다.">
+  <title>학교 급식정보 조회 | 웹 포트폴리오</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/portfolio.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body class="portfolio portfolio-meals" id="top">
+  <header class="portfolio-header">
+    <div class="portfolio-shell portfolio-nav">
+      <a href="#top" class="portfolio-name"><span aria-hidden="true">P</span> 웹 포트폴리오</a>
+      <nav aria-label="페이지 메뉴">
+        <a href="#meal-search">급식 조회</a>
+        <a href="#data-source">데이터 출처</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="portfolio-shell project-hero" aria-labelledby="page-title">
+      <div class="project-index"><strong>프로젝트 02</strong><span>공공데이터 활용</span></div>
+      <div>
+        <span class="project-category">부산중앙고등학교</span>
+        <h1 id="page-title">학교 급식정보 조회</h1>
+        <p>부산중앙고의 날짜별 급식 메뉴를 확인하세요. 식단에 등록된 알레르기 번호, 영양 정보와 원산지도 함께 볼 수 있습니다.</p>
+        <div class="project-actions">
+          <a class="project-primary" href="#meal-search">급식 조회하기 <span aria-hidden="true">↓</span></a>
+          <a href="#data-source">데이터 출처 <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <span class="project-note" aria-hidden="true">02 / 02</span>
+    </section>
+    <dl class="portfolio-shell project-facts" aria-label="프로젝트 개요">
+      <div><dt>조회 대상</dt><dd>부산중앙고등학교</dd></div>
+      <div><dt>조회 방법</dt><dd>날짜 선택 · 빠른 조회</dd></div>
+      <div><dt>데이터</dt><dd>나이스 급식식단정보</dd></div>
+    </dl>
+    <section class="wrap project-demo" id="meal-search" aria-labelledby="meal-search-title" tabindex="-1">
+      <div class="project-demo-heading">
+        <h2 id="meal-search-title">날짜별 급식 조회</h2>
+        <p>날짜를 직접 선택하거나 어제·오늘·내일 버튼을 이용하세요.</p>
+      </div>
+      <form class="search-panel" id="meal-form">
+        <div class="search-row">
+          <div class="date-field">
+            <label for="meal-date">급식 날짜</label>
+            <input id="meal-date" name="date" type="date" required min="0001-01-01" max="9999-12-31">
+          </div>
+          <button class="submit" type="submit">급식 조회 <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="shortcuts" aria-label="빠른 날짜 선택">
+          <button type="button" data-offset="-1">어제</button>
+          <button type="button" data-offset="0">오늘</button>
+          <button type="button" data-offset="1">내일</button>
+        </div>
+      </form>
+      <section class="results" aria-labelledby="result-title">
+        <h2 id="result-title">급식 식단</h2>
+        <div id="status" role="status" aria-live="polite"></div>
+        <div id="meals" class="meals"></div>
+        <details id="allergens" class="allergens" hidden>
+          <summary>알레르기 번호 안내</summary>
+          <ol id="allergen-list"></ol>
+        </details>
+      </section>
+    </section>
+  </main>
+  <footer class="wrap" id="data-source">
+    <a href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17320190722180924242823&amp;infSeq=1">자료 제공 · 나이스 교육정보 개방 포털 ↗</a>
+  </footer>
+</body>
+</html>

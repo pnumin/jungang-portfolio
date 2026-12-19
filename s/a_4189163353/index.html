@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F2F3F5">
+  <meta name="description" content="대학 등록금 분석과 학교 급식정보 조회 프로젝트를 소개하는 웹 포트폴리오입니다.">
+  <title>웹 포트폴리오</title>
+  <link rel="stylesheet" href="./work1/portfolio.css">
+  <link rel="stylesheet" href="./home.css">
+</head>
+<body class="portfolio portfolio-home" id="top">
+  <header class="portfolio-header">
+    <div class="portfolio-shell portfolio-nav">
+      <a href="#top" class="portfolio-name"><span aria-hidden="true">P</span> 웹 포트폴리오</a>
+      <nav aria-label="페이지 메뉴"><a href="#projects">프로젝트 ↓</a></nav>
+    </div>
+  </header>
+  <main class="portfolio-shell">
+    <section class="project-hero home-hero" aria-labelledby="page-title">
+      <div class="project-index"><strong>포트폴리오 소개</strong><span>교육 데이터로 만든 웹 프로젝트</span></div>
+      <div>
+        <span class="project-category">교육 데이터 프로젝트</span>
+        <h1 id="page-title">웹 포트폴리오</h1>
+        <p>대학 등록금의 변화를 시각화하고, 학교 급식 정보를 날짜별로 조회할 수 있는 웹 프로젝트를 소개합니다.</p>
+        <div class="project-actions">
+          <a class="project-primary" href="#projects">프로젝트 보기 <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-list" id="projects" aria-labelledby="projects-title" tabindex="-1">
+      <h2 id="projects-title">프로젝트</h2>
+      <div class="project-grid">
+        <article class="portfolio-tuition">
+          <a class="project-card" href="./work1/index.html" aria-labelledby="tuition-title" aria-describedby="tuition-description">
+            <div class="card-visual tuition-visual" aria-hidden="true">
+              <div class="chart-preview">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="card-copy">
+              <p class="card-category">데이터 분석과 시각화</p>
+              <h3 id="tuition-title">대학 등록금 분석</h3>
+              <p id="tuition-description">2025년과 2026년 대학 등록금을 지역·설립유형·계열별로 비교하고, 학교별 인상률을 확인합니다.</p>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </article>
+        <article class="portfolio-meals">
+          <a class="project-card" href="./work2/index.html" aria-labelledby="meals-title" aria-describedby="meals-description">
+            <div class="card-visual meals-visual" aria-hidden="true">
+              <div class="calendar-preview">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="card-copy">
+              <p class="card-category">공공데이터 활용</p>
+              <h3 id="meals-title">학교 급식정보 조회</h3>
+              <p id="meals-description">부산중앙고의 날짜별 급식 메뉴와 알레르기 번호, 영양 정보, 원산지를 확인합니다.</p>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
