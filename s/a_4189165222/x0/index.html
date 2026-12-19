@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5ef">
+  <meta name="description" content="대학 등록금 대시보드와 부산중앙고 급식 사이트를 소개하는 tkfuqs의 웹 프로젝트 포트폴리오.">
+  <title>tkfuqs · 웹 프로젝트 포트폴리오</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+  <header class="shell header">
+    <a class="brand" href="#top"><span class="brand-symbol" aria-hidden="true">✳</span>tkfuqs<span class="brand-dot" aria-hidden="true">.</span></a>
+    <nav aria-label="주 메뉴">
+      <a href="#projects">프로젝트</a>
+      <a href="#about">소개</a>
+    </nav>
+    <a class="github" href="https://github.com/tkfuqs" target="_blank" rel="noopener noreferrer" aria-label="tkfuqs GitHub (새 탭)">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="shell" id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-art" src="assets/wireform.jpg" width="960" height="960" alt="" fetchpriority="high">
+      <div class="hero-content">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> TKFUQS / PORTFOLIO</p>
+        <h1 id="hero-title">일상의 정보를<br><em>한눈에 보는 웹.</em></h1>
+        <p class="hero-description">대학을 고를 때 궁금한 등록금부터<br class="desktop-break"> 매일 기다려지는 오늘의 급식까지.</p>
+        <a class="hero-button" href="#projects">프로젝트 둘러보기 <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <h2 id="projects-title">프로젝트</h2>
+        <span class="section-line" aria-hidden="true"></span>
+      </div>
+      <div class="project-grid">
+        <article class="project">
+          <div class="project-visual tuition-visual">
+            <figure class="mini-chart">
+              <figcaption><strong>대학별 평균 등록금</strong><span>단위 만 원</span></figcaption>
+              <div class="chart-key"><span>2025</span><span>2026</span></div>
+              <div class="chart-rows">
+                <div class="chart-row" style="--old:68.80%;--new:69.46%">
+                  <span>부산대</span><span class="chart-bars" aria-hidden="true"></span><strong>451.5</strong>
+                  <span class="sr-only">2025년 447.2만 원, 2026년 451.5만 원</span>
+                </div>
+                <div class="chart-row" style="--old:69.45%;--new:69.66%">
+                  <span>경북대</span><span class="chart-bars" aria-hidden="true"></span><strong>452.8</strong>
+                  <span class="sr-only">2025년 451.4만 원, 2026년 452.8만 원</span>
+                </div>
+                <div class="chart-row" style="--old:93.21%;--new:93.72%">
+                  <span>서울대</span><span class="chart-bars" aria-hidden="true"></span><strong>609.2</strong>
+                  <span class="sr-only">2025년 605.9만 원, 2026년 609.2만 원</span>
+                </div>
+              </div>
+            </figure>
+          </div>
+          <div class="project-content">
+            <p class="project-category">데이터 시각화</p>
+            <h3>대학 등록금 대시보드</h3>
+            <p class="project-description">2025년과 2026년 등록금을 학교 유형과 계열별로 비교하고, 관심 있는 대학의 등록금을 검색할 수 있어요.</p>
+            <ul class="tags" aria-label="주요 기능"><li>연도별 비교</li><li>대학 검색</li><li>요약 영상</li></ul>
+            <a class="project-link" href="https://tkfuqs.github.io/dashboard/#schools" target="_blank" rel="noopener noreferrer">대학별 등록금 보기 <span aria-hidden="true">↗</span><span class="sr-only"> (새 탭)</span></a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-visual lunch-visual">
+            <img src="assets/lunch-tray.jpg" width="1080" height="720" alt="밥과 국, 반찬이 담긴 식판 일러스트">
+          </div>
+          <div class="project-content">
+            <p class="project-category lunch-category">공공 API 활용</p>
+            <h3>중앙고 한 끼</h3>
+            <p class="project-description">나이스 API를 연결해 부산중앙고등학교의 중식과 석식을 불러와요. 날짜를 고르면 열량과 알레르기 정보도 함께 확인할 수 있어요.</p>
+            <ul class="tags" aria-label="주요 기능"><li>나이스 API</li><li>주간 식단</li><li>알레르기 정보</li></ul>
+            <a class="project-link" href="https://tkfuqs.github.io/work2/" target="_blank" rel="noopener noreferrer">급식 사이트 보기 <span aria-hidden="true">↗</span><span class="sr-only"> (새 탭)</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> ABOUT</p>
+        <h2 id="about-title">소개</h2>
+      </div>
+      <div>
+        <p>학교생활에 필요한 정보를 웹으로 정리합니다. 등록금은 관심 있는 대학을 찾아 비교하고, 급식은 오늘 날짜에서 바로 확인할 수 있도록 만들었어요.</p>
+        <a href="https://github.com/tkfuqs" target="_blank" rel="noopener noreferrer">GitHub 프로필 보기 <span aria-hidden="true">↗</span><span class="sr-only"> (새 탭)</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <span>tkfuqs · 포트폴리오</span>
+    <a href="#top">맨 위로 <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

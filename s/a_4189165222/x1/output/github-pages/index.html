@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="2025·2026년 대학 등록금 자료를 학교 유형, 계열, 대학별로 비교하고 요약 영상을 재생합니다.">
+  <title>대학 등록금 대시보드 | 2025–2026</title>
+  <link rel="stylesheet" href="./assets/dashboard.css">
+  <script src="./assets/tuition-data.js" defer></script>
+  <script src="./assets/dashboard.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main-content">본문으로 이동</a>
+  <div class="board">
+    <header class="site-header">
+      <a class="brand" href="#overview" aria-label="대학 등록금 대시보드 전체 현황"><span class="brand-icon" aria-hidden="true">T</span><span>대학 등록금<small>TUITION DATA</small></span></a>
+      <nav aria-label="대시보드 메뉴">
+        <a href="#overview" data-page="overview">전체 현황</a>
+        <a href="#comparison" data-page="comparison">유형·계열</a>
+        <a href="#schools" data-page="schools">대학별 조회</a>
+        <a href="#video" data-page="video">영상</a>
+      </nav>
+      <span class="year-stamp">2025 / 2026</span>
+    </header>
+
+    <main id="main-content">
+      <div data-panel="overview">
+        <section class="hero" aria-labelledby="page-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span></span> 2025–2026 공시 자료</p>
+            <h1 id="page-title">대학 등록금<br>얼마나 올랐을까?</h1>
+            <p class="intro">전국과 서울의 등록금 변화를 확인하고,<br class="wide-break"> 지원할 대학과 계열의 금액을 비교하세요.</p>
+            <div class="actions">
+              <a href="#schools" class="button primary">대학별 조회 <span aria-hidden="true">↗</span></a>
+              <a href="#video" class="button outline">요약 영상 <span aria-hidden="true">▶</span></a>
+            </div>
+          </div>
+          <a class="hero-video" href="#video" data-play-video aria-label="1분 19초 등록금 요약 영상 재생">
+            <img src="./assets/robot.webp" alt="" width="450" height="495">
+            <span class="preview-meta">등록금 요약 영상 <b>01:19</b></span>
+            <span class="play-mark" aria-hidden="true">▶</span>
+          </a>
+        </section>
+
+        <section class="stats" aria-label="2026 평균 등록금 핵심 수치" id="key-stats"></section>
+
+        <section class="overview-charts">
+          <article class="card">
+            <div class="card-head"><div><p class="eyebrow"><span></span> 전년 대비</p><h2>서울과 전국 대학교 비교</h2></div><span class="unit">단위 만 원</span></div>
+            <div id="overview-chart"></div>
+          </article>
+          <article class="card">
+            <div class="card-head"><div><p class="eyebrow"><span></span> 등록금 증감</p><h2>얼마나 많은 곳이 올랐나</h2></div><span class="unit">단위 학교·캠퍼스</span></div>
+            <div id="movement-chart"></div>
+          </article>
+        </section>
+      </div>
+
+      <section data-panel="comparison" hidden>
+        <div class="page-head"><p class="eyebrow"><span></span> 비교 분석</p><h1>학교 유형과 계열별 등록금</h1>
+          <p>두 해 모두 양수인 동일 학교·캠퍼스의 등록금을 비교합니다.</p>
+        </div>
+        <div class="comparison-grid">
+          <article class="card">
+            <div class="card-head"><div><h2>학교 유형별 평균</h2><p>원자료에 수록된 7개 학교 유형</p></div><span class="unit">단위 만 원</span></div>
+            <div id="type-chart"></div>
+          </article>
+          <article class="card">
+            <div class="card-head"><div><h2>계열별 평균</h2><p>계열별 양수 등록금 기준</p></div><span class="unit">단위 만 원</span></div>
+            <div class="inline-filter"><label for="field-scope">비교 범위</label><select id="field-scope"><option value="seoul">서울 소재 대학교</option><option value="university">전국 대학교</option><option value="all">전국 모든 학교 유형</option></select></div>
+            <div id="field-chart"></div>
+          </article>
+        </div>
+      </section>
+
+      <section data-panel="schools" hidden>
+        <div class="page-head"><p class="eyebrow"><span></span> 학교·캠퍼스별 공시</p><h1>대학별 조회</h1>
+          <p>학교 이름이나 지역을 찾아 2025년과 2026년 금액을 나란히 확인하세요.</p>
+        </div>
+        <article class="card listing">
+          <form class="filters" id="filters">
+            <label>학교 이름<input type="search" id="query" placeholder="예: 세종대학교" autocomplete="off"></label>
+            <label>지역<select id="region"><option value="">전체 지역</option></select></label>
+            <label>학교 유형<select id="school-type"><option value="">전체 유형</option></select></label>
+            <label>설립구분<select id="founder"><option value="">전체 설립구분</option></select></label>
+            <label>비교 항목<select id="measure"><option value="7">등록금 전체</option><option value="8">인문사회</option><option value="9">자연과학</option><option value="10">예체능</option><option value="11">공학</option><option value="12">의학</option></select></label>
+            <button type="reset" class="button outline">초기화</button>
+          </form>
+          <div class="table-head"><p id="results-count" aria-live="polite"></p><span class="unit">단위 만 원 · — 양수 금액 없음</span></div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="대학별 등록금 비교 표">
+            <table>
+              <caption class="sr-only">2025년과 2026년 학교·캠퍼스별 등록금</caption>
+              <thead><tr><th scope="col" data-sort-head="name"><button type="button" data-sort="name">학교·캠퍼스 <span aria-hidden="true"></span></button></th><th scope="col">지역</th><th scope="col">설립구분</th><th scope="col" data-sort-head="old"><button type="button" data-sort="old">2025년 <span aria-hidden="true"></span></button></th><th scope="col" data-sort-head="new"><button type="button" data-sort="new">2026년 <span aria-hidden="true"></span></button></th><th scope="col" data-sort-head="delta"><button type="button" data-sort="delta">증감액 <span aria-hidden="true"></span></button></th><th scope="col" data-sort-head="rate"><button type="button" data-sort="rate">증감률 <span aria-hidden="true"></span></button></th></tr></thead>
+              <tbody id="school-rows"></tbody>
+            </table>
+          </div>
+          <div class="pagination"><button type="button" class="button outline" id="previous">이전</button><span id="page-status" aria-live="polite"></span><button type="button" class="button outline" id="next">다음</button></div>
+        </article>
+      </section>
+
+      <section data-panel="video" hidden>
+        <div class="page-head"><p class="eyebrow"><span></span> 등록금 요약 영상</p><h1>79초로 보는 대학 등록금</h1>
+          <p>한국어 내레이션과 움직이는 차트로 주요 비교 결과를 확인하세요.</p>
+        </div>
+        <div class="video-grid">
+          <article class="card player-card">
+            <video id="tuition-video" controls playsinline preload="metadata" poster="./assets/video-poster.webp" aria-label="2025–2026 대학 등록금 요약 영상">
+              <source src="./media/tuition-overview.mp4" type="video/mp4">
+              이 브라우저에서는 영상 플레이어를 사용할 수 없습니다.
+            </video>
+            <div class="player-meta"><span>한국어 내레이션 · 720p</span><a href="./media/tuition-overview.mp4">MP4 직접 열기 ↗</a></div>
+            <p id="video-error" role="status" hidden>영상 파일을 불러오지 못했습니다. MP4 직접 열기를 사용해 주세요.</p>
+          </article>
+          <article class="card chapters">
+            <h2>구간 선택</h2>
+            <ol>
+              <li><button type="button" data-time="0"><span>00:00</span> 등록금 비교 소개</button></li>
+              <li><button type="button" data-time="7.5"><span>00:08</span> 서울과 전국</button></li>
+              <li><button type="button" data-time="18.8"><span>00:19</span> 인상·동결·하락</button></li>
+              <li><button type="button" data-time="31.6"><span>00:32</span> 학교 유형별</button></li>
+              <li><button type="button" data-time="45.2"><span>00:45</span> 서울의 계열별</button></li>
+              <li><button type="button" data-time="57.1"><span>00:57</span> 지원 후보 비교</button></li>
+              <li><button type="button" data-time="69.7"><span>01:10</span> 지원 예산 체크</button></li>
+            </ol>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <details><summary>집계 기준과 원자료</summary>
+        <p>원자료는 2025년 242행, 2026년 246행입니다. 학교명 공백을 정리해 같은 학교·캠퍼스를 연결했습니다. 평균은 두 연도 모두 비교 항목이 0원보다 큰 행의 단순평균입니다. 대학별 표에는 한 해에만 기재된 행도 표시합니다. 지역 필터는 비교를 위해 전남·광주를 ‘전남광주’로 통합합니다. 원자료에는 학기·연간 기준이 명시되어 있지 않습니다.</p>
+        <div class="source-links"><a href="./downloads/tuition-2025.xlsx">2025년 엑셀 ↗</a><a href="./downloads/tuition-2026.xlsx">2026년 엑셀 ↗</a><a href="./downloads/tuition-report.pdf">시각화 PDF ↗</a></div>
+      </details>
+      <span>TUITION DATA / 2025–2026</span>
+    </footer>
+  </div>
+</body>
+</html>
+
+

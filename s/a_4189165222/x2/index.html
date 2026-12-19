@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf7ef">
+  <meta name="description" content="나이스에서 제공하는 부산중앙고등학교의 중식, 석식, 알레르기 정보를 날짜별로 확인하세요.">
+  <title>중앙고 한 끼 · 부산중앙고등학교 급식</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="brand" href="index.html">
+        <span class="brand-icon" aria-hidden="true">🍚</span>
+        <span><strong>중앙고 한 끼</strong><small>부산중앙고등학교</small></span>
+      </a>
+      <a class="source" href="https://www.data.go.kr/data/15139198/openapi.do" target="_blank" rel="noopener">
+        <span class="source-dot" aria-hidden="true"></span> 나이스 급식 데이터 <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="hero-label"><span aria-hidden="true">✦</span> 부산중앙고등학교 급식</p>
+        <h1 id="hero-title">오늘 뭐 먹지?<br><em>중앙고 한 끼</em></h1>
+        <p class="hero-description">오늘의 따뜻한 한 끼, 여기서 확인해요.</p>
+        <a class="primary" id="hero-today" href="#meal">오늘 식단 보기 <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-art">
+        <img src="assets/lunch-tray.jpg" alt="" width="1080" height="720">
+        <figcaption>급식 예시 이미지</figcaption>
+      </figure>
+    </section>
+
+    <section class="week" aria-labelledby="week-title">
+      <div class="week-header">
+        <div class="section-title"><span class="section-icon" aria-hidden="true">▦</span><h2 id="week-title">주간 식단</h2></div>
+        <div class="week-actions">
+          <button id="today" class="today-button" type="button">오늘</button>
+          <button id="previous" class="arrow-button" type="button" aria-label="이전 주"><span class="chevron left" aria-hidden="true"></span></button>
+          <p id="week-range" aria-live="polite"></p>
+          <button id="next" class="arrow-button" type="button" aria-label="다음 주"><span class="chevron" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <div id="week-days" class="week-days" role="group" aria-label="날짜 선택"></div>
+    </section>
+
+    <section id="meal" class="meal-layout" aria-label="선택한 날짜의 식단" tabindex="-1">
+      <div class="meal-card">
+        <div class="meal-header">
+          <div class="section-title">
+            <span class="section-icon meal-icon" aria-hidden="true">🍴</span>
+            <div><h2 id="meal-title">오늘의 식단</h2><p id="meal-date"></p></div>
+          </div>
+          <div id="meal-types" class="meal-types" role="group" aria-label="식사 구분" hidden></div>
+        </div>
+        <div id="meal-body" aria-live="polite" aria-atomic="true">
+          <p class="empty-state">나이스에서 식단을 불러오는 중이에요.</p>
+        </div>
+        <noscript><p class="empty-state">급식을 조회하려면 브라우저의 자바스크립트를 켜 주세요.</p></noscript>
+      </div>
+
+      <aside class="allergy-card" aria-labelledby="allergy-title">
+        <div class="section-title">
+          <span class="section-icon allergy-icon" aria-hidden="true">✿</span>
+          <h2 id="allergy-title">알레르기 정보</h2>
+        </div>
+        <p id="allergy-note">음식 옆 숫자로 알레르기 유발 식품을 확인할 수 있어요.</p>
+        <ul id="allergy-summary" class="allergy-summary" aria-label="선택한 식단의 알레르기 유발 식품" hidden></ul>
+        <details>
+          <summary>알레르기 번호 전체 보기</summary>
+          <ol id="allergy-guide" class="allergy-guide"></ol>
+        </details>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="shell site-footer">
+    <span>부산중앙고등학교 급식 조회</span>
+    <a href="https://www.data.go.kr/data/15139198/openapi.do" target="_blank" rel="noopener">자료 출처 · 나이스 교육정보 개방 포털 ↗</a>
+  </footer>
+</body>
+</html>

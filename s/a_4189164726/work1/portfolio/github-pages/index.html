@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050f18">
+  <meta name="description" content="대학 등록금 분석 대시보드와 부산중앙고등학교 급식 조회를 소개하는 서준의 웹 포트폴리오.">
+  <title>서준 · 웹 포트폴리오</title>
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body id="top">
+  <a class="skip" href="#projects">프로젝트로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="서준 포트폴리오 홈"><span class="brand-mark" aria-hidden="true"></span>SEOJUN<span class="red">.</span></a>
+      <nav aria-label="주 메뉴">
+        <a href="#projects">프로젝트</a>
+        <a href="https://github.com/seojun-09">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-content">
+        <p class="eyebrow hero-label">WEB PORTFOLIO</p>
+        <h1 id="hero-title"><span>교육 데이터를</span>일상에 가깝게<span class="red">.</span></h1>
+        <p class="hero-intro">대학 등록금의 변화부터 오늘의 급식까지,<br> 필요한 정보를 쉽게 탐색할 수 있는 웹페이지를 만들었습니다.</p>
+        <a class="button hero-button" href="#projects">프로젝트 둘러보기 <span aria-hidden="true">↓</span></a>
+
+        <div class="showcase" aria-hidden="true">
+          <div class="showcase-screen tuition-screen">
+            <div class="window-bar"><span class="window-dots"></span><span>대학 등록금 대시보드</span></div>
+            <img src="tuition.webp" width="1040" height="620" alt="">
+          </div>
+          <div class="showcase-screen meal-screen">
+            <div class="window-bar"><span class="window-dots"></span><span>학교 급식 조회</span></div>
+            <img src="meal.webp" width="1040" height="620" alt="">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="projects-title">프로젝트<span class="red">.</span></h2>
+        </div>
+        <div class="project-grid">
+          <article class="project">
+            <div class="project-image tuition-image">
+              <img src="tuition.webp" width="1040" height="620" alt="등록금 비교 필터와 권역별 차트를 보여주는 대학 등록금 대시보드">
+            </div>
+            <div class="project-info">
+              <p class="project-type">데이터 시각화 <span aria-hidden="true">/</span> 2025–2026</p>
+              <h3>대학 등록금 분석</h3>
+              <p class="project-description">대학교·캠퍼스 205곳의 등록금을 비교했습니다. 지역과 설립 유형을 선택해 두 해의 평균 등록금과 증감률을 확인할 수 있습니다.</p>
+              <ul class="features" aria-label="주요 기능"><li>비교 필터</li><li>인터랙티브 차트</li><li>학교 검색</li></ul>
+              <a class="button" href="https://seojun-09.github.io/dashboard/">대시보드 열기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-image meal-image">
+              <img src="meal.webp" width="1040" height="620" alt="날짜 선택과 식단 목록을 보여주는 부산중앙고등학교 급식 조회 화면 예시">
+              <span class="sample-label">예시 식단</span>
+            </div>
+            <div class="project-info">
+              <p class="project-type">공공데이터 API <span aria-hidden="true">/</span> 부산중앙고등학교</p>
+              <h3>학교 급식 정보 조회</h3>
+              <p class="project-description">나이스 공공데이터를 연결해 날짜별 급식 메뉴를 조회하는 페이지입니다. 열량, 영양정보, 원산지와 알레르기 번호 안내를 함께 볼 수 있습니다.</p>
+              <ul class="features" aria-label="주요 기능"><li>날짜별 조회</li><li>식단·영양정보</li><li>알레르기 안내</li></ul>
+              <a class="button" id="meal-link" href="./meal.html">급식 조회 열기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <a class="brand" href="#top" aria-label="서준 포트폴리오 홈"><span class="brand-mark" aria-hidden="true"></span>SEOJUN<span class="red">.</span></a>
+      <a href="#top">맨 위로 <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
