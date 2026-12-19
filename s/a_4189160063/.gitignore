@@ -1,0 +1,11 @@
+# 원자료와 편집용 문서
+*.xlsx
+*.docx
+~$*
+
+# 운영체제 임시 파일
+Thumbs.db
+.DS_Store
+
+# 별도로 복사한 GitHub 게시용 폴더
+/github-tuition-dashboard/

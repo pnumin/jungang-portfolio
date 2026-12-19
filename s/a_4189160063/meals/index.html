@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>부산중앙고등학교 급식표</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-content">
+      <a class="school" href="./">
+        <span class="school-mark" aria-hidden="true"><span></span></span>
+        부산중앙고등학교
+      </a>
+      <a class="source-link" href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17320190722180924242823&amp;infSeq=2" target="_blank" rel="noopener noreferrer">나이스 데이터 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">우리 학교 급식표<span aria-hidden="true">.</span></h1>
+      <p>날짜를 선택하면 부산중앙고등학교 식단을 확인할 수 있어요.</p>
+    </section>
+    <div class="workspace">
+      <section class="calendar panel" aria-labelledby="calendar-title">
+        <div class="calendar-top">
+          <h2 id="calendar-title">날짜 선택</h2>
+          <button class="today" id="today" type="button">오늘</button>
+        </div>
+        <div class="month-bar">
+          <button class="arrow" id="previous" type="button" aria-label="이전 달"><span aria-hidden="true"></span></button>
+          <p id="month" aria-live="polite"></p>
+          <button class="arrow next" id="next" type="button" aria-label="다음 달"><span aria-hidden="true"></span></button>
+        </div>
+        <div class="calendar-grid weekdays" aria-hidden="true">
+          <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+        </div>
+        <div class="calendar-grid dates" id="dates"></div>
+        <form class="date-form" id="date-form">
+          <label for="date-input">날짜 직접 입력</label>
+          <div class="form-row">
+            <input id="date-input" type="date" min="0001-01-01" max="9999-12-31" required>
+            <button class="lookup" type="submit">조회</button>
+          </div>
+        </form>
+      </section>
+      <section class="result panel" aria-labelledby="result-date">
+        <div class="result-header">
+          <p class="result-label">급식 식단</p>
+          <h2 id="result-date">선택한 날짜</h2>
+        </div>
+        <div id="result" class="result-body" aria-busy="true">
+          <p class="placeholder">식단을 불러오는 중이에요.</p>
+        </div>
+        <p id="announcement" class="sr-only" role="status"></p>
+      </section>
+    </div>
+    <footer>데이터 제공 · 나이스 교육정보 개방 포털</footer>
+  </main>
+  <noscript><p class="no-script">급식표를 조회하려면 브라우저에서 자바스크립트를 사용 설정해 주세요.</p></noscript>
+</body>
+</html>
