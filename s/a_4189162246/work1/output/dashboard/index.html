@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#00286e">
+  <title>2025–2026 대학 등록금 대시보드</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script defer src="tuition-data.js"></script>
+  <script defer src="dashboard.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 이동</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> 등록금 대시보드</a>
+      <nav aria-label="페이지 메뉴">
+        <a href="#comparison">비교 분석</a>
+        <a href="#schools">대학 목록</a>
+        <a href="#materials">보고서·영상</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">2025–2026</p>
+        <h1 id="page-title">대학 등록금 비교</h1>
+        <p>학교 종류와 지역을 선택해 두 해의 등록금과 변동률을 확인하세요.</p>
+      </div>
+      <div class="hero-years" aria-hidden="true">
+        <span>2025</span><span>→</span><strong>2026</strong>
+      </div>
+    </section>
+
+    <section id="comparison" aria-labelledby="comparison-title">
+      <h2 id="comparison-title" class="visually-hidden">비교 분석</h2>
+      <form id="filters" class="filters panel" aria-label="등록금 필터">
+        <label for="type">학교 종류<select id="type" name="type"><option value="">전체 학교 종류</option></select></label>
+        <label for="region">지역<select id="region" name="region"><option value="">전체 지역</option></select></label>
+        <label for="query" class="search">학교·캠퍼스 <input id="query" name="query" type="search" placeholder="예: 가톨릭대학교" autocomplete="off"></label>
+        <button id="reset" class="button secondary reset" type="reset">초기화</button>
+      </form>
+
+      <div class="section-context">
+        <p id="scope" aria-live="polite" aria-atomic="true"></p>
+        <a href="#method">집계 기준</a>
+      </div>
+
+      <div class="metrics">
+        <article class="metric panel"><h3><span class="swatch prior"></span>2025년 평균</h3><p id="average-prior" class="metric-value">—</p><small>공통 비교 대상 기준</small></article>
+        <article class="metric panel"><h3><span class="swatch current"></span>2026년 평균</h3><p id="average-current" class="metric-value">—</p><small>공통 비교 대상 기준</small></article>
+        <article class="metric panel"><h3>평균 증감액</h3><p id="delta" class="metric-value">—</p><small>2026년 금액 − 2025년 금액</small></article>
+        <article class="metric panel emphasis"><h3>평균 증감률</h3><p id="rate" class="metric-value">—</p><small>2025년 평균 대비</small></article>
+      </div>
+
+      <div class="chart-grid">
+        <article class="panel chart">
+          <div class="panel-heading"><h3>연도별 평균 등록금</h3><span class="hint">만원</span></div>
+          <div id="average-chart" class="bars" role="img" aria-label="연도별 평균 등록금"></div>
+        </article>
+        <article class="panel chart">
+          <div class="panel-heading"><h3>학교별 등록금 변동</h3><span class="hint">학교·캠퍼스</span></div>
+          <div class="movement">
+            <div id="ring" class="ring" role="img"><div><strong id="ring-count">—</strong><span>비교 대상</span></div></div>
+            <dl class="movement-legend">
+              <div><dt><i class="swatch raised"></i>인상</dt><dd id="raised">—</dd></div>
+              <div><dt><i class="swatch flat"></i>동결</dt><dd id="flat">—</dd></div>
+              <div><dt><i class="swatch lowered"></i>인하</dt><dd id="lowered">—</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="schools" class="panel table-panel" aria-labelledby="schools-title">
+      <div class="panel-heading table-heading">
+        <div><h2 id="schools-title">대학·캠퍼스별 등록금</h2><p class="hint" id="table-summary"></p></div>
+        <label class="sort" for="sort">정렬 <select id="sort"><option value="current">2026년 높은 순</option><option value="prior">2025년 높은 순</option><option value="increase">증감률 높은 순</option><option value="decrease">증감률 낮은 순</option><option value="name">학교명 가나다순</option></select></label>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="대학별 등록금 표">
+        <table>
+          <caption class="visually-hidden">학교와 캠퍼스별 2025년과 2026년 등록금 비교. 금액 단위는 만원입니다.</caption>
+          <thead><tr><th scope="col">학교·캠퍼스</th><th scope="col">학교 종류</th><th scope="col">지역</th><th scope="col" class="numeric">2025년 (만원)</th><th scope="col" class="numeric">2026년 (만원)</th><th scope="col" class="numeric">증감률</th></tr></thead>
+          <tbody id="school-rows"></tbody>
+        </table>
+      </div>
+      <div class="table-footer"><span id="table-range"></span><div class="pager" aria-label="대학 목록 페이지"><button class="button secondary" id="table-prev" type="button">이전</button><span id="table-page" aria-live="polite"></span><button class="button secondary" id="table-next" type="button">다음</button></div></div>
+    </section>
+
+    <section id="materials" aria-labelledby="materials-title">
+      <div class="section-title">
+        <h2 id="materials-title">보고서·영상</h2>
+        <p>첨부 자료의 분석 범위는 서울·경기 일반 대학교입니다.</p>
+      </div>
+      <div class="media-grid">
+        <article class="panel media">
+          <div class="panel-heading"><div><p class="media-format">PDF</p><h3>등록금 시각화 보고서</h3></div><a class="button secondary" href="../pdf/2025-2026%20대학%20등록금%20시각화%20보고서.pdf" target="_blank" rel="noopener">PDF 원본 열기 <span aria-hidden="true">↗</span></a></div>
+          <div class="pdf-viewer"><img id="pdf-page-image" src="report-pages/1.png" alt="등록금 시각화 보고서 1쪽, 핵심 요약" loading="lazy" width="715" height="1011"></div>
+          <div class="pager pdf-controls" aria-label="보고서 페이지"><button id="pdf-prev" class="button secondary" type="button">이전 쪽</button><span id="pdf-page-label" aria-live="polite">1 / 8쪽</span><button id="pdf-next" class="button secondary" type="button">다음 쪽</button></div>
+        </article>
+        <article class="panel media">
+          <div class="panel-heading"><div><p class="media-format">MP4</p><h3>등록금 모션 그래픽</h3></div><a class="button secondary" href="../video/2025-2026%20대학%20등록금%20모션그래픽.mp4" download>영상 저장 <span aria-hidden="true">↓</span></a></div>
+          <video controls playsinline preload="metadata" poster="video-poster.png" aria-label="대학 등록금 분석 소개. 한국어 내레이션 및 자막">
+            <source src="../video/2025-2026%20대학%20등록금%20모션그래픽.mp4" type="video/mp4">
+            이 브라우저에서는 내장 영상 재생을 지원하지 않습니다.
+          </video>
+          <p class="media-note">약 1분 10초 · 한국어 내레이션과 화면 자막</p>
+        </article>
+      </div>
+    </section>
+
+    <details id="method" class="panel method">
+      <summary>자료와 집계 기준</summary>
+      <ul>
+        <li>출처는 <a href="../../2025.xlsx">2025.xlsx</a>와 <a href="../../2026.xlsx">2026.xlsx</a>의 Sheet1 등록금(D=B) 열입니다.</li>
+        <li>학교·캠퍼스명을 공백 정리 후 연결합니다. 요약과 차트에는 선택 조건에서 두 해 모두 등록금이 0원보다 큰 곳을 포함하고, 학교·캠퍼스에 같은 가중치를 적용합니다.</li>
+        <li>대학 목록은 선택 조건에 해당하는 두 해의 학교·캠퍼스를 합쳐 보여줍니다. 값이 없거나 0원이면 ‘—’로 표시하며, 한 해의 값만 있는 곳은 증감률을 표시하지 않습니다.</li>
+        <li>2026년 원자료의 ‘전남광주’와 비교할 수 있도록 2025년 광주와 전남을 ‘광주·전남’으로 통합합니다.</li>
+      </ul>
+    </details>
+    <noscript><p class="panel no-script">필터와 그래프를 사용하려면 브라우저에서 JavaScript를 켜세요.</p></noscript>
+  </main>
+</body>
+</html>

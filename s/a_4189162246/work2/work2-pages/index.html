@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfaf6">
+  <title>한끼노트 · 우리 학교 급식</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="한끼노트 홈"><span class="brand-icon" aria-hidden="true">🍴︎</span>한끼노트</a>
+      <a class="source" href="https://open.neis.go.kr/portal/mainPage.do" target="_blank" rel="noopener">나이스 교육정보 개방 포털 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> 우리 학교 급식</p>
+        <h1 id="title">오늘 급식,<br> <em>뭐 먹지?</em></h1>
+        <p class="intro">학교와 날짜를 선택하고<br class="mobile-break"> 급식 메뉴와 알레르기 정보를 확인하세요.</p>
+      </div>
+      <div class="hero-photo">
+        <img src="./lunch-tray.jpg" alt="" fetchpriority="high">
+        <span class="photo-caption">급식 예시 이미지</span>
+      </div>
+    </section>
+
+    <form class="lookup" id="lookup">
+      <div class="field school-field">
+        <label for="school">학교</label>
+        <div class="control school-control">
+          <span class="icon school-icon" aria-hidden="true"></span>
+          <input id="school" type="search" placeholder="학교 이름을 입력하세요" autocomplete="off" maxlength="60" aria-controls="school-results" aria-expanded="false" role="combobox" aria-autocomplete="list">
+          <button type="button" class="school-search" id="school-search" aria-label="학교 검색"><span class="icon search-icon" aria-hidden="true"></span></button>
+        </div>
+        <div id="school-results" class="school-results" hidden>
+          <p id="school-status" role="status"></p>
+          <ul id="school-options" role="listbox" aria-label="학교 검색 결과"></ul>
+        </div>
+      </div>
+      <div class="field date-field">
+        <label for="date">조회 날짜</label>
+        <div class="date-controls">
+          <button type="button" class="day-step" id="previous" aria-label="이전 날짜">‹</button>
+          <input id="date" type="date" min="0001-01-01" max="9999-12-31" required>
+          <button type="button" class="day-step" id="next" aria-label="다음 날짜">›</button>
+          <button type="button" class="today" id="today">오늘</button>
+        </div>
+      </div>
+      <button class="submit" type="submit">급식 조회 <span aria-hidden="true">→</span></button>
+    </form>
+
+    <div class="dashboard">
+      <section class="card menu-card" aria-labelledby="menu-title">
+        <div class="card-heading">
+          <div><p class="section-kicker" id="menu-date"></p><h2 id="menu-title">급식 메뉴</h2></div>
+          <span id="mode" class="mode">예시 식단</span>
+        </div>
+        <div id="menu" aria-live="polite" aria-atomic="true"></div>
+      </section>
+      <aside class="card allergen-card" aria-labelledby="allergen-title">
+        <div class="aside-heading">
+          <span class="alert-icon" aria-hidden="true">!</span>
+          <div><h2 id="allergen-title">알레르기 유발 식품</h2><p>식품을 누르면 해당 메뉴가 강조돼요.</p></div>
+        </div>
+        <div class="allergen-grid" id="allergens" aria-label="강조할 알레르기 유발 식품"></div>
+        <p class="allergen-note">알레르기가 있다면 식사 전에 학교에 재료를 확인해 주세요.</p>
+      </aside>
+    </div>
+  </main>
+  <footer class="wrap footer"><span>한끼노트</span><span>데이터 제공 · <a href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17320190722180924242823&amp;infSeq=2" target="_blank" rel="noopener">나이스 급식식단정보 ↗</a></span></footer>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="대학등록금 분석 대시보드와 부산중앙고등학교 급식 달력을 소개하는 웹 포트폴리오">
+  <meta name="theme-color" content="#1e46f5">
+  <title>웹 포트폴리오 · 데이터 프로젝트</title>
+  <link rel="stylesheet" href="./portfolio.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <a class="brand" href="#top"><span aria-hidden="true" class="brand-mark">W</span> 웹 포트폴리오</a>
+      <nav aria-label="프로젝트 바로가기">
+        <a href="#tuition">등록금 분석</a>
+        <a href="#meals">급식 조회</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="frame hero-inner">
+        <div class="hero-copy">
+          <h1 id="page-title">데이터를 읽고,<br>웹으로 만들다.</h1>
+          <p>대학등록금의 변화를 비교하는 대시보드와<br class="wide-only"> 학교 급식을 날짜별로 확인하는 웹앱을 만들었습니다.</p>
+          <a class="hero-link" href="#projects">프로젝트 보기 <span aria-hidden="true">↓</span></a>
+        </div>
+
+        <figure class="summary-card">
+          <figcaption>2026년 평균 등록금</figcaption>
+          <p class="summary-value">727.3 <span>만 원</span></p>
+          <dl class="summary-chart">
+            <div class="chart-row"><dt>2025</dt><dd><span class="bar prior" style="--length: 88.95%" aria-hidden="true"></span><span>711.6</span></dd></div>
+            <div class="chart-row"><dt>2026</dt><dd><span class="bar current" style="--length: 90.91%" aria-hidden="true"></span><span>727.3</span></dd></div>
+          </dl>
+          <p class="summary-note">두 해에 공통으로 수록된 205개 대학·캠퍼스 기준</p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="frame projects" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">프로젝트</h2>
+      <div class="project-grid">
+        <article class="project" id="tuition" aria-labelledby="tuition-title">
+          <div class="project-visual tuition-visual">
+            <img src="./WORK1/docs/assets/report/page-1.png" alt="대학등록금 비교 보고서 첫 페이지" loading="lazy">
+          </div>
+          <div class="project-copy">
+            <p class="project-type">데이터 분석 · 대시보드</p>
+            <h3 id="tuition-title">대학등록금 분석</h3>
+            <p class="description">2025년과 2026년 등록금을 같은 대학·캠퍼스 기준으로 비교했습니다. 지역과 설립구분을 선택해 평균 등록금과 증감률을 살펴볼 수 있습니다.</p>
+            <div class="project-actions">
+              <a class="button" href="./WORK1/docs/index.html">대시보드 열기 <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="./WORK1/docs/index.html#media">보고서·영상 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" id="meals" aria-labelledby="meal-title">
+          <div class="project-visual meal-visual">
+            <img src="./work2/hero.jpg" alt="쌀밥과 반찬이 담긴 급식 식판 예시" loading="lazy" width="1200" height="800">
+          </div>
+          <div class="project-copy">
+            <p class="project-type">공공데이터 API · 웹앱</p>
+            <h3 id="meal-title">부산중앙고 급식 달력</h3>
+            <p class="description">날짜를 선택하면 나이스에서 부산중앙고등학교 급식 메뉴를 가져옵니다. 열량과 알레르기 표시, 영양·원산지 정보도 확인할 수 있습니다.</p>
+            <div class="project-actions">
+              <a class="button" href="https://bigthor1004-creator.github.io/work2/">급식 달력 열기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="frame footer-inner">
+      <span>웹 포트폴리오</span>
+      <a href="#top">맨 위로 <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
+

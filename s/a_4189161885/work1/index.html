@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="대학 등록금 분석과 부산중앙고등학교 급식정보 조회 프로젝트를 소개하는 웹 포트폴리오">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>웹 포트폴리오 · 교육 데이터 프로젝트</title>
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">본문 바로가기</a>
+  <header class="site-header shell">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>웹 포트폴리오</a>
+    <nav aria-label="프로젝트 메뉴">
+      <a href="#tuition">등록금 분석</a>
+      <a href="#meals">급식정보 조회</a>
+    </nav>
+  </header>
+
+  <main class="shell" id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">교육 데이터 프로젝트</p>
+        <h1 id="page-title">교육 데이터를<br>한눈에.</h1>
+      </div>
+      <div class="hero-intro">
+        <p>대학 등록금의 연도별 변화를 비교하고, 학교 급식 식단을 원하는 날짜에 바로 찾아볼 수 있는 웹 프로젝트입니다.</p>
+        <a class="hero-link" href="#projects">프로젝트 보기 <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title" class="section-title">프로젝트</h2>
+      <div class="project-grid">
+        <article class="project" id="tuition" aria-labelledby="tuition-title">
+          <div class="project-art tuition-art">
+            <figure class="preview chart">
+              <figcaption>평균 등록금 <span>단위 만 원</span></figcaption>
+              <div class="chart-row">
+                <span>2025년</span>
+                <span class="chart-track" aria-hidden="true"><span class="chart-bar before"></span></span>
+                <strong>661.1</strong>
+              </div>
+              <div class="chart-row">
+                <span>2026년</span>
+                <span class="chart-track" aria-hidden="true"><span class="chart-bar after"></span></span>
+                <strong>675.2</strong>
+              </div>
+              <div class="chart-axis" aria-hidden="true"><span>0</span><span>400</span><span>800</span></div>
+              <div class="chart-summary"><span>대학·캠퍼스 237곳</span><strong>전년 대비 +2.13%</strong></div>
+            </figure>
+          </div>
+          <div class="project-body">
+            <h3 id="tuition-title">대학 등록금 분석</h3>
+            <p>2025년과 2026년의 등록금을 지역과 설립구분별로 비교하고, 학교별 변동률과 분석 보고서·영상을 확인할 수 있습니다.</p>
+            <a class="project-link" href="docs/index.html" target="_blank" rel="noopener">등록금 대시보드 열기 <span aria-hidden="true">↗</span><span class="visually-hidden"> (새 탭 또는 창)</span></a>
+          </div>
+        </article>
+
+        <article class="project" id="meals" aria-labelledby="meals-title">
+          <div class="project-art meal-art">
+            <div class="preview meal-preview" aria-hidden="true">
+              <div class="preview-heading"><span class="calendar-icon"></span><span>날짜 선택</span></div>
+              <div class="calendar-month">2026년 12월</div>
+              <div class="calendar-grid">
+                <span class="weekday">일</span><span class="weekday">월</span><span class="weekday">화</span><span class="weekday">수</span><span class="weekday">목</span><span class="weekday">금</span><span class="weekday">토</span>
+                <span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span class="selected">18</span><span>19</span>
+              </div>
+              <div class="calendar-summary"><span>선택한 날짜</span><strong>12월 18일 (금)</strong></div>
+            </div>
+          </div>
+          <div class="project-body">
+            <h3 id="meals-title">급식정보 조회</h3>
+            <p>부산중앙고등학교의 날짜별 식단을 조회하고, 나이스에서 제공하는 열량과 영양 정보를 확인할 수 있습니다.</p>
+            <a class="project-link" href="http://127.0.0.1:8787/">급식 식단표 열기 <span aria-hidden="true">↗</span></a>
+            <details class="run-guide">
+              <summary>로컬 서버 실행 방법</summary>
+              <p>Node.js 18 이상에서 PowerShell을 열고 아래 명령을 실행한 뒤 식단표를 여세요.</p>
+              <pre><code>Set-Location 'C:\Users\Admin\Desktop\work1218\work2'
+node server.mjs</code></pre>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <span>웹 포트폴리오</span>
+    <a href="#top">맨 위로 <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
