@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#19382e">
+<title>급식 식단 · 부산중앙고등학교</title>
+<style>
+:root {
+  color-scheme: light;
+  font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  color: #172c24;
+  background: #f5f5ec;
+  --green: #24553f;
+  --muted: #51655a;
+  --line: #dbe2d4;
+  --paper: #fffef9;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid #57753b; outline-offset: 3px; }
+a { color: inherit; }
+.wrap { width: min(1080px, calc(100% - 40px)); margin-inline: auto; }
+.hero {
+  background-color: #19382e;
+  background-image: repeating-radial-gradient(circle at 92% 110%, transparent 0 32px, #bddeab19 33px 34px, transparent 35px 58px);
+  color: #fcfff1;
+}
+.brand { padding-block: 23px; border-bottom: 1px solid #dbe9d331; display: flex; align-items: center; gap: 12px; font-weight: 700; }
+.brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: #d9edb4; color: #19382e; font-size: 19px; }
+.intro { padding: 44px 0 57px; }
+.intro p { margin: 12px 0 0; color: #d4e4d6; line-height: 1.6; }
+h1 { margin: 0; font-size: clamp(2.5rem, 7vw, 4.35rem); line-height: 1.1; letter-spacing: -.065em; }
+.date-panel { margin-top: -23px; padding: 20px 24px; position: relative; display: flex; flex-wrap: wrap; gap: 15px 24px; align-items: end; justify-content: space-between; }
+.date-panel, .meal, .message, .legend { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; }
+.date-panel, .meal { box-shadow: 0 6px 20px #253b2410; }
+.date-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin: 0; }
+.field { display: grid; gap: 7px; }
+label { font-size: .83rem; font-weight: 750; color: var(--muted); }
+input, button { min-height: 44px; border: 1px solid var(--line); border-radius: 10px; }
+input { background: white; color: inherit; padding: 6px 10px; min-width: 10rem; }
+button { background: var(--paper); color: var(--green); font-weight: 750; padding: 8px 15px; white-space: nowrap; }
+button:hover { background: #edf3e2; }
+.primary { background: var(--green); color: #fff; border-color: var(--green); }
+.primary:hover { background: #193a2c; }
+.date-nav { display: flex; flex-wrap: wrap; gap: 7px; }
+.date-nav button:disabled { opacity: .5; cursor: default; }
+.results { padding-block: 34px 27px; }
+.result-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 17px; margin-bottom: 17px; }
+h2 { margin: 0; font-size: clamp(1.35rem, 4.5vw, 1.85rem); letter-spacing: -.045em; }
+.status { margin: 0; color: var(--muted); font-size: .89rem; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.meal { padding: 22px 24px; min-width: 0; overflow: hidden; }
+.meal-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 15px; border-bottom: 1px solid var(--line); }
+h3 { margin: 0; font-size: 1.3rem; letter-spacing: -.04em; }
+.energy { background: #eaf0da; color: #314925; padding: 5px 10px; border-radius: 20px; font-size: .82rem; font-weight: 750; }
+.dishes, .facts { margin: 0; padding: 0; list-style: none; }
+.dishes { padding-block: 10px; }
+.dishes li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 9px; padding: 7px 0; line-height: 1.45; overflow-wrap: anywhere; }
+.codes { color: var(--muted); font-size: .76rem; }
+details { border-top: 1px solid var(--line); }
+summary { cursor: pointer; padding: 13px 0; font-size: .9rem; font-weight: 750; color: var(--green); }
+.facts { padding-bottom: 13px; color: var(--muted); line-height: 1.7; font-size: .88rem; overflow-wrap: anywhere; }
+.message { margin: 0; padding: 25px; color: var(--muted); grid-column: 1 / -1; }
+.message:empty { display: none; }
+.legend { padding-inline: 19px; }
+.legend p { margin: 0 0 15px; font-size: .87rem; color: var(--muted); line-height: 1.75; }
+footer { color: var(--muted); padding-block: 0 26px; font-size: .83rem; }
+@media (max-width: 620px) {
+  .wrap { width: calc(100% - 28px); }
+  .intro { padding: 32px 0 48px; }
+  .date-panel { padding: 15px; }
+  .grid { grid-template-columns: 1fr; }
+  .meal { padding: 17px; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">◉</span>부산중앙고등학교</div>
+    <div class="intro">
+      <h1>급식 식단</h1>
+      <p>날짜를 선택해 학교 급식 메뉴를 확인하세요.</p>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="date-panel">
+    <form class="date-form" id="date-form">
+      <div class="field">
+        <label for="meal-date">급식 날짜</label>
+        <input type="date" id="meal-date" name="date" min="0001-01-01" max="9999-12-31" required>
+      </div>
+      <button class="primary" type="submit">식단 조회</button>
+    </form>
+    <div class="date-nav" aria-label="조회 날짜 이동" role="group">
+      <button type="button" id="previous" aria-label="이전 날">‹ 이전</button>
+      <button type="button" id="today">오늘</button>
+      <button type="button" id="next" aria-label="다음 날">다음 ›</button>
+    </div>
+  </div>
+
+  <section class="results" aria-labelledby="result-date">
+    <div class="result-head">
+      <h2 id="result-date">급식 날짜</h2>
+      <p class="status" id="status" role="status"></p>
+    </div>
+    <div class="grid" id="meals"></div>
+    <noscript><p class="message">급식을 조회하려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+  </section>
+</main>
+<footer class="wrap">
+  데이터 출처 · <a href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?page=1&amp;rows=10&amp;sortColumn=&amp;sortDirection=&amp;infId=OPEN17320190722180924242823&amp;infSeq=1" target="_blank" rel="noopener noreferrer">나이스 교육정보 개방 포털 급식식단정보 ↗</a>
+</footer>
+
+<template id="meal-template">
+  <article class="meal">
+    <header class="meal-head">
+      <h3></h3>
+      <span class="energy"></span>
+    </header>
+    <ul class="dishes"></ul>
+    <details class="nutrition">
+      <summary>영양정보</summary>
+      <ul class="facts"></ul>
+    </details>
+    <details class="origins">
+      <summary>원산지</summary>
+      <ul class="facts"></ul>
+    </details>
+  </article>
+</template>
+<template id="allergen-template">
+  <details class="legend message">
+    <summary>알레르기 유발 식재료 번호</summary>
+    <p>1 난류 · 2 우유 · 3 메밀 · 4 땅콩 · 5 대두 · 6 밀 · 7 고등어 · 8 게 · 9 새우 · 10 돼지고기 · 11 복숭아 · 12 토마토 · 13 아황산류 · 14 호두 · 15 닭고기 · 16 쇠고기 · 17 오징어 · 18 조개류(굴·전복·홍합 포함) · 19 잣</p>
+  </details>
+</template>
+
+<script>
+"use strict";
+
+const endpoint = "https://open.neis.go.kr/hub/mealServiceDietInfo";
+const isoSeoul = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul" });
+const displayDate = new Intl.DateTimeFormat("ko-KR", {
+  dateStyle: "full",
+  timeZone: "UTC"
+});
+const form = document.querySelector("#date-form");
+const dateInput = document.querySelector("#meal-date");
+const previous = document.querySelector("#previous");
+const next = document.querySelector("#next");
+const resultDate = document.querySelector("#result-date");
+const status = document.querySelector("#status");
+const meals = document.querySelector("#meals");
+const mealTemplate = document.querySelector("#meal-template");
+const allergenTemplate = document.querySelector("#allergen-template");
+let selectedDate;
+let activeRequest;
+
+function lines(value) {
+  return String(value ?? "").split(/<br\s*\/?>|\r?\n/i).map(line => line.trim()).filter(Boolean);
+}
+
+function fillFacts(card, selector, value) {
+  const details = card.querySelector(selector);
+  const items = lines(value);
+  details.hidden = !items.length;
+  for (const item of items) {
+    const li = document.createElement("li");
+    li.textContent = item;
+    details.querySelector("ul").append(li);
+  }
+}
+
+function makeMeal(row) {
+  const card = mealTemplate.content.cloneNode(true);
+  card.querySelector("h3").textContent = row.MMEAL_SC_NM || "급식";
+  const energy = card.querySelector(".energy");
+  energy.textContent = row.CAL_INFO?.replace(/kcal/i, "kcal") ?? "";
+  energy.hidden = !energy.textContent;
+  const dishList = card.querySelector(".dishes");
+  const dishes = lines(row.DDISH_NM);
+  for (const dish of dishes.length ? dishes : ["등록된 메뉴가 없습니다."]) {
+    const li = document.createElement("li");
+    const match = dish.match(/^(.+?)\s+\(([0-9]+(?:\.[0-9]+)*\.?)\)$/);
+    li.textContent = match ? match[1] : dish;
+    if (match) {
+      const codes = document.createElement("span");
+      codes.className = "codes";
+      codes.textContent = "(" + match[2] + ")";
+      li.append(codes);
+    }
+    dishList.append(li);
+  }
+  fillFacts(card, ".nutrition", row.NTR_INFO);
+  fillFacts(card, ".origins", row.ORPLC_INFO);
+  return card;
+}
+
+function showMessage(text) {
+  const message = document.createElement("p");
+  message.className = "message";
+  message.textContent = text;
+  meals.replaceChildren(message);
+}
+
+async function loadMeals(date) {
+  activeRequest?.abort();
+  const request = new AbortController();
+  activeRequest = request;
+  const timeout = setTimeout(() => request.abort(), 12000);
+  selectedDate = date;
+  dateInput.value = date;
+  previous.disabled = date === dateInput.min;
+  next.disabled = date === dateInput.max;
+  resultDate.textContent = displayDate.format(new Date(date + "T00:00:00Z"));
+  status.textContent = "나이스 식단을 불러오는 중";
+  meals.setAttribute("aria-busy", "true");
+  meals.replaceChildren();
+
+  const params = new URLSearchParams({
+    Type: "json", pIndex: "1", pSize: "20",
+    ATPT_OFCDC_SC_CODE: "C10", SD_SCHUL_CODE: "7150107",
+    MLSV_YMD: date.replaceAll("-", "")
+  });
+
+  try {
+    const response = await fetch(endpoint + "?" + params, { signal: request.signal });
+    if (!response.ok) throw new Error("NEIS HTTP " + response.status);
+    const data = await response.json();
+    if (request !== activeRequest) return;
+    if (data.RESULT?.CODE === "INFO-200") {
+      status.textContent = "등록된 식단 없음";
+      showMessage("선택한 날짜에 등록된 급식이 없습니다.");
+      return;
+    }
+    const rows = data.mealServiceDietInfo?.find(part => Array.isArray(part.row))?.row;
+    if (!rows?.length) throw new Error("Unexpected NEIS response");
+
+    rows.sort((first, second) => Number(first.MMEAL_SC_CODE) - Number(second.MMEAL_SC_CODE));
+    meals.replaceChildren(...rows.map(makeMeal), allergenTemplate.content.cloneNode(true));
+    status.textContent = rows.length + "개 식단";
+  } catch (error) {
+    if (request !== activeRequest) return;
+    status.textContent = "조회 실패";
+    showMessage("나이스 급식 정보를 불러오지 못했습니다. 잠시 후 식단 조회를 다시 눌러 주세요.");
+    console.warn("급식 조회 실패", error);
+  } finally {
+    clearTimeout(timeout);
+    if (request === activeRequest) meals.removeAttribute("aria-busy");
+  }
+}
+
+function moveDate(days) {
+  const date = new Date(selectedDate + "T00:00:00Z");
+  date.setUTCDate(date.getUTCDate() + days);
+  loadMeals(date.toISOString().slice(0, 10));
+}
+
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  loadMeals(dateInput.value);
+});
+previous.addEventListener("click", () => moveDate(-1));
+next.addEventListener("click", () => moveDate(1));
+document.querySelector("#today").addEventListener("click", () => loadMeals(isoSeoul.format()));
+loadMeals(isoSeoul.format());
+</script>
+</body>
+</html>

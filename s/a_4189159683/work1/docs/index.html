@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="부산 소재 대학교의 2025–2026년 공학계열 등록금과 전년 대비 변화를 비교합니다.">
+  <title>부산 대학 공학계열 등록금 비교</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/data.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#comparison">등록금 비교로 건너뛰기</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-icon" aria-hidden="true"><i class="book-icon"></i></span>
+        <span>부산 대학 등록금</span>
+      </a>
+      <nav aria-label="대시보드 메뉴">
+        <a href="#comparison">등록금 비교</a>
+        <a href="#resources">보고서와 영상 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="period"><span aria-hidden="true"></span> 2025–2026년 비교</p>
+        <h1 id="page-title">부산 대학<br><em>공학계열 등록금</em></h1>
+        <p class="hero-caption">부산 소재 대학교의 공학계열 등록금을<br class="desktop-break"> 학교와 설립유형별로 비교해 보세요.</p>
+        <a class="button button-primary" href="#comparison">등록금 비교하기 <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-image" aria-hidden="true"><img src="assets/library.webp" alt="" width="1440" height="960"></div>
+    </section>
+
+    <section class="comparison" id="comparison" aria-labelledby="comparison-title">
+      <div class="section-head">
+        <div>
+          <h2 id="comparison-title">공학계열 등록금 비교</h2>
+          <p>두 해 모두 등록금이 기재된 학교를 비교합니다.</p>
+        </div>
+        <div class="filter-area">
+          <span class="filter-label" id="filter-label">설립유형</span>
+          <div class="segmented" role="group" aria-labelledby="filter-label">
+            <button type="button" data-filter="all" aria-pressed="true">전체 <span>11</span></button>
+            <button type="button" data-filter="private" aria-pressed="false">사립 <span>8</span></button>
+            <button type="button" data-filter="public" aria-pressed="false" aria-label="공립 (국립 포함)">공립 <span>3</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="scope-line">
+        <p id="selection-status" role="status">전체 대학교 11곳</p>
+        <p>공립 필터에는 원자료의 국립대가 포함됩니다.</p>
+      </div>
+
+      <div class="metrics" aria-label="선택한 학교의 등록금 요약">
+        <article class="metric metric-main">
+          <h3>2026년 평균 등록금</h3>
+          <p class="metric-value" id="current-mean"></p>
+          <p class="metric-note" id="previous-mean"></p>
+        </article>
+        <article class="metric">
+          <h3>전년 대비 평균 증감액</h3>
+          <p class="metric-value" id="average-change"></p>
+          <p class="metric-note" id="average-rate"></p>
+        </article>
+        <article class="metric">
+          <h3>2026년 최고·최저 차이</h3>
+          <p class="metric-value" id="range-amount"></p>
+          <p class="metric-note" id="range-label"></p>
+        </article>
+      </div>
+
+      <div class="chart-grid">
+        <article class="panel averages">
+          <div class="panel-head">
+            <h3>연도별 평균 등록금</h3>
+            <span>단위 만 원</span>
+          </div>
+          <div class="bars" id="average-bars"></div>
+          <p class="chart-note">학교마다 동일한 비중으로 평균을 냈습니다.</p>
+        </article>
+        <article class="panel distribution">
+          <div class="panel-head">
+            <h3>학교별 등록금 변화</h3>
+            <span id="distribution-count"></span>
+          </div>
+          <div class="stacked" id="change-stack" role="img"></div>
+          <dl class="legend" id="change-legend"></dl>
+        </article>
+      </div>
+
+      <article class="panel school-panel" aria-labelledby="schools-title">
+        <div class="panel-head school-head">
+          <div><h3 id="schools-title">학교별 등록금</h3><p>표의 금액 단위는 만 원입니다.</p></div>
+          <label class="sort-label">정렬
+            <select id="school-sort">
+              <option value="low">2026년 등록금 낮은 순</option>
+              <option value="high">2026년 등록금 높은 순</option>
+              <option value="change">증가액 큰 순</option>
+              <option value="decrease">감소액 큰 순</option>
+            </select>
+          </label>
+        </div>
+        <div class="table-view" tabindex="0" aria-label="학교별 등록금 표">
+          <table>
+            <caption class="sr-only">설립유형 및 연도별 공학계열 등록금과 증감</caption>
+            <thead>
+              <tr><th scope="col">학교</th><th scope="col">설립</th><th scope="col">2025년</th><th scope="col">2026년</th><th scope="col">증감액</th><th scope="col">증감률</th></tr>
+            </thead>
+            <tbody id="school-rows"></tbody>
+          </table>
+        </div>
+      </article>
+      <details class="method">
+        <summary>집계 기준과 자료 출처</summary>
+        <div class="method-body">
+          <p>2025.xlsx와 2026.xlsx의 ‘등록금 현황 (대학)’ 표에서 지역이 부산이고 학교종류가 대학교인 행의 공학 열(M열)을 사용했습니다. 두 해 모두 0원이 기록된 <span id="excluded-schools"></span>를 비교에서 제외했습니다.</p>
+          <p>원자료의 설립구분은 사립 8곳, 국립 3곳입니다. 표에는 원자료의 명칭을 표시합니다. 증감액과 증감률은 원 단위 금액으로 계산한 뒤 각각 반올림했습니다.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="resources" id="resources" aria-labelledby="resources-title">
+      <div class="section-head">
+        <div><h2 id="resources-title">보고서와 영상</h2><p>부산 대학교 전체 비교 자료를 확인하세요.</p></div>
+      </div>
+      <div class="resource-grid">
+        <article class="panel resource">
+          <button class="document-preview" type="button" data-open-report aria-label="PDF 보고서 미리보기 열기">
+            <img src="assets/report-1.webp" width="1061" height="1500" loading="lazy" alt="">
+            <span class="preview-action">PDF 보고서 보기 <span aria-hidden="true">↗</span></span>
+          </button>
+          <div class="resource-copy">
+            <div><h3>등록금 시각화 보고서</h3><p>PDF · 3쪽</p></div>
+            <a class="button button-file" href="media/report.pdf" download>다운로드 <span aria-hidden="true">↓</span></a>
+          </div>
+        </article>
+        <article class="panel resource">
+          <video class="video" controls playsinline preload="metadata" poster="assets/video-poster.webp" title="부산 대학교 공학계열 등록금 모션그래픽">
+            <source src="media/tuition-motion.mp4" type="video/mp4">
+            브라우저에서 영상을 재생할 수 없습니다. 아래 링크에서 영상 파일을 열 수 있습니다.
+          </video>
+          <div class="resource-copy">
+            <div><h3>등록금 모션그래픽</h3><p>MP4 · 1분 43초 · 한국어 내레이션과 자막</p></div>
+            <a class="button button-file" href="media/tuition-motion.mp4" download>다운로드 <span aria-hidden="true">↓</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer"><span>부산 대학 등록금 대시보드</span><a href="#top">맨 위로 ↑</a></footer>
+
+  <dialog id="report-viewer" aria-labelledby="report-title">
+    <header class="reader-header">
+      <div><h2 id="report-title">등록금 시각화 보고서</h2><a class="original-link" href="media/report.pdf" target="_blank" rel="noopener">원본 PDF 열기 ↗</a></div>
+      <form method="dialog"><button class="close-reader" type="submit" aria-label="보고서 닫기" autofocus>×</button></form>
+    </header>
+    <div class="reader-page" tabindex="0" aria-label="보고서 미리보기">
+      <img id="report-image" src="assets/report-1.webp" width="1061" height="1500" alt="1쪽. 부산 공학계열 등록금과 국립·사립대 및 전국 평균 비교">
+    </div>
+    <footer class="reader-controls">
+      <button type="button" id="report-prev">← 이전</button>
+      <span id="report-count" role="status">1 / 3쪽</span>
+      <button type="button" id="report-next">다음 →</button>
+    </footer>
+  </dialog>
+
+  <noscript><p class="wrap">등록금 필터와 보고서 미리보기를 사용하려면 JavaScript를 켜 주세요.</p></noscript>
+</body>
+</html>

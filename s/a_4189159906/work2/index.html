@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15382e">
+  <title>중앙고 급식 | 부산중앙고등학교</title>
+  <!-- meal-api -->
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap topbar">
+      <a href="./" class="brand"><span class="brand-mark" aria-hidden="true">🍴</span>중앙고 급식</a>
+      <a class="external" href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17020190531110010104913&infSeq=1" target="_blank" rel="noopener">나이스 교육정보 개방 포털 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="school">부산중앙고등학교</p>
+        <h1 id="page-title">급식 식단표</h1>
+        <p class="tagline">날짜별로 우리 학교 급식을 확인하세요.</p>
+      </div>
+    </section>
+    <form class="lookup" id="lookup">
+      <label for="date">급식 날짜</label>
+      <div class="lookup-controls">
+        <input id="date" name="date" type="date" min="1900-01-01" max="9999-12-31" required>
+        <button class="primary" type="submit">식단 조회 <span aria-hidden="true">→</span></button>
+      </div>
+    </form>
+    <section class="menu" aria-labelledby="menu-title">
+      <div class="menu-heading">
+        <div>
+          <p class="section-label">급식 메뉴</p>
+          <h2 id="menu-title">날짜별 식단</h2>
+        </div>
+        <nav class="date-nav" aria-label="급식 날짜 이동">
+          <button type="button" id="previous" aria-label="전날">‹</button>
+          <button type="button" id="today">오늘</button>
+          <button type="button" id="next" aria-label="다음 날">›</button>
+        </nav>
+      </div>
+      <div id="results" aria-live="polite" aria-busy="true"><p class="state">식단을 불러오는 중이에요.</p></div>
+      <noscript><p>급식을 조회하려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span>부산중앙고등학교 · 급식 안내</span>
+    <a class="external" href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17320190722180924242823&infSeq=2" target="_blank" rel="noopener">데이터 출처 · 나이스 급식식단정보 <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="부산 대학 공학계열 등록금 분석과 부산중앙고등학교 급식 식단 조회를 소개하는 웹 프로젝트 포트폴리오입니다.">
+  <meta name="theme-color" content="#ffffff">
+  <title>교육 데이터 웹 프로젝트 | 포트폴리오</title>
+  <style>
+    :root {
+      --ink: #26352f;
+      --muted: #55665b;
+      --green: #24734c;
+      --deep: #134631;
+      --leaf: #44a971;
+      --mint: #c2e7d4;
+      --line: #e2ebe5;
+      --width: 1200px;
+      color: var(--ink);
+      background: #fff;
+      font: 16px/1.65 Pretendard, 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif;
+      word-break: keep-all;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    h1, h2, h3, p, figure { margin: 0; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #138050; outline-offset: 5px; }
+    section[id], article[id] { scroll-margin-top: 2rem; }
+    .wrap { width: min(calc(100% - 96px), var(--width)); margin-inline: auto; }
+    .skip {
+      position: absolute;
+      z-index: 10;
+      padding: .6rem 1rem;
+      background: #fff;
+      color: var(--deep);
+      transform: translateY(-120%);
+    }
+    .skip:focus { transform: translateY(0); }
+
+    .header-inner, .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .header-inner { min-height: 76px; }
+    .brand, .nav a, .back { text-decoration: none; }
+    .brand { display: inline-flex; align-items: center; gap: .65rem; color: var(--deep); font-weight: 800; }
+    .book {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 33px;
+      height: 33px;
+      border-radius: 10px;
+      background: var(--mint);
+    }
+    .book::before, .book::after {
+      content: '';
+      width: 8px;
+      height: 11px;
+      border: 1.5px solid var(--green);
+    }
+    .book::before { border-radius: 2px 4px 1px 2px; transform: skewY(10deg); }
+    .book::after { border-radius: 4px 2px 2px 1px; transform: skewY(-10deg); }
+    .nav { display: flex; flex-wrap: wrap; gap: 1.5rem; color: var(--muted); font-size: .9rem; font-weight: 700; }
+    .nav a:hover, .back:hover { color: var(--green); text-decoration: underline; text-underline-offset: .25em; }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      align-items: center;
+      min-height: clamp(26rem, 41vw, 34rem);
+      overflow: hidden;
+      border-radius: 20px;
+      background: #2c241f;
+      color: #fff;
+    }
+    .hero img, .hero::before { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero img { z-index: -2; object-fit: cover; object-position: center 63%; }
+    .hero::before {
+      z-index: -1;
+      content: '';
+      background: linear-gradient(90deg, #1e2119f0, #26251dde 28%, #2c241f65 65%, #2c241f28);
+    }
+    .hero-content { max-width: 40rem; padding: clamp(2rem, 6vw, 5rem); }
+    .eyebrow { font-size: .75rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .hero .eyebrow { display: flex; align-items: center; gap: .65rem; color: #d4efdf; }
+    .hero .eyebrow::before { content: ''; width: 1.35rem; height: 1px; background: currentColor; }
+    h1 { margin-top: 1rem; font-size: clamp(2.55rem, 5.35vw, 5rem); line-height: 1.12; letter-spacing: -.075em; }
+    h1 span { color: #cdecd9; }
+    .hero p:not(.eyebrow) { max-width: 23rem; margin-top: 1.25rem; color: #f3f4ed; }
+    .hero-link {
+      display: inline-flex;
+      gap: 1rem;
+      align-items: center;
+      min-height: 46px;
+      margin-top: 1.75rem;
+      padding: .65rem 1rem;
+      border-radius: 7px;
+      background: #fff;
+      color: var(--deep);
+      font-size: .9rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .hero-link:hover { background: var(--mint); }
+    .hero-link:focus-visible { outline-color: var(--mint); }
+
+    .projects { padding-block: clamp(3rem, 6vw, 5.2rem) clamp(3rem, 7vw, 6rem); }
+    .section-label { color: var(--green); }
+    h2 { margin-top: .2rem; color: var(--deep); font-size: clamp(2rem, 3.5vw, 3.15rem); letter-spacing: -.065em; line-height: 1.2; }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 1.75rem; }
+    .card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; }
+    .preview {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      min-height: 238px;
+      place-items: center;
+      overflow: hidden;
+      padding: 1.4rem;
+      background: #e6f3eb;
+    }
+    .preview::before, .preview::after { position: absolute; z-index: -1; content: ''; border-radius: 50%; }
+    .preview::before { top: -6rem; right: -3rem; width: 20rem; height: 20rem; background: var(--mint); }
+    .preview::after { bottom: -10rem; left: -4rem; width: 17rem; height: 17rem; border: 1px solid #6ab388; }
+    .preview-meal { background: #edf4ec; }
+    .preview-meal::before { top: auto; right: -5rem; bottom: -11rem; background: #cce4c9; }
+    .preview-meal::after { top: -10rem; bottom: auto; border-color: #83b78f; }
+    .panel {
+      width: min(100%, 340px);
+      padding: 1rem 1.15rem;
+      border: 1px solid #c9ded1;
+      border-radius: 11px;
+      background: #fff;
+      box-shadow: 0 12px 24px #214f3720;
+      color: var(--deep);
+      font-size: .78rem;
+    }
+    .panel-title { display: block; margin-bottom: .65rem; font-size: .93rem; font-weight: 800; }
+    .panel-note { margin-top: .55rem; color: var(--muted); font-size: .7rem; }
+    .chart { display: grid; gap: .48rem; }
+    .chart-row { display: grid; grid-template-columns: 3.5em 1fr 3.5em; gap: .55rem; align-items: center; }
+    .chart-row strong { text-align: right; font-variant-numeric: tabular-nums; }
+    .track { height: .52rem; background: #edf3ef; border-radius: 1rem; }
+    .track i { display: block; width: var(--amount); height: 100%; background: var(--leaf); border-radius: inherit; }
+    .meal-date { display: flex; align-items: center; gap: .55rem; padding: .52rem .65rem; border: 1px solid var(--line); border-radius: 6px; font-weight: 700; }
+    .calendar { width: 13px; height: 12px; border: 1px solid var(--green); border-top-width: 4px; border-radius: 2px; }
+    .meal-fields { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .65rem; }
+    .meal-fields span { padding: .17rem .45rem; border-radius: 4px; background: #eaf5ed; }
+
+    .card-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: clamp(1.15rem, 3vw, 2rem); }
+    .card-meta { color: var(--green); font-size: .82rem; font-weight: 800; }
+    h3 { margin-top: .3rem; color: var(--deep); font-size: clamp(1.35rem, 2.5vw, 1.85rem); line-height: 1.25; letter-spacing: -.055em; }
+    .card-description { margin-top: .75rem; color: var(--muted); }
+    .card-links { display: flex; flex-wrap: wrap; gap: .7rem 1.15rem; margin-top: auto; padding-top: 1.3rem; }
+    .card-links a { display: inline-flex; align-items: center; gap: .45rem; min-height: 32px; color: var(--green); font-size: .9rem; font-weight: 800; text-underline-offset: .25em; }
+    .card-links a:hover { color: var(--deep); }
+    .card-links .secondary { color: var(--muted); font-weight: 700; }
+    footer { border-top: 1px solid var(--line); background: #f5f9f6; color: var(--muted); font-size: .87rem; }
+    .footer-inner { min-height: 76px; }
+    .back { color: var(--green); font-weight: 800; }
+
+    @media (max-width: 800px) {
+      .wrap { width: calc(100% - 48px); }
+      .cards { gap: 16px; }
+      .hero img { object-position: 60% center; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 32px); }
+      .header-inner { min-height: 64px; }
+      .nav { gap: .65rem; font-size: .78rem; }
+      .brand { gap: .35rem; font-size: .86rem; }
+      .book { width: 27px; height: 27px; }
+      .hero { min-height: 27rem; border-radius: 14px; }
+      .hero-content { padding: 1.5rem; }
+      .hero img { object-position: 57% center; }
+      .hero::before { background: linear-gradient(90deg, #1e2119f2, #2c241fa8 70%, #2c241f5e); }
+      .cards { grid-template-columns: 1fr; }
+      .preview { min-height: 208px; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#projects">프로젝트로 건너뛰기</a>
+  <header>
+    <div class="wrap header-inner">
+      <a class="brand" href="#top"><span class="book" aria-hidden="true"></span>포트폴리오</a>
+      <nav class="nav" aria-label="프로젝트 탐색">
+        <a href="#tuition">등록금 분석</a>
+        <a href="#meals">급식정보 조회</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <img src="work1/docs/assets/library.webp" width="1440" height="810" alt="" fetchpriority="high">
+      <div class="hero-content">
+        <p class="eyebrow" lang="en">Web Portfolio</p>
+        <h1 id="page-title">교육 데이터<br><span>웹 프로젝트</span></h1>
+        <p>부산 대학의 등록금 변화를 비교하고, 학교 급식 식단을 날짜별로 확인할 수 있는 웹페이지를 만들었습니다.</p>
+        <a class="hero-link" href="#projects">프로젝트 보기 <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <p class="eyebrow section-label" lang="en">Projects</p>
+      <h2 id="projects-title">제작 프로젝트</h2>
+      <div class="cards">
+        <article class="card" id="tuition" aria-labelledby="tuition-title">
+          <div class="preview">
+            <figure class="panel" aria-labelledby="chart-title">
+              <figcaption class="panel-title" id="chart-title">2026년 공학계열 등록금</figcaption>
+              <div class="chart">
+                <div class="chart-row"><span>동아대</span><span class="track" aria-hidden="true"><i style="--amount: 89.38%"></i></span><strong>893.8</strong></div>
+                <div class="chart-row"><span>부산대</span><span class="track" aria-hidden="true"><i style="--amount: 47.26%"></i></span><strong>472.6</strong></div>
+                <div class="chart-row"><span>부경대</span><span class="track" aria-hidden="true"><i style="--amount: 43.47%"></i></span><strong>434.7</strong></div>
+              </div>
+              <p class="panel-note">11개 대학 중 3곳 · 단위 만 원</p>
+            </figure>
+          </div>
+          <div class="card-body">
+            <p class="card-meta">데이터 시각화 · 2025–2026년</p>
+            <h3 id="tuition-title">부산 대학 공학계열 등록금 분석</h3>
+            <p class="card-description">부산 11개 대학의 등록금을 비교했습니다. 설립 유형별로 필터링해 연도별 평균과 학교별 증감을 차트와 표로 확인할 수 있습니다.</p>
+            <div class="card-links">
+              <a href="work1/docs/index.html">대시보드 열기 <span aria-hidden="true">↗</span></a>
+              <a class="secondary" href="work1/docs/index.html#resources">보고서와 영상 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="meals" aria-labelledby="meals-title">
+          <div class="preview preview-meal">
+            <div class="panel">
+              <p class="panel-title">급식 식단</p>
+              <div class="meal-date"><span class="calendar" aria-hidden="true"></span>날짜별 식단 조회</div>
+              <div class="meal-fields"><span>메뉴</span><span>알레르기</span><span>영양정보</span><span>원산지</span></div>
+              <p class="panel-note">나이스 교육정보 개방 포털</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-meta">공공데이터 API · 부산중앙고등학교</p>
+            <h3 id="meals-title">학교 급식정보 조회</h3>
+            <p class="card-description">나이스 급식식단정보를 연동했습니다. 원하는 날짜의 메뉴와 함께 알레르기 유발 식재료, 영양정보, 원산지를 확인할 수 있습니다.</p>
+            <div class="card-links">
+              <a href="work2/index.html">급식 조회 페이지 열기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>교육 데이터 웹 프로젝트</span>
+      <a class="back" href="#top">맨 위로 <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
